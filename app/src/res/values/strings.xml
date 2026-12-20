@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="w_month_desc">This month: spent, saved and your target</string>
+    <string name="w_next_desc">Your next planned payment and the Zakat left to pay</string>
+</resources>

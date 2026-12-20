@@ -1,0 +1,23 @@
+# signing key: never upload
+keystore/
+*.jks
+*.keystore
+password.txt
+
+# build output (the APK goes to GitHub Releases, not into the code)
+build/
+release/
+*.apk
+*.idsig
+*.zip
+
+# personal data and notes
+*-history.json
+*.backup.json
+MoneyLog-*.json
+NOTES-PRIVATE.md
+
+# system files
+Thumbs.db
+desktop.ini
+.DS_Store

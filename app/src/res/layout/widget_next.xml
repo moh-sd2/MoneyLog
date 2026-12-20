@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="14dp" android:background="@drawable/widget_bg2" android:gravity="center_vertical">
+    <TextView android:id="@+id/w_h1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FF63E6BE" android:textSize="11sp" android:textStyle="bold" android:text="NEXT PAYMENT" />
+    <TextView android:id="@+id/w_l1" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:text="—" />
+    <TextView android:id="@+id/w_l2" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#B3FFFFFF" android:textSize="12sp" android:maxLines="1" android:ellipsize="end" android:text="" />
+    <TextView android:id="@+id/w_h2" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
+        android:textColor="#FF63E6BE" android:textSize="11sp" android:textStyle="bold" android:text="ZAKAT LEFT" />
+    <TextView android:id="@+id/w_l3" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="#FFFFFFFF" android:textSize="15sp" android:textStyle="bold" android:maxLines="1" android:ellipsize="end" android:text="—" />
+</LinearLayout>

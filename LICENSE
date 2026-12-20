@@ -1,0 +1,30 @@
+Copyright (c) 2026 Mohamad Abu Al Naaj. All rights reserved.
+
+MoneyLog's source code, design, text, icons and screenshots are published in
+this repository so that anyone can read them and check what the app does.
+
+You may:
+  - read the source code;
+  - build the app from this source for your own personal use on your own devices;
+  - download and use the official releases published at
+    https://github.com/moh-sd2/MoneyLog/releases
+
+You may not, without the copyright holder's prior written permission:
+  - copy, modify, merge or reuse any part of this code or design in another
+    project or app;
+  - publish, distribute, sublicense or sell this app or any version of it,
+    including on Google Play or any other app store;
+  - remove or change this notice or the app's name and credits.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE
+SOFTWARE OR ITS USE. MoneyLog is a personal record-keeping tool; it is not
+financial, legal or religious advice.
+
+The Arabic fonts in app/src/assets/fonts (Tajawal, Cairo, IBM Plex Sans Arabic,
+Almarai, Noto Naskh Arabic) are licensed separately under the SIL Open Font
+License 1.1 by their authors.
+
+Permission requests: moh.sd2@gmail.com
