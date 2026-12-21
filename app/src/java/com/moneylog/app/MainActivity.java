@@ -35,7 +35,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends Activity {
-    private static final int REQ_PICK = 1, REQ_SAVE = 2, REQ_PERMS = 3, REQ_TREE = 4;
+    private static final int REQ_PICK = 1, REQ_SAVE = 2, REQ_PERMS = 3, REQ_TREE = 4, REQ_SYNC_NEW = 5, REQ_SYNC_OPEN = 6, REQ_PHOTO = 7, REQ_LOC = 8, REQ_CONTACT = 9, REQ_CONTACT_PERM = 10;
+    private File camFile;
     static final String[] LOOKS = {"default", "calc", "notes", "calendar", "wallet", "music"};
     private static WeakReference<MainActivity> current = new WeakReference<>(null);
     private WebView web;
@@ -175,6 +176,8 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int req, String[] perms, int[] res) {
         super.onRequestPermissionsResult(req, perms, res);
         if (req == REQ_PERMS) web.evaluateJavascript("window.__perms && window.__perms()", null);
+        if (req == REQ_CONTACT_PERM) { boolean ok = res.length > 0 && res[0] == PackageManager.PERMISSION_GRANTED; if (ok) launchContactPick(); else sendContact("{\"err\":\"denied\"}"); }
+        if (req == REQ_LOC) { boolean ok = false; for (int r : res) if (r == PackageManager.PERMISSION_GRANTED) ok = true; if (ok) locNow(); else sendLoc(null, "denied"); }
     }
 
     @Override
@@ -200,6 +203,35 @@ public class MainActivity extends Activity {
                 } catch (Exception e) { Toast.makeText(this, "Could not use that folder", Toast.LENGTH_LONG).show(); }
             }
             web.evaluateJavascript("window.__backupFolder && window.__backupFolder(" + js + ")", null);
+        } else if (req == REQ_SYNC_NEW || req == REQ_SYNC_OPEN) {
+            String js = "null";
+            if (res == RESULT_OK && data != null && data.getData() != null) {
+                Uri u = data.getData();
+                try {
+                    getContentResolver().takePersistableUriPermission(u, Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                    JSONObject o = new JSONObject().put("uri", u.toString()).put("name", displayName(u)).put("mode", req == REQ_SYNC_NEW ? "new" : "open");
+                    Store.write(this, "sync_cfg.json", o.toString());
+                    js = JSONObject.quote(o.toString());
+                } catch (Exception e) { Toast.makeText(this, "That place can't keep the sync file. Try a folder in Google Drive or another cloud app.", Toast.LENGTH_LONG).show(); }
+            }
+            web.evaluateJavascript("window.__syncPicked && window.__syncPicked(" + js + ")", null);
+        } else if (req == REQ_PHOTO) {
+            File shot = new File(new File(getCacheDir(), "share"), "cam-shot.jpg"); // fixed place: still known if Android restarted MoneyLog
+            final Uri u = res != RESULT_OK ? null : (data != null && data.getData() != null) ? data.getData() : (shot.exists() && shot.length() > 0 ? Uri.fromFile(shot) : null);
+            new Thread(() -> {
+                boolean ok = false;
+                if (u != null) try {
+                    String d = jpegDataUrl(u), tgt = Store.read(this, "photo_target.txt");
+                    Store.write(this, "photo_pending.json", new JSONObject().put("target", tgt == null ? "" : tgt).put("data", d).toString());
+                    ok = true;
+                } catch (Throwable e) { ok = false; }
+                final boolean fok = ok;
+                runOnUiThread(() -> web.evaluateJavascript(fok ? "window.__photoReady && window.__photoReady()" : "window.__photo && window.__photo(null)", null));
+            }).start();
+        } else if (req == REQ_CONTACT) {
+            final Uri u = res == RESULT_OK && data != null ? data.getData() : null;
+            if (u == null) { sendContact("null"); return; }
+            new Thread(() -> sendContact(readContact(u))).start();
         } else if (req == REQ_SAVE) {
             if (res == RESULT_OK && data != null && data.getData() != null && pendingSave != null) {
                 try (OutputStream o = getContentResolver().openOutputStream(data.getData(), "wt")) {
@@ -211,6 +243,117 @@ public class MainActivity extends Activity {
             }
             pendingSave = null;
         }
+    }
+
+    private String displayName(Uri u) {
+        try (android.database.Cursor c = getContentResolver().query(u, new String[]{android.provider.OpenableColumns.DISPLAY_NAME}, null, null, null)) {
+            if (c != null && c.moveToFirst() && c.getString(0) != null) return c.getString(0);
+        } catch (Exception ignored) { }
+        return "MoneyLog-sync.json";
+    }
+
+    /** A receipt photo, made smaller (longest side 1400 px), turned the right way up, as a JPEG data URL. */
+    private String jpegDataUrl(Uri u) throws Exception {
+        android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        try (InputStream in = getContentResolver().openInputStream(u)) { android.graphics.BitmapFactory.decodeStream(in, null, o); }
+        int big = Math.max(o.outWidth, o.outHeight), sample = 1;
+        while (big / (sample * 2) >= 1400) sample *= 2;
+        android.graphics.BitmapFactory.Options o2 = new android.graphics.BitmapFactory.Options();
+        o2.inSampleSize = sample;
+        android.graphics.Bitmap bm;
+        try (InputStream in = getContentResolver().openInputStream(u)) { bm = android.graphics.BitmapFactory.decodeStream(in, null, o2); }
+        if (bm == null) throw new Exception("not an image");
+        int rot = 0;
+        try (InputStream in = getContentResolver().openInputStream(u)) {
+            int or = new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1);
+            rot = or == 6 ? 90 : or == 3 ? 180 : or == 8 ? 270 : 0;
+        } catch (Exception ignored) { }
+        float sc = Math.min(1f, 1400f / Math.max(bm.getWidth(), bm.getHeight()));
+        android.graphics.Matrix m = new android.graphics.Matrix();
+        if (sc < 1f) m.postScale(sc, sc);
+        if (rot != 0) m.postRotate(rot);
+        if (sc < 1f || rot != 0) bm = android.graphics.Bitmap.createBitmap(bm, 0, 0, bm.getWidth(), bm.getHeight(), m, true);
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        bm.compress(android.graphics.Bitmap.CompressFormat.JPEG, 72, out);
+        new File(new File(getCacheDir(), "share"), "cam-shot.jpg").delete();
+        return "data:image/jpeg;base64," + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP);
+    }
+
+    private void sendContact(String json) {
+        final String js = json == null || json.equals("null") ? "null" : JSONObject.quote(json);
+        runOnUiThread(() -> web.evaluateJavascript("window.__contact && window.__contact(" + js + ")", null));
+    }
+    private void launchContactPick() {
+        try { startActivityForResult(new Intent(Intent.ACTION_PICK, android.provider.ContactsContract.CommonDataKinds.Phone.CONTENT_URI), REQ_CONTACT); }
+        catch (Exception e) { Toast.makeText(this, "No contacts app found", Toast.LENGTH_LONG).show(); }
+    }
+    /** Name, number and a small photo of the contact that was picked. */
+    private String readContact(Uri u) {
+        JSONObject o = new JSONObject();
+        try (android.database.Cursor c = getContentResolver().query(u, new String[]{"display_name", "data1", "photo_thumb_uri"}, null, null, null)) {
+            if (c != null && c.moveToFirst()) {
+                o.put("name", c.getString(0) == null ? "" : c.getString(0)).put("phone", c.getString(1) == null ? "" : c.getString(1));
+                String ph = c.getString(2);
+                if (ph != null) try {
+                    android.graphics.Bitmap bm;
+                    try (InputStream in = getContentResolver().openInputStream(Uri.parse(ph))) { bm = android.graphics.BitmapFactory.decodeStream(in, null, null); }
+                    if (bm != null) {
+                        int side = Math.min(bm.getWidth(), bm.getHeight());
+                        android.graphics.Matrix m = new android.graphics.Matrix(); float sc = 160f / side; if (sc < 1f) m.postScale(sc, sc);
+                        bm = android.graphics.Bitmap.createBitmap(bm, (bm.getWidth() - side) / 2, (bm.getHeight() - side) / 2, side, side, m, true);
+                        ByteArrayOutputStream out = new ByteArrayOutputStream(); bm.compress(android.graphics.Bitmap.CompressFormat.JPEG, 80, out);
+                        o.put("photo", "data:image/jpeg;base64," + android.util.Base64.encodeToString(out.toByteArray(), android.util.Base64.NO_WRAP));
+                    }
+                } catch (Throwable ignored) { }
+            }
+        } catch (Exception e) { return "{\"err\":\"read\"}"; }
+        return o.toString();
+    }
+
+    private void sendLoc(android.location.Location l, String err) {
+        if (l == null) { runOnUiThread(() -> web.evaluateJavascript("window.__loc && window.__loc(" + JSONObject.quote("{\"err\":\"" + err + "\"}") + ")", null)); return; }
+        new Thread(() -> {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("lat", l.getLatitude()).put("lng", l.getLongitude()).put("acc", Math.round(l.getAccuracy()));
+                try { // a street name if the phone's own map service can give one; fine without it
+                    java.util.List<android.location.Address> a = new android.location.Geocoder(this).getFromLocation(l.getLatitude(), l.getLongitude(), 1);
+                    if (a != null && !a.isEmpty()) {
+                        android.location.Address d = a.get(0);
+                        String s = d.getFeatureName() != null && !d.getFeatureName().matches("[\\d+ ]+") ? d.getFeatureName() : "";
+                        String area = d.getSubLocality() != null ? d.getSubLocality() : d.getLocality() != null ? d.getLocality() : "";
+                        o.put("place", (s + (s.isEmpty() || area.isEmpty() ? "" : ", ") + area).trim());
+                    }
+                } catch (Throwable ignored) { }
+            } catch (Exception ignored) { }
+            final String js = JSONObject.quote(o.toString());
+            runOnUiThread(() -> web.evaluateJavascript("window.__loc && window.__loc(" + js + ")", null));
+        }).start();
+    }
+
+    @SuppressWarnings({"MissingPermission", "deprecation"})
+    private void locNow() {
+        try {
+            android.location.LocationManager lm = getSystemService(android.location.LocationManager.class);
+            android.location.Location best = null;
+            for (String p : lm.getProviders(true)) { android.location.Location l = lm.getLastKnownLocation(p); if (l != null && (best == null || l.getTime() > best.getTime())) best = l; }
+            if (best != null && System.currentTimeMillis() - best.getTime() < 3 * 60000L) { sendLoc(best, null); return; }
+            String prov = lm.isProviderEnabled(android.location.LocationManager.GPS_PROVIDER) ? android.location.LocationManager.GPS_PROVIDER
+                    : lm.isProviderEnabled(android.location.LocationManager.NETWORK_PROVIDER) ? android.location.LocationManager.NETWORK_PROVIDER : null;
+            final android.location.Location fb = best;
+            if (prov == null) { if (fb != null) sendLoc(fb, null); else sendLoc(null, "off"); return; }
+            if (Build.VERSION.SDK_INT >= 30) {
+                lm.getCurrentLocation(prov, null, getMainExecutor(), l -> { if (l != null) sendLoc(l, null); else if (fb != null) sendLoc(fb, null); else sendLoc(null, "none"); });
+            } else {
+                lm.requestSingleUpdate(prov, new android.location.LocationListener() {
+                    @Override public void onLocationChanged(android.location.Location l) { sendLoc(l, null); }
+                    @Override public void onStatusChanged(String p, int s, Bundle b) { }
+                    @Override public void onProviderEnabled(String p) { }
+                    @Override public void onProviderDisabled(String p) { }
+                }, android.os.Looper.getMainLooper());
+            }
+        } catch (SecurityException e) { sendLoc(null, "denied"); } catch (Exception e) { sendLoc(null, "none"); }
     }
 
     class Bridge {
@@ -412,6 +555,131 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface public boolean isNight() { return MainActivity.this.isNight(); }
+
+        /* ---------- bank app notifications (instead of, or as well as, SMS) ---------- */
+        @JavascriptInterface public boolean notifAccess() {
+            String s = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
+            return s != null && s.contains(getPackageName());
+        }
+        @JavascriptInterface public void openNotifAccess() {
+            runOnUiThread(() -> { try { startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); } catch (Exception e) { Toast.makeText(MainActivity.this, "Open Settings › Notifications › Notification access", Toast.LENGTH_LONG).show(); } });
+        }
+        @JavascriptInterface public String notifApps() { String r = Store.read(MainActivity.this, "notif_apps.json"); return r == null ? "{}" : r; }
+
+        /* ---------- sync through one file in a cloud folder (Google Drive etc.); the cloud app does the uploading ---------- */
+        @JavascriptInterface public String syncState() { String r = Store.read(MainActivity.this, "sync_cfg.json"); return r == null ? "{}" : r; }
+        @JavascriptInterface public void syncPick(boolean create) {
+            Intent i = new Intent(create ? Intent.ACTION_CREATE_DOCUMENT : Intent.ACTION_OPEN_DOCUMENT);
+            i.addCategory(Intent.CATEGORY_OPENABLE);
+            i.setType(create ? "application/json" : "*/*");
+            if (create) i.putExtra(Intent.EXTRA_TITLE, "MoneyLog-sync.json");
+            i.putExtra("android.content.extra.SHOW_ADVANCED", true);
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+            runOnUiThread(() -> { try { startActivityForResult(i, create ? REQ_SYNC_NEW : REQ_SYNC_OPEN); } catch (Exception e) { Toast.makeText(MainActivity.this, "No file picker on this phone", Toast.LENGTH_LONG).show(); } });
+        }
+        @JavascriptInterface public void syncOff() {
+            try {
+                JSONObject o = new JSONObject(syncState());
+                if (o.has("uri")) getContentResolver().releasePersistableUriPermission(Uri.parse(o.getString("uri")), Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+            } catch (Exception ignored) { }
+            new File(getFilesDir(), "sync_cfg.json").delete();
+        }
+        /** Reads the sync file in the background; the page gets __syncData(text) or __syncData(null). */
+        @JavascriptInterface public void syncRead() {
+            new Thread(() -> {
+                String js = "null";
+                try { JSONObject o = new JSONObject(syncState()); js = JSONObject.quote(readText(Uri.parse(o.getString("uri")))); } catch (Throwable e) { js = "null"; }
+                final String f = js;
+                runOnUiThread(() -> web.evaluateJavascript("window.__syncData && window.__syncData(" + f + ")", null));
+            }).start();
+        }
+        /** Writes the sync file in the background; the page gets __syncDone("ok") or __syncDone("err:..."). */
+        @JavascriptInterface public void syncWrite(String text) {
+            new Thread(() -> {
+                String r;
+                try (OutputStream o = getContentResolver().openOutputStream(Uri.parse(new JSONObject(syncState()).getString("uri")), "wt")) {
+                    o.write(text.getBytes(StandardCharsets.UTF_8)); r = "ok";
+                } catch (Throwable e) { r = "err:" + e.getMessage(); }
+                final String f = JSONObject.quote(r);
+                runOnUiThread(() -> web.evaluateJavascript("window.__syncDone && window.__syncDone(" + f + ")", null));
+            }).start();
+        }
+
+        /* ---------- receipt photos: camera or gallery only when the person taps it (no camera permission needed) ---------- */
+        /** Like pickPhoto, and remembers which payment the photo is for, in case Android restarts MoneyLog while the camera is open. */
+        @JavascriptInterface public void pickPhoto2(boolean camera, String target) { Store.write(MainActivity.this, "photo_target.txt", target == null ? "" : target); pickPhoto(camera); }
+        /** The photo waiting from the camera or gallery ({target, data}), once. */
+        @JavascriptInterface public String takePhoto() { String r = Store.read(MainActivity.this, "photo_pending.json"); new File(getFilesDir(), "photo_pending.json").delete(); return r == null ? "" : r; }
+        @JavascriptInterface public void pickContact() {
+            runOnUiThread(() -> { if (has(Manifest.permission.READ_CONTACTS)) launchContactPick(); else requestPermissions(new String[]{Manifest.permission.READ_CONTACTS}, REQ_CONTACT_PERM); });
+        }
+        @JavascriptInterface public String clipText() {
+            try {
+                android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+                if (cm == null || !cm.hasPrimaryClip() || cm.getPrimaryClip().getItemCount() == 0) return "";
+                CharSequence t = cm.getPrimaryClip().getItemAt(0).coerceToText(MainActivity.this);
+                return t == null ? "" : t.toString();
+            } catch (Exception e) { return ""; }
+        }
+        @JavascriptInterface public void pickPhoto(boolean camera) {
+            runOnUiThread(() -> {
+                try {
+                    if (camera) {
+                        File dir = new File(getCacheDir(), "share"); dir.mkdirs();
+                        camFile = new File(dir, "cam-shot.jpg"); camFile.delete(); camFile.createNewFile();
+                        Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE);
+                        i.putExtra(android.provider.MediaStore.EXTRA_OUTPUT, Uri.parse("content://" + ShareProvider.AUTH + "/cam-shot.jpg"));
+                        i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                        startActivityForResult(i, REQ_PHOTO);
+                    } else {
+                        camFile = null;
+                        Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("image/*");
+                        startActivityForResult(Intent.createChooser(i, "Choose a photo"), REQ_PHOTO);
+                    }
+                } catch (Exception e) { Toast.makeText(MainActivity.this, camera ? "No camera app found" : "No photo picker found", Toast.LENGTH_LONG).show(); }
+            });
+        }
+        @JavascriptInterface public boolean putPhoto(String id, String dataUrl) {
+            try {
+                if (!id.matches("[A-Za-z0-9_\\-]+")) return false;
+                File d = new File(getFilesDir(), "photos"); d.mkdirs();
+                byte[] b = android.util.Base64.decode(dataUrl.substring(dataUrl.indexOf(',') + 1), android.util.Base64.DEFAULT);
+                try (FileOutputStream o = new FileOutputStream(new File(d, id + ".jpg"))) { o.write(b); }
+                return true;
+            } catch (Exception e) { return false; }
+        }
+        @JavascriptInterface public String getPhoto(String id) {
+            try {
+                if (!id.matches("[A-Za-z0-9_\\-]+")) return "";
+                File f = new File(new File(getFilesDir(), "photos"), id + ".jpg");
+                if (!f.exists()) return "";
+                byte[] b = new byte[(int) f.length()];
+                try (java.io.FileInputStream in = new java.io.FileInputStream(f)) { int off = 0, n; while (off < b.length && (n = in.read(b, off, b.length - off)) > 0) off += n; }
+                return "data:image/jpeg;base64," + android.util.Base64.encodeToString(b, android.util.Base64.NO_WRAP);
+            } catch (Exception e) { return ""; }
+        }
+        @JavascriptInterface public void delPhoto(String id) { if (id.matches("[A-Za-z0-9_\\-]+")) new File(new File(getFilesDir(), "photos"), id + ".jpg").delete(); }
+
+        /* ---------- where a payment was: asks for location only when the person taps "Use where I am" ---------- */
+        @JavascriptInterface public void getLocation() {
+            if (has(Manifest.permission.ACCESS_FINE_LOCATION) || has(Manifest.permission.ACCESS_COARSE_LOCATION)) { runOnUiThread(MainActivity.this::locNow); return; }
+            runOnUiThread(() -> requestPermissions(new String[]{Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOC));
+        }
+
+        /** Maps, WhatsApp, SMS: opens another app with a link (no internet needed by MoneyLog). */
+        @JavascriptInterface public void openIntent(String uri, String text) {
+            if (uri == null) return;
+            if (!(uri.startsWith("geo:") || uri.startsWith("smsto:") || uri.startsWith("https://wa.me/") || uri.startsWith("https://maps.google.com/") || uri.startsWith("whatsapp:"))) return;
+            runOnUiThread(() -> {
+                try {
+                    Intent i;
+                    if (uri.startsWith("smsto:")) { i = new Intent(Intent.ACTION_SENDTO, Uri.parse(uri)); if (text != null) i.putExtra("sms_body", text); }
+                    else if (uri.equals("whatsapp:share")) { i = new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text); i = Intent.createChooser(i, "Send"); }
+                    else i = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
+                    startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                } catch (Exception e) { Toast.makeText(MainActivity.this, "No app found for this", Toast.LENGTH_LONG).show(); }
+            });
+        }
 
         @JavascriptInterface public void setBars(String color, boolean light) {
             runOnUiThread(() -> {

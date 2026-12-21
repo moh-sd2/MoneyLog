@@ -1,6 +1,30 @@
 # What's new in MoneyLog
 
-The same list is in the app: Settings › Help & about › What's new.
+Newest first. Download any version from [Releases](https://github.com/moh-sd2/MoneyLog/releases).
+
+## 3.2 · December 2026
+
+- Features: turn trackers on or off (Settings › Trackers › Features); new installs choose them at the start
+- Clean look: long explanations fold behind a small i (switch it off in Settings to go back)
+- How MoneyLog works is full screen, with the moving screens and a Skip button
+- Payments: all filters behind one button; cards appear under the bank you pick
+- People: pick from your contacts for their number and photo
+- A payment's place: pick another place from Maps, or remove it
+- Receipt photos from the camera are kept even if Android closes MoneyLog meanwhile
+- Sync: help with finding Drive in the picker, and Send / Bring in by hand when that isn't possible
+
+## 3.1 · December 2026
+
+- Shared bill: add who you paid for; they owe you in People & loans, with a ready WhatsApp or SMS reminder and a nudge for you. When they pay you back by transfer, MoneyLog learns their name and closes it next time by itself
+- Bank app notifications: use your banking app's notifications instead of SMS, and teach it new messages like SMS
+- Your month can start on any day, e.g. your salary day (Settings › Money › Your month)
+- Budgets per day, with today's spending against them
+- Repeating payments: every few days, weeks, months or years, with an end date; asks on the day if no payment matched
+- A payment can have a place (and where you were) and a receipt photo; logged payments have an "Add more info?" button in the notification
+- Your cards: name them, sort and filter by card, and send everything on a card to one category
+- Sync between your phone and tablet through a file in Google Drive
+- First launch asks your language and currency, and can restore a backup; About & updates together; How MoneyLog works is a tap away (? in Settings)
+- Groceries start in your app language. Location, camera and photos are only asked for when you use them
 
 ## 3.0 · December 2026
 
@@ -140,3 +164,4 @@ The same list is in the app: Settings › Help & about › What's new.
 ## 1.0 · December 2026
 
 - First version
+

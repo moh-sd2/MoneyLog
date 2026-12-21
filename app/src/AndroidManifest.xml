@@ -1,17 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.moneylog.app"
-    android:versionCode="13"
-    android:versionName="3.0">
+    android:versionCode="15"
+    android:versionName="3.2">
 
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
 
-    <!-- reads Commercial Bank ("Cb SMS") messages only; nothing is ever sent anywhere -->
+    <!-- reads only the bank conversations you pick; nothing is ever sent anywhere (no internet permission) -->
     <uses-permission android:name="android.permission.READ_SMS" />
     <uses-permission android:name="android.permission.RECEIVE_SMS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- only asked when you tap "Use where I am" on a payment -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <!-- only asked when you tap "From contacts" for a person -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!-- lets the bank-app picker show app names (only apps with a launcher icon) -->
+    <queries><intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent></queries>
 
     <application
         android:label="MoneyLog"
@@ -82,6 +90,11 @@
         </receiver>
 
         <receiver android:name=".ActionReceiver" android:exported="false" />
+        <!-- optional: banking app notifications, only when you switch it on in Android's Notification access -->
+        <service android:name=".NotifListener" android:label="MoneyLog: bank app notifications" android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter><action android:name="android.service.notification.NotificationListenerService" /></intent-filter>
+        </service>
         <receiver android:name=".Widgets$Month" android:exported="false" android:label="MoneyLog · This month">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_month_info" />

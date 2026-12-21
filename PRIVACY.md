@@ -1,13 +1,16 @@
 # MoneyLog privacy policy
 
-*Last updated: 20 December 2026*
+*Last updated: 21 December 2026*
 
 MoneyLog is built so that your financial information never leaves your phone.
 
 ## What the app reads
 
 - **Bank SMS.** With your permission, MoneyLog reads text messages from the bank conversations you choose, to find payments, money received and cash withdrawals. Messages from any other sender are ignored. You can choose not to give this permission. The app then works with manual entries only.
-- **Files you pick.** When you restore a backup, import records or add a logo or photo, the app reads only the file you choose.
+- **Banking app notifications (optional).** If you switch on notification access for MoneyLog and tick your banking app, it reads that app's notifications to find payments. Notifications from other apps are not kept; for the list of apps to tick, it only remembers the names of apps whose notifications mention money, with the latest one.
+- **Location (optional).** Only when you tap *Use where I am* on a payment. The place is saved with that payment, on your phone.
+- **Camera and photos (optional).** Only when you tap *Take a photo* or *From gallery* for a receipt. The photo is saved inside the app.
+- **Files you pick.** When you restore a backup, import records, link a sync file or add a logo or photo, the app reads only the file you choose.
 
 ## What the app stores
 
@@ -17,7 +20,9 @@ Your payments, categories, settings and everything else you enter are stored **o
 
 **Nothing.** MoneyLog does not request the Android internet permission, so it cannot connect to any server. It has no analytics, no ads, no tracking and no account.
 
-Files leave your phone only when **you** send them: a backup, export or CSV that you share or save, or the weekly backup written to a folder you choose. Where they go after that is up to you.
+Files leave your phone only when **you** send them: a backup, export or CSV that you share or save, the weekly backup written to a folder you choose, or the sync file you link in a cloud folder (your cloud app, not MoneyLog, uploads it). Where they go after that is up to you.
+
+Reminders to people who owe you are opened in WhatsApp or your SMS app with the text ready; you decide whether to send them.
 
 ## Notifications
 

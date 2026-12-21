@@ -95,6 +95,61 @@ public final class Store {
         return null;
     }
 
+    /** Which bank an app is, from the banking apps chosen in Settings (bank app notifications). null = not tracked. */
+    static String appBank(String pkg, JSONObject rules) {
+        JSONArray a = rules.optJSONArray("apps");
+        if (a == null) return null;
+        for (int i = 0; i < a.length(); i++) {
+            JSONObject o = a.optJSONObject(i);
+            if (o != null && pkg.equals(o.optString("pkg"))) return o.optString("bank", "other");
+        }
+        return null;
+    }
+
+    private static String appLabel(Context c, String pkg) {
+        try { return String.valueOf(c.getPackageManager().getApplicationLabel(c.getPackageManager().getApplicationInfo(pkg, 0))); }
+        catch (Exception e) {
+            String[] p = pkg.split("\\.");
+            StringBuilder sb = new StringBuilder();
+            for (String w : p) { if (w.equals("com") || w.equals("android") || w.equals("app") || w.equals("mobile") || w.length() < 2) continue; if (sb.length() > 0) sb.append(' '); sb.append(Character.toUpperCase(w.charAt(0))).append(w.substring(1)); }
+            return sb.length() == 0 ? pkg : sb.toString();
+        }
+    }
+
+    /** Remembers apps whose notifications look like money movements (name + one sample), so they can be picked. */
+    static synchronized void seenApp(Context c, String pkg, String body) {
+        try {
+            if (SmsParser.parse(body) == null) return;
+            String r = read(c, "notif_apps.json");
+            JSONObject all = r == null ? new JSONObject() : new JSONObject(r);
+            JSONObject o = all.optJSONObject(pkg);
+            if (o == null) {
+                if (all.length() >= 25) return;
+                o = new JSONObject().put("pkg", pkg).put("name", appLabel(c, pkg)).put("n", 0);
+            }
+            o.put("n", o.optInt("n") + 1).put("ts", System.currentTimeMillis()).put("last", body.length() > 160 ? body.substring(0, 160) + "…" : body);
+            all.put(pkg, o);
+            write(c, "notif_apps.json", all.toString());
+        } catch (Exception ignored) { }
+    }
+
+    /** Apps re-post the same notification when it updates: skip one seen in the last 10 minutes. */
+    static synchronized boolean dupNotif(Context c, String pkg, String body) {
+        try {
+            String k = pkg + "|" + body.hashCode();
+            String r = read(c, "notif_seen.json");
+            JSONObject o = r == null ? new JSONObject() : new JSONObject(r);
+            long now = System.currentTimeMillis();
+            if (now - o.optLong(k, 0) < 10 * 60000L) return true;
+            JSONObject keep = new JSONObject();
+            java.util.Iterator<String> it = o.keys();
+            while (it.hasNext()) { String x = it.next(); if (now - o.optLong(x) < 24 * 3600000L) keep.put(x, o.optLong(x)); }
+            keep.put(k, now);
+            write(c, "notif_seen.json", keep.toString());
+        } catch (Exception ignored) { }
+        return false;
+    }
+
     /** The bank messages received around a time (for showing the original SMS of an older payment). */
     static JSONArray smsAt(Context c, long ts) {
         JSONArray out = new JSONArray();
@@ -138,6 +193,7 @@ public final class Store {
             o.put("bank", bank == null ? "cbq" : bank);
             o.put("body", body.length() > 700 ? body.substring(0, 700) : body);
             String cd = p.optString("card", "").replaceAll("\\D", "");
+            if (cd.length() < 4) { java.util.regex.Matcher cm = Pattern.compile("(?i)(?:card|بطاقة)[^\\d]{0,22}?(?:ending|\\*+|x+|no\\.?|#)\\s*(?:in\\s*)?(\\d{4})\\b").matcher(body); if (cm.find()) cd = cm.group(1); }
             if (cd.length() >= 4) o.put("card4", cd.substring(cd.length() - 4));
             if ("billpay".equals(kind)) { // remember which bill it was for the "Account Debited" SMS that follows
                 write(c, "lastbill.json", new JSONObject().put("amt", amt).put("ts", ts).put("party", party).toString());
@@ -174,6 +230,11 @@ public final class Store {
                 if ("share".equals(act)) o.put("share", true);
                 return o.put("type", "pending").put("suggest", suggest(P, in));
             }
+            JSONObject cards = rules.optJSONObject("cards"); // "everything on card ending 1234 goes to ..."
+            JSONObject cr = cards == null || !o.has("card4") ? null : cards.optJSONObject(o.getString("card4"));
+            if (cr != null && !in && !cr.optString("cat").isEmpty()) return o.put("type", "tx").put("cat", cr.optString("cat"));
+            JSONObject payers = rules.optJSONObject("payers"); // names learned from people paying you back
+            if (in && payers != null && payers.has(o.getString("key"))) return o.put("type", "repay").put("who", payers.optString(o.getString("key")));
             JSONObject shop = rules.optJSONObject("shops");
             JSONObject r = shop == null ? null : shop.optJSONObject(o.getString("key"));
             if (r != null && !in) return o.put("type", "tx").put("item", r.optString("item", o.getString("item"))).put("cat", r.getString("cat"));
@@ -264,8 +325,20 @@ public final class Store {
             String title = (in ? "+" : "") + money(it.getDouble("amt")) + " · " + it.getString("item");
             if ("tx".equals(type)) {
                 if (!rules.optBoolean("notifyAuto", true)) return;
+                boolean ar = "ar".equals(rules.optString("lang"));
+                Intent more = new Intent(c, MainActivity.class).putExtra("open", "tx").putExtra("qid", "tx:" + qid)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                PendingIntent morePi = PendingIntent.getActivity(c, nid * 4 + 3, more, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
                 Notification n = new Notification.Builder(c, CH_LOG).setSmallIcon(smallIcon(c)).setContentTitle(title)
-                        .setContentText("Logged under " + catName(rules, it.getString("cat"))).setContentIntent(openPi).setAutoCancel(true).build();
+                        .setContentText((ar ? "سُجّلت في " : "Logged under ") + catName(rules, it.getString("cat"))).setContentIntent(morePi).setAutoCancel(true)
+                        .addAction(new Notification.Action.Builder(null, ar ? "إضافة تفاصيل؟" : "Add more info?", morePi).build()).build();
+                nm.notify(nid, n);
+                return;
+            }
+            if ("repay".equals(type)) {
+                boolean ar = "ar".equals(rules.optString("lang"));
+                Notification n = new Notification.Builder(c, CH_LOG).setSmallIcon(smallIcon(c)).setContentTitle(title)
+                        .setContentText(ar ? it.optString("who") + " سدّد لك" : it.optString("who") + " paid you back").setContentIntent(openPi).setAutoCancel(true).build();
                 nm.notify(nid, n);
                 return;
             }
