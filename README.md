@@ -14,7 +14,10 @@
   <a href="https://ko-fi.com/moh93"><img alt="Buy me a coffee on Ko-fi" src="https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-C2410C?style=for-the-badge&logo=ko-fi&logoColor=white"></a>
 </p>
 
-<p align="center">Android 8 or newer · English and العربية · no account · <b>no internet permission at all</b></p>
+<p align="center">Android 8 or newer · English and العربية · <b>no internet permission at all</b></p>
+
+<h3 align="center">🔓 No sign-in required</h3>
+<p align="center">No account, no email, no phone number, no password. Install it and start.</p>
 
 ---
 
@@ -79,7 +82,8 @@ Most budgeting apps want you to type every payment, or to link your bank account
 
 ## Your data and privacy
 
-- The app has **no internet permission**, so it cannot send anything anywhere. It doesn't use analytics, ads or an account.
+- **No sign-in required.** There is no account to create, and MoneyLog never asks for your bank login.
+- The app has **no internet permission**, so it cannot send anything anywhere. It doesn't use analytics or ads.
 - It only reads SMS from the bank conversations you pick, or notifications from the banking apps you tick, and only to find payments.
 - Location, camera and photos are asked for only when you tap *Use where I am* or *Take a photo* on a payment.
 - Everything is stored inside the app on your phone. Back it up from *Settings › Back up, export & restore*, or turn on the weekly backup.
@@ -109,6 +113,8 @@ The source is here so you can see exactly what the app does with your messages. 
 ## بالعربية
 
 **MoneyLog** يسجّل مصروفك تلقائياً من رسائل البنك أو إشعارات تطبيق البنك على هاتفك، دون إنترنت ودون حساب، مع أي بنك وأي عملة. فيه الميزانيات (شهرية أو يومية) وهدف الادخار والفواتير المشتركة والبقالة و**متتبع الزكاة** بالحول الهجري والنصاب، والثروة الحالية وصافي الثروة، وفواتير الكهرباء والماء، والرحلات والقروض، والمزامنة بين الهاتف والتابلت.
+
+**لا حاجة إلى تسجيل الدخول.** لا حساب ولا بريد إلكتروني ولا رقم هاتف: ثبّته وابدأ مباشرة.
 
 نزّل أحدث إصدار من **[صفحة الإصدارات](https://github.com/moh-sd2/MoneyLog/releases/latest)**. **في أول تثبيت فقط** أوقف Play Protect مؤقتاً (متجر Play ← صورتك ← Play Protect ← ⚙ ← أوقف فحص التطبيقات)، ثم افتح ملف `MoneyLog-x.y.apk` وثبّته، ثم أعد تشغيل Play Protect. التحديثات تُثبَّت فوق القديم وتحتفظ بكل بياناتك.
 
