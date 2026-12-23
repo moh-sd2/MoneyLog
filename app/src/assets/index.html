@@ -609,6 +609,57 @@ input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}
 .srow2{display:flex;gap:8px;align-items:center}.srow2 .search{flex:1;margin:0}
 .fbtn{position:relative;width:46px;height:46px;border-radius:14px;border:0;background:var(--surface);box-shadow:var(--sh1);color:var(--text);display:flex;align-items:center;justify-content:center}.fbtn.on,.fbtn.open{background:var(--accent);color:#fff}.fbtn b{position:absolute;top:-4px;inset-inline-end:-4px;min-width:18px;height:18px;border-radius:9px;background:var(--bad);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
 .fpanel{background:var(--surface);border-radius:16px;padding:6px 10px;margin:10px 0 4px;box-shadow:var(--sh1)}.flbl{font-size:11.5px;color:var(--muted);font-weight:600;margin:8px 4px -2px;text-transform:uppercase;letter-spacing:.04em}
+/* v3.3 */
+.splm{display:inline-flex;align-items:center;gap:1px;vertical-align:-3px;padding:1px 5px;border-radius:99px;background:var(--warnSoft);color:var(--warn)}.splm.ok{background:var(--goodSoft);color:var(--good)}
+.splm svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.splm svg+svg{width:11px;height:11px;stroke-width:2.8}
+.item .end .splm{display:inline-flex;color:var(--warn);opacity:1;margin:0}.item .end .splm.ok{color:var(--good)}
+.splbox{background:var(--warnSoft);border-radius:16px;padding:12px 14px;margin-bottom:12px}.splbox.ok{background:var(--goodSoft)}
+.splp{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.splp .linkbtn{margin:6px 0 4px}.splp .smsbox{background:var(--surface);margin:4px 0 6px}
+.pmsg{padding:6px 12px;font-size:12.5px}
+.warnt{color:var(--warn)}
+.item .mid span span{display:inline;font-size:inherit}
+.note2{font-size:12.5px;color:var(--muted);line-height:1.5;margin:-2px 2px 12px}.note2.warnt{color:var(--warn);font-weight:600}
+.fold{margin-top:12px}.fold summary{cursor:pointer;list-style:none;font-weight:650;font-size:13.5px;color:var(--accent);padding:10px 6px}.fold summary::-webkit-details-marker{display:none}.fold summary::after{content:'›';display:inline-block;margin-inline-start:6px;transition:transform .2s}.fold[open] summary::after{transform:rotate(90deg)}
+
+/* PC view (only inside the HTML file made by "View on a computer") */
+.pchide,html.mlpc .fab,html.mlpc .gear,html.mlpc .sheet .grab,html.mlpc .catbtn:not(.on),html.mlpc #f-trip svg.ic{display:none!important}
+html.mlpc{scrollbar-width:thin}html.mlpc *{scrollbar-width:thin}html.mlpc[data-theme=dark]{color-scheme:dark}
+html.mlpc input:disabled::placeholder{color:transparent;-webkit-text-fill-color:transparent}
+html.mlpc body{-webkit-user-select:text;user-select:text}
+html.mlpc .sheet .toggle,html.mlpc .x5 .toggle,html.mlpc .catgrid{pointer-events:none}
+html.mlpc input:disabled,html.mlpc select:disabled,html.mlpc textarea:disabled{opacity:1;-webkit-text-fill-color:currentColor;color:var(--text)}
+html.mlpc button:focus-visible,html.mlpc input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pclogo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--h1),var(--h3));display:grid;place-items:center;flex:none}.pclogo svg{width:23px;height:23px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pcb{display:flex;align-items:center;gap:11px;padding:2px 8px 12px}.pcb b{display:block;font-size:16px}.pcup{font-size:12px;color:var(--muted)}
+.pcopen{justify-content:center;margin:0 4px 10px!important}
+.pci{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;font-size:14.5px;font-weight:600;color:var(--muted);text-align:start;transition:background .2s,color .2s}.pci:hover{background:var(--surface2);color:var(--text)}.pci.on{background:var(--accentSoft);color:var(--accent)}
+.pci .ic{width:20px;height:20px;flex:none}
+.pcend{margin-top:auto;padding-top:14px;font-size:12px;line-height:1.5}.pcend .muted{padding:8px 12px 0}.pcend .pci{width:100%}
+#pclock input{height:48px;border-radius:14px;border:0;padding:0 16px;font-size:16px;width:min(300px,78vw);background:#fff;color:#111}#pclock form{display:grid;gap:10px;margin-top:8px}#pclock .btn{background:rgba(0,0,0,.35);color:#fff}#pclock .pcx{color:#fff;opacity:.85;padding:8px 16px}.pcerr{min-height:20px;font-weight:650}
+#pclock .pclogo{width:72px;height:72px;border-radius:22px;background:rgba(255,255,255,.18)}#pclock .pclogo svg{width:38px;height:38px}
+@media (max-width:899px){
+  #pcside{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:10px 14px 0;max-width:560px;margin:0 auto}#pcside>*{flex:none}#pcside .sgrp,#pcside .main,#pcside .pcend .muted,#pcside .pclogo{display:none}
+  #pcside .pcb{padding:0}.pcopen{margin:0!important}#pcside .pci{padding:8px 12px;background:var(--surface);font-size:13px}#pcside .pcend{margin:0;padding:0}
+}
+@media (min-width:900px){
+  html.mlpc #nav{display:none}
+  #pcside{position:fixed;inset-block:0;inset-inline-start:0;width:252px;display:flex;flex-direction:column;gap:2px;padding:18px 12px;background:var(--surface);border-inline-end:1px solid var(--line);overflow-y:auto;z-index:25}
+  html.mlpc #app{max-width:none;margin:0;margin-inline-start:252px}
+  html.mlpc #top{padding:22px 34px 12px;max-width:1240px}html.mlpc #top .ttl{font-size:26px}
+  html.mlpc #view{padding:4px 34px 60px;max-width:1240px}
+  html.mlpc[data-v=home] #view,html.mlpc[data-v=stats] #view{columns:2;column-gap:20px}
+  html.mlpc[data-v=home] #view>*,html.mlpc[data-v=stats] #view>*{break-inside:avoid}
+  html.mlpc #view>.section-t{break-after:avoid}
+  html.mlpc[data-v=stats] #view>.stab,html.mlpc[data-v=stats] #view>.stab+.chips{column-span:all}
+  html.mlpc[data-v=pay] #view,html.mlpc[data-v=x5] #view{max-width:960px}
+  html.mlpc .item[onclick]:hover{background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:12px}
+  html.mlpc .item[onclick],html.mlpc .press{cursor:pointer}
+  html.mlpc .ggrid{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}
+  html.mlpc .sheet{top:50%;bottom:auto;width:min(92vw,720px);max-height:88vh;border-radius:26px;padding:22px 26px 26px;opacity:0;transform:translate(-50%,-46%) scale(.97);transition:transform .3s var(--ease),opacity .22s,visibility 0s .3s;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+  html.mlpc .sheet.on{opacity:1;transform:translate(-50%,-50%);transition:transform .3s var(--ease),opacity .22s}
+  html.mlpc .sheet:has(.bigchart){width:min(94vw,1160px)}
+  html.mlpc #toast{bottom:34px}
+}
 </style>
 <script src="seed.js"></script>
 <script src="lang-ar.js"></script>
@@ -669,7 +720,7 @@ const THEMES = {
   gold:   {name:'Gold',   l:['#B08900','#E0B526','#F2D06B','#B08900','#5C4600','#F6F4EC'], d:['#E0B526','#F5DE8C','#F2D06B','#B08900','#5C4600','#0F0D08']},
   mono:   {name:'Graphite', l:['#343A40','#6C757D','#ADB5BD','#495057','#16191C','#F1F2F3'], d:['#CED4DA','#F1F3F5','#868E96','#495057','#16191C','#0A0B0C']},
 };
-const APP_VER = '3.2';
+const APP_VER = '3.3';
 const GH_URL = 'https://github.com/moh-sd2/MoneyLog', GH_REL = GH_URL + '/releases/latest';
 /* Your support link (Ko-fi, Buy Me a Coffee or PayPal.me). Paste it between the quotes, e.g. 'https://ko-fi.com/yourname'.
    While it is empty, the "Buy me a coffee" button stays hidden. */
@@ -713,7 +764,7 @@ function shopKey(p) {
 let DB, saveT = 0;
 function load() {
   let raw = null;
-  try { raw = B ? B.load() : localStorage.getItem('moneylog'); } catch (e) {}
+  try { raw = window.ML_PC ? ML_PC.raw : B ? B.load() : localStorage.getItem('moneylog'); } catch (e) {}
   if (raw) { try { DB = JSON.parse(raw); } catch (e) { DB = null; } }
   if (!DB) {
     DB = JSON.parse(JSON.stringify(window.SEED));
@@ -757,7 +808,7 @@ function grocIcon(g) {
 }
 function save(now) {
   clearTimeout(saveT);
-  const go = () => { const s = JSON.stringify(DB); try { B ? B.save(s) : localStorage.setItem('moneylog', s); } catch (e) {} };
+  const go = () => { if (window.ML_PC) return; const s = JSON.stringify(DB); try { B ? B.save(s) : localStorage.setItem('moneylog', s); } catch (e) {} };
   now ? go() : (saveT = setTimeout(go, 250));
 }
 function syncRules() {
@@ -807,7 +858,7 @@ function merge(items) {
     remember(it);
     DB.lastScan = Math.max(DB.lastScan || 0, it.ts);
     if (it.type === 'tx') { setTimeout(() => upMatch(DB.tx.find(t => t.id === it.qid)), 0); DB.tx.push({id: it.qid, d: it.d, m: cyc(it.d), item: it.item, amt: it.amt, cat: it.cat, note: '', src: 'sms', party: it.party, bank: it.bank, ts: it.ts, card4: it.card4, sms: it.body}); added++; }
-    else if (it.type === 'repay' && owedOpen().some(p => normP(p.name) === normP(it.who))) { const extra = applyRepay(it.who, it.amt, it.d, it.item); DB.skipped.unshift({d: it.d, party: it.party, amt: it.amt, why: 'Paid back by ' + it.who}); toast(it.who + ' paid you back ' + fmt2(Math.abs(it.amt))); if (extra > .5) { DB.pending.push(Object.assign({}, it, {type: 'pending', qid: it.qid + 'x', smsKey: it.smsKey + 'x', amt: -extra, why: 'More than ' + it.who + ' owed'})); asks++; } else added++; }
+    else if (it.type === 'repay' && owedOpen().some(p => normP(p.name) === normP(it.who))) { const extra = applyRepay(it.who, it.amt, it.d, it.item, it); DB.skipped.unshift({d: it.d, party: it.party, amt: it.amt, why: 'Paid back by ' + it.who}); toast(it.who + ' paid you back ' + fmt2(Math.abs(it.amt))); if (extra > .5) { DB.pending.push(Object.assign({}, it, {type: 'pending', qid: it.qid + 'x', smsKey: it.smsKey + 'x', amt: -extra, why: 'More than ' + it.who + ' owed'})); asks++; } else added++; }
     else if (it.type === 'repay') { DB.pending.push(Object.assign(it, {type: 'pending', why: 'Money in', suggest: ['in']})); asks++; }
     else if (it.type === 'pending' || it.type === 'unknown') { DB.pending.push(it); asks++; }
     else if (it.type === 'salary') {
@@ -1298,7 +1349,7 @@ function openPeriod() {
 function txRow(t) {
   const c = CAT(t.cat), sp = parts(t).length > 1;
   const sub = [t.note, sp ? parts(t).map(p => CAT(p.cat).name + ' ' + fmt0(p.amt)).join(' + ') : c.name].filter(Boolean).join(' · ');
-  return `<div class="item" onclick="${t.src === 'zakat' ? `openZPay((DB.zakat.pays.find(p=>p.tx==='${t.id}')||{}).id)` : `openTx(DB.tx.find(x=>x.id==='${t.id}'))`}">${sp ? splitIcon(t) : catIcon(t.cat)}<div class="mid"><b dir="auto">${esc(t.item)}</b><span dir="auto">${esc(sub)}</span></div><div class="end"><b class="num ${t.amt < 0 ? 'good' : ''}">${t.amt < 0 ? '+' : ''}${fmt2(Math.abs(t.amt))}</b><span>${t.src === 'sms' ? bankLogo(bankOfTx(t), 13) + (BANKS[bankOfTx(t)] || BANKS.other).short : t.src === 'cash' ? 'Cash' : ''}${t.paid != null ? ' · split' : ''}${t.photo ? ' <svg class="ic xs"><use href="#i-camera"/></svg>' : ''}${t.place || t.geo ? ' <svg class="ic xs"><use href="#i-pin"/></svg>' : ''}</span></div></div>`;
+  return `<div class="item" onclick="${t.src === 'zakat' ? `openZPay((DB.zakat.pays.find(p=>p.tx==='${t.id}')||{}).id)` : `openTx(DB.tx.find(x=>x.id==='${t.id}'))`}">${sp ? splitIcon(t) : catIcon(t.cat)}<div class="mid"><b dir="auto">${esc(t.item)}</b><span dir="auto">${esc(sub)}</span></div><div class="end"><b class="num ${t.amt < 0 ? 'good' : ''}">${t.amt < 0 ? '+' : ''}${fmt2(Math.abs(t.amt))}</b><span>${t.src === 'sms' ? bankLogo(bankOfTx(t), 13) + (BANKS[bankOfTx(t)] || BANKS.other).short : t.src === 'cash' ? 'Cash' : ''}${splitMark(t)}${t.photo ? ' <svg class="ic xs"><use href="#i-camera"/></svg>' : ''}${t.place || t.geo ? ' <svg class="ic xs"><use href="#i-pin"/></svg>' : ''}</span></div></div>`;
 }
 
 /* ---------- full pie with tappable slices ---------- */
@@ -3710,7 +3761,7 @@ function loyLogo(pg, size) { size = size || 44; return pg.logo ? `<img src="${pg
 function openLoyalty(f) {
   const L = LOY();
   openSheet(`<h2>Loyalty points <i class="beta">beta</i></h2><div class="subt">Your airline and shop points, worked out from your payments with your own rules. Faster than opening each app.</div>
-    ${L.map(pg => { const c = loyCalc(pg); return `<div class="card press" style="box-shadow:none;background:var(--surface2)" onclick="openLoyProg('${pg.id}')"><div class="row" style="gap:12px;align-items:center">${loyLogo(pg)}<div style="flex:1;min-width:0"><b dir="auto">${esc(pg.name)}</b><div class="muted" style="font-size:12.5px">${pg.member ? '#' + esc(pg.member) + ' · ' : ''}${(pg.rules || []).length} rule${(pg.rules || []).length === 1 ? '' : 's'}</div></div><div style="text-align:end"><b class="num" style="font-size:20px">${fmt0(c.bal)}</b><div class="muted" style="font-size:12px" dir="auto">${esc(pg.unit || 'points')}</div></div></div>
+    ${L.map(pg => { const c = loyCalc(pg); return `<div class="card press" style="box-shadow:none;background:var(--surface2)" onclick="openLoyProg('${pg.id}')"><div class="row" style="gap:12px;align-items:center">${loyLogo(pg)}<div style="flex:1;min-width:0"><b dir="auto">${esc(pg.name)}</b><div class="muted" style="font-size:12.5px">${pg.member ? '#' + esc(pg.member) + ' · ' : ''}${(pg.rules || []).length} rule${(pg.rules || []).length === 1 ? '' : 's'}</div><div class="muted" style="font-size:12px">${loyUpdLine(pg)}</div></div><div style="text-align:end"><b class="num" style="font-size:20px">${fmt0(c.bal)}</b><div class="muted" style="font-size:12px" dir="auto">${esc(pg.unit || 'points')}</div></div></div>
       ${pg.member ? `<button class="linkbtn" style="margin-top:6px" onclick="event.stopPropagation();copyText('${esc(pg.member)}','Member number copied')">Copy member number</button>` : ''}</div>`; }).join('') || '<div class="empty" style="padding:22px 0">No programs yet. Add one, e.g. Qatar Airways Privilege Club (Avios).</div>'}
     <button class="btn" style="margin-top:6px" onclick="openLoyEdit()"><svg class="ic sm"><use href="#i-plus"/></svg>Add a program</button>
     <div class="muted" style="font-size:12px;margin:12px 4px 0">Beta: points are an estimate from your rules. Check the program's own app now and then and correct the balance.</div>`, null, P_SET(f));
@@ -3730,7 +3781,7 @@ function openLoyEdit(id) {
     const grab = () => Object.assign(pg, {name: s.querySelector('#ly-n').value.trim(), unit: s.querySelector('#ly-u').value.trim() || 'points', member: s.querySelector('#ly-m').value.trim(), logo, rem, start: {d: s.querySelector('#ly-d').value || today(), bal: +s.querySelector('#ly-b').value || 0}});
     s.querySelector('#ly-img').onclick = () => { grab(); if (!pg.name) { toast('Type the program name first'); return; } if (!LOY().includes(pg)) LOY().push(pg); save(); pickImage(src => openCrop(src, {title: 'Crop the logo', png: true, contain: true, out: 200}, url => { pg.logo = url; save(); openLoyEdit(pg.id); }, () => openLoyEdit(pg.id), 'Program')); };
     const nr = s.querySelector('#ly-noimg'); if (nr) nr.onclick = () => { logo = ''; pg.logo = ''; s.querySelector('#ly-lg').innerHTML = loyLogo(pg, 56); nr.remove(); };
-    s.querySelector('#ly-ok').onclick = () => { grab(); if (!pg.name) { toast('Type the program name'); return; } const first = !LOY().includes(pg) || !(pg.rules || []).length; if (!LOY().includes(pg)) LOY().push(pg); save(); first ? openLoyRule(pg.id) : openLoyProg(pg.id); };
+    s.querySelector('#ly-ok').onclick = () => { const b0 = JSON.stringify(pg.start || {}); grab(); if (isNew || JSON.stringify(pg.start) !== b0) pg.upd = today(); if (!pg.name) { toast('Type the program name'); return; } const first = !LOY().includes(pg) || !(pg.rules || []).length; if (!LOY().includes(pg)) LOY().push(pg); save(); first ? openLoyRule(pg.id) : openLoyProg(pg.id); };
     const del = s.querySelector('#ly-del'); if (del) del.onclick = () => { if (!del.dataset.sure) { del.dataset.sure = 1; del.textContent = 'Tap again to delete'; return; } DB.loyalty = LOY().filter(x => x !== pg); save(); openLoyalty(1); };
   }, isNew ? () => openLoyalty(1) : () => openLoyProg(pg.id), isNew ? 'Loyalty points' : 'Program');
 }
@@ -3747,7 +3798,7 @@ function openLoyProg(id, tab) {
     : `<div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${(pg.rules || []).map(r => `<div class="item press" onclick="openLoyRule('${pg.id}','${r.id}')">${sIcon('s-target', '#5C1A3B')}<div class="mid"><b>${fmt2(+r.pts || 1).replace(/\.00$/, '')} ${u} per ${CUR} ${fmt2(+r.per || 1).replace(/\.00$/, '')}</b><span dir="auto">${loyRuleText(r)}</span></div><div class="end"><b class="num">${c.earned.filter(e => e.r === r).length}</b><span>payments</span></div></div>`).join('') || '<div class="muted" style="padding:12px 0">No rules yet.</div>'}</div>
       <div class="muted" style="font-size:12px;margin:8px 4px">A payment uses the first rule it matches, top to bottom.</div>
       <button class="btn ghost" onclick="openLoyRule('${pg.id}')"><svg class="ic sm"><use href="#i-plus"/></svg>Add a rule</button>`;
-  openSheet(`<div class="row" style="gap:14px;align-items:center;margin-bottom:10px">${loyLogo(pg, 56)}<div style="flex:1;min-width:0"><h2 style="margin:0" dir="auto">${esc(pg.name)}</h2><div class="muted" style="font-size:13px">${c.earned.length} payments · ${fmt0(c.auto)} from payments · ${fmt0(c.man)} by hand</div></div></div>
+  openSheet(`<div class="row" style="gap:14px;align-items:center;margin-bottom:10px">${loyLogo(pg, 56)}<div style="flex:1;min-width:0"><h2 style="margin:0" dir="auto">${esc(pg.name)}</h2><div class="muted" style="font-size:13px">${c.earned.length} payments · ${fmt0(c.auto)} from payments · ${fmt0(c.man)} by hand</div><div class="muted press" style="font-size:12.5px" onclick="openLoyEdit('${pg.id}')">${loyUpdLine(pg)}</div></div></div>
     <div class="card" style="box-shadow:none;background:linear-gradient(135deg,#5C1A3B,#8A1538);color:#fff"><div style="font-size:12.5px;opacity:.9">Balance</div><div style="font-size:30px;font-weight:800"><span class="num">${fmt0(c.bal)}</span> <span style="font-size:16px" dir="auto">${u}</span></div>
       ${pg.member ? `<button class="press" style="margin-top:6px;background:rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:6px 12px;font-size:13px;font-weight:700" onclick="copyText('${esc(pg.member)}','Member number copied')">#${esc(pg.member)} · Copy</button>` : ''}</div>
     <div class="dtabs"><button class="${tab === 'log' ? 'on' : ''}" onclick="openLoyProg('${pg.id}','log')">Log</button><button class="${tab === 'rules' ? 'on' : ''}" onclick="openLoyProg('${pg.id}','rules')">Rules</button></div>${body}
@@ -3790,7 +3841,7 @@ function openLoyMan(pid, mid) {
     <button class="btn" id="lm-ok">${isNew ? 'Add' : 'Save'}</button>${isNew ? '' : '<button class="btn danger" style="margin-top:10px" id="lm-del">Delete</button>'}`, s => {
     s.querySelector('#lm-u').onclick = e => { const b = e.target.closest('[data-u]'); if (!b) return; use = b.dataset.u === '1'; s.querySelectorAll('#lm-u button').forEach(x => x.classList.toggle('on', x === b)); if (use && src !== 'Used for a reward') { src = 'Used for a reward'; s.querySelectorAll('#lm-s button').forEach(x => x.classList.toggle('on', x.dataset.s === src)); } };
     s.querySelector('#lm-s').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; src = b.dataset.s; s.querySelectorAll('#lm-s button').forEach(x => x.classList.toggle('on', x === b)); haptic(); };
-    s.querySelector('#lm-ok').onclick = () => { const p = Math.abs(+s.querySelector('#lm-p').value || 0); if (!p) { toast('Type the points'); return; } Object.assign(m, {pts: use ? -p : p, src, d: s.querySelector('#lm-d').value || today(), note: s.querySelector('#lm-n').value.trim()}); if (isNew) (pg.manual = pg.manual || []).push(m); save(); openLoyProg(pid, 'log'); };
+    s.querySelector('#lm-ok').onclick = () => { const p = Math.abs(+s.querySelector('#lm-p').value || 0); if (!p) { toast('Type the points'); return; } Object.assign(m, {pts: use ? -p : p, src, d: s.querySelector('#lm-d').value || today(), note: s.querySelector('#lm-n').value.trim()}); if (isNew) (pg.manual = pg.manual || []).push(m); pg.upd = today(); save(); openLoyProg(pid, 'log'); };
     const del = s.querySelector('#lm-del'); if (del) del.onclick = () => { pg.manual = pg.manual.filter(x => x !== m); save(); openLoyProg(pid, 'log'); };
   }, () => openLoyProg(pid, 'log'), 'Program');
 }
@@ -4302,6 +4353,7 @@ const SETIDX0 = () => [
   ['Back up & export', 's-upload', '#3B5BDB', 'openExport(()=>openDataHub(1))', 'backup excel csv share save'],
   ['Weekly backup', 's-clock2', '#1C7ED6', 'openAutoBackup(()=>openDataHub(1))', 'automatic folder'],
   ['Restore or import', 's-download', '#7950F2', 'pickRestore()', 'import backup file'],
+  ['View on a computer', 's-share', '#0B7285', 'openPcView(()=>openDataHub(1))', 'pc laptop browser html big screen share'],
   ['Erase everything', 's-trash', '#E03131', 'openErase()', 'reset delete start fresh'],
   ['How MoneyLog works', 's-book', '#0CA678', 'openTutorial(1)', 'help tutorial guide'],
   ["What's new", 's-star', '#F59F00', 'openChangelog(1)', 'changelog version'],
@@ -4349,7 +4401,7 @@ function openPrivacy(f) {
 function openDataHub(f) {
   const st = bkState();
   openSheet(`<h2>Back up, export & restore</h2><div class="subt">Your data lives only on this phone, so keep a copy somewhere else.</div>
-    ${hubRows([setRow('s-refresh', 'Sync between devices · ' + (syncOn() ? 'on' : 'off'), 'openSync(()=>openDataHub(1))', '#0CA678'), setRow('s-upload', 'Back up & export', 'openExport(()=>openDataHub(1))', '#3B5BDB'), setRow('s-clock2', 'Weekly backup · ' + (st.on && st.uri ? 'On' + (st.last ? ', last ' + dayLabel(st.last) : '') : 'Off'), 'openAutoBackup(()=>openDataHub(1))', '#1C7ED6'), setRow('s-download', 'Restore or import', 'pickRestore()', '#7950F2')])}
+    ${hubRows([setRow('s-refresh', 'Sync between devices · ' + (syncOn() ? 'on' : 'off'), 'openSync(()=>openDataHub(1))', '#0CA678'), setRow('s-upload', 'Back up & export', 'openExport(()=>openDataHub(1))', '#3B5BDB'), setRow('s-clock2', 'Weekly backup · ' + (st.on && st.uri ? 'On' + (st.last ? ', last ' + dayLabel(st.last) : '') : 'Off'), 'openAutoBackup(()=>openDataHub(1))', '#1C7ED6'), setRow('s-download', 'Restore or import', 'pickRestore()', '#7950F2'), setRow('s-share', 'View on a computer', 'openPcView(()=>openDataHub(1))', '#0B7285')])}
     <input type="file" id="rf" accept=".json,application/json" style="display:none">`, s => {
     s.querySelector('#rf').onchange = e => { const fl = e.target.files[0]; if (!fl) return; const r = new FileReader(); r.onload = () => restore(r.result); r.readAsText(fl); };
   }, P_SET(f));
@@ -4485,6 +4537,7 @@ function openAbout(f) {
     <p class="muted" style="font-size:13px;line-height:1.5;margin-top:14px">Works offline. No account, no internet: your payments never leave this phone.</p></div>`, null, P_SET(f));
 }
 const CHANGELOG = [
+  ['3.3', 'December 2026', ['View on a computer: share one file that opens in any browser with all your pages and charts, view only, with a password if you like. It can open a newer backup later (Settings, Back up, export & restore)', 'Shared bills: a small icon in the list shows if you were paid back or not, and the payment shows who paid, when, and the bank message', 'Older payments: MoneyLog now looks for their bank message by date, amount and shop', 'Upcoming payments: each plan is listed once, with its next date', 'Loyalty points: the date you last updated them by hand']],
   ['3.2', 'December 2026', ['Features: turn trackers on or off (Settings › Trackers › Features); new installs choose them at the start', 'Clean look: long explanations fold behind a small i (switch it off in Settings to go back)', 'How MoneyLog works is full screen, with the moving screens and a Skip button', 'Payments: all filters behind one button; cards appear under the bank you pick', 'People: pick from your contacts for their number and photo', 'A payment\'s place: pick another place from Maps, or remove it', 'Receipt photos from the camera are kept even if Android closes MoneyLog meanwhile', 'Sync: help with finding Drive in the picker, and Send / Bring in by hand when that isn\'t possible']],
   ['3.1', 'December 2026', ['Shared bill: add who you paid for; they owe you in People & loans, with a ready WhatsApp or SMS reminder and a nudge for you. When they pay you back by transfer, MoneyLog learns their name and closes it next time by itself', 'Bank app notifications: use your banking app\'s notifications instead of SMS, and teach it new messages like SMS', 'Your month can start on any day, e.g. your salary day (Settings › Money › Your month)', 'Budgets per day, with today\'s spending against them', 'Repeating payments: every few days, weeks, months or years, with an end date; asks on the day if no payment matched', 'A payment can have a place (and where you were) and a receipt photo; logged payments have an "Add more info?" button in the notification', 'Your cards: name them, sort and filter by card, and send everything on a card to one category', 'Sync between your phone and tablet through a file in Google Drive', 'First launch asks your language and currency, and can restore a backup; About & updates together; How MoneyLog works is a tap away (? in Settings)', 'Groceries start in your app language. Location, camera and photos are only asked for when you use them']],
   ['3.0', 'December 2026', ['Now on GitHub: Settings › Help & about › Check for updates opens the latest version', 'Search in Settings, and a shorter Settings: Language & text size together, Privacy (lock & icon) together, Back up, export & restore together', 'Hijri calendar sits under You & the app, and only when Zakat is on', 'How MoneyLog works now shows the real screens, zoomed in, with where to tap', 'A small, rare "Enjoying MoneyLog?" card you can hide for good']],
@@ -4683,10 +4736,10 @@ function sharedSave(o, s, on) {
 }
 function sharedDrop(id) { DB.debts = (DB.debts || []).filter(d => !(d.tx === id && !(d.pays || []).length)); }
 /* paying back: apply money in to a person's oldest open "owes me" records */
-function applyRepay(who, amt, d, note) {
+function applyRepay(who, amt, d, note, msg) { // msg: the bank message, kept as proof
   let left = Math.abs(num(amt));
   (DB.debts || []).filter(x => x.dir === 'owed' && !x.done && debtLeft(x) > 0 && normP(x.who) === normP(who)).sort((a, b) => a.d.localeCompare(b.d)).forEach(x => {
-    if (left <= .005) return; const a = Math.min(left, debtLeft(x)); x.pays = (x.pays || []).concat([{d: d || today(), amt: Math.round(a * 100) / 100, note: note || ''}]); left -= a; if (debtLeft(x) <= .005) x.done = true;
+    if (left <= .005) return; const a = Math.min(left, debtLeft(x)); x.pays = (x.pays || []).concat([{d: d || today(), amt: Math.round(a * 100) / 100, note: note || '', sms: msg && (msg.body || msg.sms) || undefined, ts: msg && msg.ts || undefined}]); left -= a; if (debtLeft(x) <= .005) x.done = true;
   });
   return Math.round(left * 100) / 100;
 }
@@ -4694,7 +4747,7 @@ const owedOpen = () => peopleList().filter(p => p.owed > 0.005);
 function learnPayer(key, who) { if (!key) return; DB.payers = DB.payers || {}; DB.payers[key] = who; const P = personOf(who); if (!P.names.includes(key)) P.names.push(key); syncRules(); }
 function repayFromPending(qid, who) {
   const p = DB.pending.find(x => x.qid === qid); if (!p) return;
-  const extra = applyRepay(who, p.amt, p.d, p.item);
+  const extra = applyRepay(who, p.amt, p.d, p.item, p);
   learnPayer(p.key, who);
   DB.pending = DB.pending.filter(x => x !== p); DB.skipped.unshift({d: p.d, party: p.party, amt: p.amt, why: 'Paid back by ' + who});
   try { B && B.cancelNotif(p.qid); } catch (e) {}
@@ -5202,22 +5255,331 @@ openWelcome = (o => function () {
 
 window.__back = (o => () => { if (S.tutOv) { S.tutClose && S.tutClose(); return true; } if (document.querySelector('.phview')) { document.querySelector('.phview').remove(); return true; } return o(); })(window.__back);
 
+/* ================= v3.3 ================= */
+/* ---------- shared bills: closed or still open, with the bank message that proves it ---------- */
+const debtsOfTx = t => (DB.debts || []).filter(d => d.tx && d.tx === t.id);
+const debtClosed = d => !!d.done || debtLeft(d) <= .005;
+function splitMark(t) { // the small icon next to the amount in lists
+  const L = debtsOfTx(t); if (!L.length) return t.paid != null ? ' · split' : '';
+  const ok = L.every(debtClosed);
+  return ` <span class="splm ${ok ? 'ok' : ''}" role="img" aria-label="${ok ? 'Shared bill: paid back' : 'Shared bill: not paid back yet'}" title="${ok ? 'Shared bill: paid back' : 'Shared bill: not paid back yet'}"><svg><use href="#s-hand"/></svg><svg><use href="#${ok ? 'i-check' : 's-clock'}"/></svg></span>`;
+}
+function payMsg(d, p) { // the bank message of a repayment: kept with it, or looked up in the inbox
+  if (p.sms) return {text: p.sms};
+  const total = Math.round((DB.debts || []).filter(x => normP(x.who) === normP(d.who)).reduce((a, x) => a + (x.pays || []).filter(q => q.d === p.d && (q.note || '') === (p.note || '')).reduce((s, q) => s + num(q.amt), 0), 0) * 100) / 100;
+  const sk = (DB.skipped || []).find(x => x.d === p.d && x.why === 'Paid back by ' + d.who), who = (DB.people || {})[normP(d.who)];
+  const party = [d.who, p.note, sk && sk.party].concat((who && who.names) || []).filter(Boolean).join(' '), W = msgWords(party);
+  const keep = (text, ts) => { p.sms = text; if (ts) p.ts = ts; save(); return {text}; };
+  const inn = DB.tx.find(t => t.amt < 0 && (t.sms || t.body) && [total, num(p.amt)].some(v => Math.abs(-t.amt - v) < .01) && Math.abs(Date.parse(t.d) - Date.parse(p.d)) <= 3 * 864e5 && hitWords(W, t.sms || t.body));
+  if (inn) return keep(inn.sms || inn.body, inn.ts);
+  for (const v of [...new Set([total, num(p.amt), sk ? Math.abs(num(sk.amt)) : 0])].filter(v => v > 0)) { const r = smsFind({d: p.d, amt: -v, party}); if (r.hit) return keep(r.hit.body, r.hit.ts); if (r.perm === false) return r; }
+  return {};
+}
+function sharedStatus(t) {
+  const L = debtsOfTx(t); if (!L.length) return '';
+  const open = L.filter(d => !debtClosed(d)), left = open.reduce((a, d) => a + debtLeft(d), 0);
+  return `<div class="splbox ${open.length ? '' : 'ok'}"><div class="zcard">${sIcon(open.length ? 's-clock' : 'i-check', open.length ? 'var(--warn)' : 'var(--good)')}<div style="flex:1;min-width:0"><b>${open.length ? 'Still open' : 'Closed: paid back in full'}</b>${open.length ? `<div class="muted" style="font-size:12.5px">${CUR} ${fmt2(left)} to come back</div>` : ''}</div></div>` +
+    L.map(d => {
+      const ok = debtClosed(d), P = d.pays || [];
+      return `<div class="splp"><div class="row" style="gap:8px;align-items:center"><b dir="auto" data-notr style="flex:1;min-width:0">${esc(d.who)}</b><b class="num ${ok ? 'good' : ''}">${ok ? '✓ ' : ''}${fmt2(num(d.amt))}</b></div>` +
+        (P.length ? P.map((p, i) => `<div class="muted" style="font-size:12.5px">${ok || P.length > 1 ? 'Paid back' : 'Paid back in part'} ${fmtLong(p.d)} · ${fmt2(num(p.amt))}</div><button type="button" class="linkbtn pmsg" data-pm="${d.id}|${i}"><svg class="ic sm"><use href="#i-sms"/></svg><span>Show the bank message</span></button><div class="smsbox" dir="auto" data-notr style="display:none"></div>`).join('') : '') +
+        (ok && !P.length ? '<div class="muted" style="font-size:12.5px">Marked as settled by you</div>' : '') +
+        (!ok ? `<div class="muted" style="font-size:12.5px">${P.length ? fmt2(debtLeft(d)) + ' left' : 'Not paid back yet'}</div>` : '') + '</div>';
+    }).join('') + '</div>';
+}
+function wirePayMsgs(root) {
+  root.querySelectorAll('[data-pm]').forEach(b => b.onclick = () => {
+    const box = b.nextElementSibling, open = box.style.display === 'none';
+    if (open) { const [id, i] = b.dataset.pm.split('|'), d = DB.debts.find(x => x.id === id), p = d && (d.pays || [])[+i]; if (!p) return; const r = payMsg(d, p); box.textContent = r.text || msgWhy(r, 'No bank message found for this repayment. You may have added it by hand, or it was paid in cash.'); }
+    box.style.display = open ? '' : 'none'; b.querySelector('span').textContent = open ? 'Hide the bank message' : 'Show the bank message';
+  });
+}
+wireShared = (o => function (s, t) {
+  o.apply(this, arguments);
+  const h = t.id ? sharedStatus(t) : ''; if (!h) return;
+  s.querySelector('#f-pw').insertAdjacentHTML('afterbegin', h); wirePayMsgs(s);
+})(wireShared);
+openDebt = (o => function (id) { // the same proof under People & loans
+  o.apply(this, arguments);
+  const d = id && (DB.debts || []).find(x => x.id === id), s = $('#sheet'); if (!d || !(d.pays || []).length) return;
+  s.querySelectorAll('[data-rp]').forEach(x => { const it = x.closest('.item'); if (it) it.insertAdjacentHTML('afterend', `<div><button type="button" class="linkbtn pmsg" data-pm="${d.id}|${x.dataset.rp}"><svg class="ic sm"><use href="#i-sms"/></svg><span>Show the bank message</span></button><div class="smsbox" dir="auto" data-notr style="display:none"></div></div>`); });
+  wirePayMsgs(s);
+})(openDebt);
+
+/* ---------- find the bank message of a payment by its date, amount and shop ---------- */
+const tr1 = t => DB.lang === 'ar' ? trText(t) : t;
+const msgWhy = (r, none) => tr1(r.perm === false ? 'Allow SMS access first (Settings › Bank messages).' : B ? none : 'The bank message was not saved with this payment.');
+const MSTOP = new Set(['the', 'and', 'for', 'doha', 'qatar', 'qar', 'com', 'www', 'llc', 'wll', 'payment', 'paid', 'transfer', 'from', 'your', 'card', 'bank', 'account', 'bill']);
+const msgWords = s => [...new Set(String(s || '').toLowerCase().split(/[^a-z\u0600-\u06ff]+/).filter(w => w.length > 2 && !MSTOP.has(w)))];
+const hitWords = (W, body) => { const b = String(body || '').toLowerCase(); return W.some(w => b.includes(w)); };
+const dayOfTs = ts => { const x = new Date(ts); return x.getFullYear() + '-' + pad2(x.getMonth() + 1) + '-' + pad2(x.getDate()); };
+function msgAmounts(body) { // money amounts first (next to a currency), then every other number
+  const t = String(body || '').replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0) - 0x660).replace(/\u066b/g, '.').replace(/\u066c/g, ','), cur = 'QAR|QR|' + [CUR].concat(Object.keys(DB.fx.rates || {})).join('|') + '|ريال|ر\\.ق';
+  const money = [], all = [], re = new RegExp('(?:(' + cur + ')\\.?\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)(?:\\s*(' + cur + '))?', 'gi'); let m;
+  while ((m = re.exec(t))) { const v = parseFloat(m[2].replace(/,/g, '')); if (isNaN(v)) continue; const c = (m[1] || m[3] || '').toUpperCase(); if (c) money.push([v, c]); all.push(v); }
+  return {money, all};
+}
+const MSG_IN = /credited|received|deposited|refund|incoming|salary|إيداع|ايداع|استلام|واردة|أضيف|اضيف|استرداد/i, MSG_OUT = /debited|purchase|spent|paid|withdraw|used (?:at|for|on)|charged|شراء|خصم|سحب|دفع|مشتريات/i;
+function msgScore(t, x) {
+  const A = [t.paid, t.amt, t.orig && t.orig.amt].filter(v => v != null && v !== '').map(v => Math.abs(num(v))).filter(v => v > 0), {money, all} = msgAmounts(x.body), eq = v => A.some(a => Math.abs(a - v) < .006);
+  let s = money.length && eq(money[0][0]) ? 5 : money.some(m => eq(m[0])) ? 3 : all.some(eq) ? 2 : money.some(([v, c]) => { const r = (DB.fx.rates || {})[c]; return r && A.some(a => Math.abs(v * r - a) / a < .04); }) ? 2 : 0;
+  if (!s) return 0;
+  if (hitWords(msgWords((t.party || '') + ' ' + (t.item || '')), x.body)) s += 4;
+  const inn = MSG_IN.test(x.body), out = MSG_OUT.test(x.body);
+  if (num(t.amt) < 0) s += inn ? 1 : out ? -3 : 0; else s += out ? .5 : inn ? -3 : 0;
+  s -= Math.abs(Math.round((Date.parse(dayOfTs(x.ts)) - Date.parse(t.d)) / 864e5)) * .5;
+  if (t.ts && Math.abs(x.ts - t.ts) < 120000) s += 3;
+  return s;
+}
+function inbox(from, to) { try { if (!B || !B.smsRange) return []; const r = B.smsRange(String(from), String(to)); return r === 'null' ? null : JSON.parse(r || '[]'); } catch (e) { return []; } }
+const msgUsed = () => new Set(DB.tx.filter(t => t.sms && (t.smsTs || t.ts)).map(t => t.smsTs || t.ts));
+function smsFind(t, days, used) { // {hit} when sure, {many} when several fit
+  const t0 = new Date(t.d + 'T00:00').getTime();
+  const L = days ? Array.from({length: 10}, (_, i) => days[addD(t.d, i - 6)] || []).flat() : inbox(t0 - 6 * 864e5, t0 + 4 * 864e5);
+  if (!L) return {perm: false};
+  const R = L.filter(x => !used || !used.has(x.ts)).map(x => ({x, s: msgScore(t, x)})).filter(r => r.s >= 4).sort((a, b) => b.s - a.s);
+  if (!R.length) return {};
+  const tie = R.filter(r => r.s > R[0].s - .4 && r.x.body !== R[0].x.body);
+  return tie.length ? {many: [R[0]].concat(tie).slice(0, 3).map(r => r.x)} : {hit: R[0].x};
+}
+function smsOf(t) {
+  if (t.sms || t.body) return t.sms || t.body;
+  S.smsR = {}; if (!B) return '';
+  const r = smsFind(t, null, msgUsed()); S.smsR = r;
+  if (r.hit) { t.sms = r.hit.body; t.smsTs = r.hit.ts; save(); return t.sms; }
+  return r.many ? tr1('More than one message could be this payment:') + '\n\n' + r.many.map(x => x.body).join('\n\n———\n\n') : '';
+}
+function wireSms(s, t) {
+  const b = s.querySelector('#sms-t'), box = s.querySelector('#sms-b'); if (!b) return;
+  b.onclick = () => { const open = box.style.display === 'none'; if (open) box.textContent = smsOf(t) || msgWhy(S.smsR || {}, 'MoneyLog looked through your bank conversations on this phone around this date and found none with this amount. It was probably deleted, or it came to another phone.'); box.setAttribute('data-notr', ''); box.style.display = open ? '' : 'none'; b.lastChild.textContent = open ? ' Hide the bank message' : ' Show the bank message'; };
+}
+function smsFillOld() { // every older payment and repayment without its message, in one go
+  const need = DB.tx.filter(t => t.src === 'sms' && !t.sms && !t.body), rep = [];
+  (DB.debts || []).forEach(d => (d.pays || []).forEach(p => { if (!p.sms) rep.push([d, p]); }));
+  if (!need.length) { rep.forEach(([d, p]) => payMsg(d, p)); return {all: 0, n: 0}; }
+  const first = need.reduce((a, t) => t.d < a ? t.d : a, today()), last = need.reduce((a, t) => t.d > a ? t.d : a, first);
+  const L = inbox(new Date(first + 'T00:00').getTime() - 7 * 864e5, new Date(last + 'T00:00').getTime() + 5 * 864e5);
+  if (!L) return {perm: false};
+  const days = {}, used = msgUsed(); let n = 0; L.forEach(x => (days[dayOfTs(x.ts)] = days[dayOfTs(x.ts)] || []).push(x));
+  need.forEach(t => { const r = smsFind(t, days, used); if (r.hit) { t.sms = r.hit.body; t.smsTs = r.hit.ts; used.add(r.hit.ts); n++; } });
+  rep.forEach(([d, p]) => payMsg(d, p));
+  if (n) save();
+  return {all: need.length, n, inbox: L.length, from: L.length ? dayOfTs(L[0].ts) : ''};
+}
+function openSmsOld(f) {
+  const r = smsFillOld(), left = (r.all || 0) - (r.n || 0);
+  openSheet(`<h2>Messages of older payments</h2>` + (r.perm === false ? `<div class="subt">Allow SMS access first (Settings › Bank messages).</div>` : !r.all ? '<div class="subt">Every payment from a bank SMS already has its message.</div>' :
+    `<div class="gsum"><div><b class="good">${r.n}</b><span>messages found</span></div><div><b>${left}</b><span>not found</span></div></div>${left ? `<div class="muted" style="font-size:13px;line-height:1.55" id="so-x">${r.from ? `The oldest bank message on this phone is from ${fmtLong(r.from)}. ` : ''}The rest were probably deleted, or came to another phone. The payments themselves are safe.</div>` : ''}`), null, P_SET(f), 'Bank messages');
+}
+openBankSet = (o => function () {
+  o.apply(this, arguments);
+  const c = $('#sheet').querySelector('#bs-chk'), n = DB.tx.filter(t => t.src === 'sms' && !t.sms && !t.body).length; if (!c || !n) return;
+  c.insertAdjacentHTML('afterend', `<button class="btn ghost" style="margin-top:10px" onclick="openSmsOld(openBankSet)"><svg class="ic sm"><use href="#i-sms"/></svg><span>Find messages of older payments · ${n}</span></button>`);
+})(openBankSet);
+
+/* ---------- loyalty points: when you last typed something in ---------- */
+function loyUpd(pg) { return pg.upd || [(pg.start || {}).d].concat((pg.manual || []).map(m => m.d)).filter(d => d && d <= today()).sort().pop() || ''; }
+function loyUpdLine(pg) {
+  const d = loyUpd(pg); if (!d) return '';
+  const n = Math.max(0, daysSince(d));
+  return `<span>Last updated by hand ${fmtLong(d)}</span>${n ? ` <span class="${n > 90 ? 'warnt' : ''}">· ${n === 1 ? '1 day ago' : n + ' days ago'}</span>` : ''}`;
+}
+
+/* ---------- upcoming: each plan once, with its next date ---------- */
+function openUpcoming(f) {
+  const now = today(), m = cyc(now), A = [], done = [];
+  UPS().forEach(u => {
+    const L = upDates(u, addD(now, -45), addD(now, 800)).filter(d => !(u.paid || {})[d]), late = L.filter(d => d < now), next = L.find(d => d >= now);
+    if (L.length) A.push({u, d: L[0], late: late.length, next}); else done.push(u);
+  });
+  A.sort((a, b) => a.d.localeCompare(b.d));
+  const paid = upOcc(addD(now, -45), addD(now, 31)).filter(o => o.paid).reverse(), yr = d => dayLabel(d) + (d.slice(0, 4) !== now.slice(0, 4) ? ' ' + d.slice(0, 4) : '');
+  const box = h => `<div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${h}</div>`;
+  const row = ({u, d, late, next}) => `<div class="item press" onclick="openUpOcc('${u.id}','${d}')">${catIcon(u.cat)}<div class="mid"><b dir="auto">${esc(u.item)}</b><span>${late ? `<b class="bad">Was due ${dayLabel(d)}</b>${late > 1 ? ` · <span>${late} not paid</span>` : ''}${next ? ` · <span>next ${yr(next)}</span>` : ''}` : yr(d)}${u.repeat !== 'once' && !late ? ' · <span>' + repLabel(u) + '</span>' : ''}</span></div><div class="end"><b class="num">${fmt2(num(u.amt))}</b></div></div>`;
+  const old = paid.map(o => `<div class="item press" onclick="openUpOcc('${o.u.id}','${o.d}')">${catIcon(o.u.cat)}<div class="mid"><b dir="auto">${esc(o.u.item)}</b><span>${o.paid === 'skipped' ? 'Skipped' : 'Paid'} · <span>${yr(o.d)}</span></span></div><div class="end"><b class="num" style="opacity:.55">${fmt2(num(o.u.amt))}</b><span>${o.paid === 'skipped' ? '' : '✓'}</span></div></div>`).join('');
+  openSheet(`<h2>Upcoming payments</h2><div class="subt">Payments you have arranged, once or repeating. You get a reminder before each one; it is ticked off when a matching payment comes in, and if none does, MoneyLog asks you on the day.</div>
+    <div class="card" style="box-shadow:none;background:var(--accentSoft);display:flex;align-items:center;gap:12px"><div style="flex:1"><b>Still planned in ${mLabel(m)}</b><div class="muted" style="font-size:12.5px">counted in the Home forecast</div></div><b class="num" style="font-size:20px">${CUR} ${fmt0(upLeft(m))}</b></div>
+    ${A.length ? box(A.map(row).join('')) : '<div class="empty" style="padding:22px 0">Nothing planned yet.</div>'}
+    <button class="btn" style="margin-top:12px" onclick="openUpEdit()"><svg class="ic sm"><use href="#i-plus"/></svg>Plan a payment</button>
+    ${old ? `<details class="fold"><summary>Paid lately · ${paid.length}</summary>${box(old)}</details>` : ''}
+    ${done.length ? `<details class="fold"><summary>Finished plans · ${done.length}</summary>${box(done.map(u => `<div class="item press" onclick="openUpEdit('${u.id}')">${catIcon(u.cat)}<div class="mid"><b dir="auto">${esc(u.item)}</b><span>${fmtLong(u.d)}</span></div><div class="end"><b class="num">${fmt0(num(u.amt))}</b></div></div>`).join(''))}</details>` : ''}`, null, P_SET(f));
+}
+
+/* ================= PC view: the app itself, in one HTML file with your data, view only =================
+   The file is made from this very index.html, so new trackers and options are in it by themselves.
+   A new tracker needs an entry in TAB5 (its page) and featRow (if it can be switched off) to be in the side menu. */
+const PC = window.ML_PC || null;
+const PC_FILE = () => 'MoneyLog-computer-' + today() + '.html';
+function pcData(photos) {
+  const d = JSON.parse(JSON.stringify(DB));
+  d.backupInfo = {made: today(), at: Date.now(), v: APP_VER, from: '0000', to: '9999', zakat: true};
+  ['sync', 'lock', '_bk', 'photosWeb', 'photos'].forEach(k => delete d[k]);
+  if (photos) { const ph = photosFor(d.tx); if (ph) d.photos = ph; }
+  return d;
+}
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+async function pcKey(pw, salt, it) { const k = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']); return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: it}, k, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']); }
+async function pcEnc(txt, pw) { const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12)), it = 600000; const c = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, await pcKey(pw, salt, it), new TextEncoder().encode(txt)); return {enc: 1, it, salt: b64(salt), iv: b64(iv), data: b64(new Uint8Array(c))}; }
+async function pcDec(j, pw) { return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(j.iv)}, await pcKey(pw, unb64(j.salt), j.it), unb64(j.data))); }
+const pcAsset = async n => { if (B) return B.asset(n); const r = await fetch(n); return r.text(); };
+const pcJson = o => JSON.stringify(o).replace(/</g, '\\u003c');
+async function pcHtml(d, pw) {
+  const sc = (t, a) => '<script' + (a || '') + '>' + t.replace(/<\/script/gi, '<\\/script') + '<\/script>\n';
+  let h = await pcAsset('index.html'); const seed = await pcAsset('seed.js'), lang = await pcAsset('lang-ar.js'), font = d.lang === 'ar' ? await pcAsset('fonts.js') : '';
+  const body = pcJson(pw ? await pcEnc(JSON.stringify(d), pw) : d);
+  if (!h || !seed) throw new Error('parts');
+  h = h.replace(/^@font-face\{[^\n]*url\(fonts\/[^\n]*\n/gm, '');
+  // the page may not contact anything: no internet requests are possible from it
+  h = h.replace('<meta charset="utf-8">', () => '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">');
+  h = h.replace('<script src="seed.js"><\/script>', () => sc('window.ML_PC={}') + sc(body, ' type="application/json" id="ml-data"') + sc(seed));
+  return h.replace('<script src="lang-ar.js"><\/script>', () => sc(lang) + (font ? sc(font) : ''));
+}
+function openPcView(f) {
+  const nph = DB.tx.filter(t => t.photo).length;
+  openSheet(`<h2>View on a computer</h2><div class="subt">Makes one file with all your data that opens in any browser: bigger screen, same pages and charts, view only. Nothing goes online.</div>
+    <div class="card" style="background:var(--surface2);box-shadow:none;padding:6px 14px">${swHtml('pc-pw', true, 'Protect it with a password')}${nph ? swHtml('pc-ph', true, 'Include receipt photos') : ''}</div>
+    <div id="pc-pwb"><label class="fld"><span>Password (6 letters or more)</span><input id="pc-p" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <div class="note2" id="pc-n1">Remember it: a forgotten password can't be recovered. You can always make a new file.</div></div>
+    <div class="note2 warnt" id="pc-n2" style="display:none">Without a password, anyone who gets this file can read all your payments.</div>
+    <button class="btn" id="pc-go"><svg class="ic sm"><use href="#s-share"/></svg>Share the file</button>
+    <button class="btn ghost" style="margin-top:10px" id="pc-sv"><svg class="ic sm"><use href="#s-save"/></svg>Save on this phone</button>
+    <div class="note2" id="pc-n3" style="margin-top:12px">On the computer, double-click the file. Later, make a new backup here and choose "Open a newer backup" there to update it.</div>`, s => {
+    const sw = s.querySelector('#pc-pw'), paint = () => { const on = sw.classList.contains('on'); s.querySelector('#pc-pwb').style.display = on ? '' : 'none'; s.querySelector('#pc-n2').style.display = on ? 'none' : ''; };
+    sw.parentElement.addEventListener('click', paint);
+    const make = async (btn, how) => {
+      const on = sw.classList.contains('on'), pw = s.querySelector('#pc-p').value, ph = s.querySelector('#pc-ph');
+      if (on && pw.length < 6) { toast('Type a password of 6 letters or more'); return; }
+      if (on && !(window.crypto && crypto.subtle)) { toast('This phone can\'t make a password file'); return; }
+      if (btn.disabled) return; btn.disabled = true; toast('Making the file…'); await new Promise(r => setTimeout(r, 60));
+      try {
+        const h = await pcHtml(pcData(!ph || ph.classList.contains('on')), on ? pw : '');
+        noLockUntil = Date.now() + 120000;
+        if (B) how === 'share' ? B.shareFile(PC_FILE(), h, 'text/html') : B.saveFile(PC_FILE(), h, 'text/html'); else pcDownload(h);
+      } catch (e) { toast('Could not make the file'); }
+      btn.disabled = false;
+    };
+    s.querySelector('#pc-go').onclick = e => make(e.currentTarget, 'share');
+    s.querySelector('#pc-sv').onclick = e => make(e.currentTarget, 'save');
+  }, P_SET(f));
+}
+function pcDownload(h) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([h], {type: 'text/html'})); a.download = PC_FILE(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+
+/* ----- the rest runs only inside the PC file ----- */
+let pcReady = false, pcSnap = {}, pcPw = '', pcInfo = {};
+const PC_OWN = new Set(['theme', 'compare', 'backupInfo', 'photosWeb']); // may change while viewing
+function pcGuard() { // called instead of saving: puts back any data a click changed
+  if (!pcReady) return; let hit = false;
+  Object.keys(DB).forEach(k => { const v = DB[k]; if (!v || typeof v !== 'object' || PC_OWN.has(k)) return; const was = pcSnap[k]; if (was === undefined) { if (Array.isArray(v) && v.length) { DB[k] = []; hit = true; } return; } if (JSON.stringify(v) !== was) { DB[k] = JSON.parse(was); hit = true; } });
+  if (hit) { S.pcMsg = 0; toast('View only: change it in the app on your phone'); S.pcMsg = Date.now(); setTimeout(() => render(), 0); }
+}
+function pcShow(d, first) {
+  if (d.photos) { d.photosWeb = d.photos; delete d.photos; }
+  ['sync', 'lock'].forEach(k => delete d[k]);
+  pcReady = false; pcInfo = d.backupInfo || {}; PC.raw = JSON.stringify(d);
+  load(); afterLoad(); DB.setupDone = true; DB.tab5 = ''; DB.clean = false;
+  const ms = months(), last = DB.tx.reduce((a, t) => t.m > a ? t.m : a, ''); S.m = txOf(cyc(today())).length || !last ? cyc(today()) : last; if (!ms.includes(S.m)) S.m = ms[ms.length - 1];
+  S.view = 'home'; S.q = S.fcat = S.fbank = ''; closeSheet(); applyLang(); applyLook(); theme(); render(true);
+  pcSnap = {}; Object.keys(DB).forEach(k => { if (DB[k] && typeof DB[k] === 'object') pcSnap[k] = JSON.stringify(DB[k]); });
+  pcReady = true;
+}
+const pcWhen = i => i.made ? fmtLong(i.made) : '';
+function pcAsk(j, cb, cancel) { // password box
+  let el = $('#pclock'); if (el) el.remove(); el = document.createElement('div'); el.id = 'pclock'; el.className = 'lock';
+  el.innerHTML = `<div class="pclogo"><svg><use href="#s-wallet2"/></svg></div><b style="font-size:22px" data-notr>MoneyLog</b><span>This file is protected</span><form><input type="password" placeholder="Password" autocomplete="off" dir="ltr"><button class="btn">Open</button></form><span class="pcerr" role="alert"></span>${cancel ? '<button type="button" class="pcx">Cancel</button>' : ''}`;
+  document.body.appendChild(el); const i = el.querySelector('input'), er = el.querySelector('.pcerr'), x = el.querySelector('.pcx'); i.focus(); if (x) x.onclick = () => el.remove();
+  el.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); er.textContent = 'Opening…';
+    try { const d = JSON.parse(await pcDec(j, i.value)); pcPw = i.value; el.remove(); cb(d); } catch (err) { er.textContent = window.crypto && crypto.subtle ? 'Wrong password' : 'This browser can\'t open protected files. Try Chrome, Edge or Firefox.'; i.select(); }
+  };
+}
+function pcImport(txt) {
+  const bad = () => toast('That file is not a MoneyLog backup'); let j;
+  try { if (/^\s*</.test(txt)) { const m = txt.match(/<script type="application\/json" id="ml-data">([\s\S]*?)<\/script>/); j = JSON.parse(m[1]); } else j = JSON.parse(txt); } catch (e) { return bad(); }
+  if (j && j.kind === 'sync' && j.data) j = Object.assign({}, j.data, {backupInfo: {made: dayOfTs(j.at), at: j.at, v: j.v}});
+  const done = d => {
+    if (!d || !Array.isArray(d.tx) || !d.categories) return bad();
+    const o = pcInfo, n = d.backupInfo || {}, older = o.made && n.made && (n.at && o.at ? n.at < o.at : n.made < o.made);
+    pcShow(d); S.pcNew = true; pcSide();
+    toast(older ? 'This backup is older than the one you had open' : 'Updated');
+  };
+  j && j.enc ? pcAsk(j, done, true) : done(j);
+}
+function pcPick() { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,.html,application/json,text/html'; i.onchange = () => pcRead(i.files[0]); i.click(); }
+function pcRead(f) { if (!f) return; const r = new FileReader(); r.onload = () => pcImport(String(r.result)); r.readAsText(f); }
+async function pcKeep() { // this page again, with the newer data inside
+  toast('Making the file…');
+  const c = document.documentElement.cloneNode(true), q = k => c.querySelector(k);
+  ['#top', '#view', '#nav', '#sheet', '#toast'].forEach(k => { const e = q(k); if (e) { e.innerHTML = ''; e.removeAttribute('style'); if (k === '#sheet') e.className = 'sheet'; if (k === '#toast' || k === '#nav') e.className = ''; } });
+  ['#pcside', '#pclock', '#arfonts', '#lock', '.phview', '.bpop'].forEach(k => c.querySelectorAll(k).forEach(e => e.remove())); q('#scrim').className = '';
+  c.className = ''; ['style', 'dir', 'data-theme', 'data-v'].forEach(a => c.removeAttribute(a)); q('body').removeAttribute('style');
+  const d = JSON.parse(PC.raw); if (d.photosWeb) { d.photos = d.photosWeb; delete d.photosWeb; }
+  try { q('#ml-data').textContent = pcJson(pcPw ? await pcEnc(JSON.stringify(d), pcPw) : d); pcDownload('<!doctype html>\n' + c.outerHTML); S.pcNew = false; pcSide(); } catch (e) { toast('Could not make the file'); }
+}
+function pcGo(k) { haptic(); closeSheet(); if (TAB5[k]) { DB.tab5 = k; S.view = 'x5'; } else S.view = k; window.scrollTo(0, 0); render(true); }
+function pcMode() { DB.theme = Object.assign({}, DB.theme, {mode: document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'}); theme(); render(); }
+function pcSide() {
+  const el = $('#pcside'); if (!el) return; const y = el.scrollTop;
+  const it = (k, l, ic, on, cls) => `<button class="pci ${on ? 'on' : ''} ${cls || ''}" onclick="${k}"><svg class="ic"><use href="#${ic}"/></svg><span>${l}</span></button>`;
+  const tr = Object.entries(TAB5).filter(([k, x]) => k !== 'settings' && featRow([0, 0, 0, x[2]]));
+  el.innerHTML = `<div class="pcb"><div class="pclogo"><svg><use href="#s-wallet2"/></svg></div><div><b data-notr dir="auto">${esc(DB.profile.name || 'MoneyLog')}</b><span class="pcup">${pcInfo.made ? 'Updated on ' + pcWhen(pcInfo) : 'View only'}</span></div></div>
+    <button class="btn ghost sm pcopen" onclick="pcPick()"><svg class="ic sm"><use href="#s-download"/></svg><span>Open a newer backup</span></button>${S.pcNew ? '<button class="btn sm pcopen" onclick="pcKeep()"><svg class="ic sm"><use href="#s-save"/></svg><span>Keep it: save as a new file</span></button>' : ''}
+    ${NAV.map(([k, l, ic]) => it(`pcGo('${k}')`, l, ic, S.view === k, 'main')).join('')}
+    <div class="sgrp">Trackers</div>${tr.map(([k, x]) => it(`pcGo('${k}')`, x[0], x[1], S.view === 'x5' && DB.tab5 === k)).join('')}
+    ${it('openMonthSum(S.m)', 'Month summary', 's-sparkle')}${featOn('badges') ? it('openBadges()', 'Achievements', 's-trophy') : ''}
+    <div class="pcend">${it('pcMode()', 'Day or night', 's-palette')}<div class="muted">View only. To change something, use the app on your phone.</div></div>`;
+  el.scrollTop = y;
+}
+const PC_EDIT = /save\(|splice\(|delete |DB\.\w+ ?=|B&&B|\bopen\w*(?:Edit|Add|Man|Rule|Pick|Budgets|Salary|GItem|Export\w*|Set)\(|openTx\(\{|openDebt\(null|openLoan\(\)|pickRestore|moveTo|openSupport|openPlan|cycleCols/;
+const PC_OKID = new Set(['sms-t', 'f-map']);
+function pcView(root) { // view only: boxes can't be typed in, and buttons that change something are not shown
+  if (!root) return;
+  const h2 = root.querySelector('h2'); if (h2 && h2.firstChild && h2.firstChild.nodeValue === 'Edit payment') h2.firstChild.nodeValue = 'Payment';
+  if (innerWidth >= 900) root.querySelectorAll('.scrollx .chart').forEach(c => { if (!c.dataset.w) { c.dataset.w = 1; c.style.minWidth = Math.max(100, parseFloat(c.style.minWidth) / 2 || 100) + '%'; } });
+  root.querySelectorAll('input,textarea,select').forEach(i => { if (i.dataset.pcok || /^(q|cA|cB|.*-q)$/.test(i.id) || /^(Search|ابحث|بحث)/.test(i.placeholder || '') || i.closest('.cmpw')) return; i.disabled = true; });
+  root.querySelectorAll('.btn,.linkbtn,.iconbtn,.section-t a,u,.gt.add,.arrbar,[data-rp],[data-x]').forEach(b => {
+    if (PC_OKID.has(b.id) || b.classList.contains('pmsg') || b.classList.contains('pcopen') || b.dataset.pcok) return;
+    const a = b.getAttribute('onclick') || '', plus = b.querySelector('use[href="#i-plus"]');
+    const hide = b.matches('.arrbar,.gt.add,[data-rp],[data-x]') || plus || (b.matches('.btn,.linkbtn') && /^\s*(Add|New|Set it up)\b/.test(b.textContent)) || (a ? PC_EDIT.test(a) : b.matches('.btn,.linkbtn'));
+    if (hide) { b.classList.add('pchide'); if (b.nodeName === 'U' && b.parentNode.classList.contains('since')) b.parentNode.classList.add('pchide'); }
+  });
+}
+if (PC) {
+  document.documentElement.classList.add('mlpc');
+  const el = document.createElement('div'); el.id = 'pcside'; document.body.insertBefore(el, $('#app'));
+  openSettings = () => closeSheet();
+  openSort = openPendList = window.__openSort = () => toast('View only: change it in the app on your phone');
+  pickRestore = pcPick; recordWealth = () => false; checkBadges = () => false; kofiCard = () => ''; pull = () => {};
+  toast = (o => function () { if (Date.now() - (S.pcMsg || 0) < 700) return; return o.apply(this, arguments); })(toast);
+  render = (o => function () { const r = o.apply(this, arguments); document.documentElement.dataset.v = S.view; pcView($('#top')); pcView($('#view')); pcSide(); return r; })(render);
+  openSheet = (o => function () { const r = o.apply(this, arguments); pcView(S.tabRender ? $('#x5') : $('#sheet')); return r; })(openSheet);
+  new MutationObserver(() => pcView($('#sheet'))).observe($('#sheet'), {childList: true, subtree: true});
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !window.__back()) return; });
+  document.addEventListener('dragover', e => e.preventDefault());
+  document.addEventListener('drop', e => { e.preventDefault(); pcRead(e.dataTransfer.files[0]); });
+}
+function pcStart() {
+  let j; try { j = JSON.parse($('#ml-data').textContent); } catch (e) { toast('Could not open the file'); return; }
+  j.enc ? pcAsk(j, d => pcShow(d, true)) : pcShow(j, true);
+}
+
 /* ---------- start ---------- */
 const _save0 = save;
-save = function () { const r = _save0.apply(this, arguments); clearTimeout(S._wt); S._wt = setTimeout(() => { try { pushWidget(); pushReminders(); writeBackupCsv(); const a = recordWealth(), b = checkBadges(); if (a || b) _save0(); } catch (e) {} }, 1200); return r; };
+save = function () { if (PC) return pcGuard(); const r = _save0.apply(this, arguments); clearTimeout(S._wt); S._wt = setTimeout(() => { try { pushWidget(); pushReminders(); writeBackupCsv(); const a = recordWealth(), b = checkBadges(); if (a || b) _save0(); } catch (e) {} }, 1200); return r; };
 function goldMerge() {
   const Z = DB.zakat; if (!Z || !(Z.gold || []).length) return;
   Z.gold.forEach(r => { if (!(+r.g > 0)) return; if (r.ref && GI().some(g => g.id === r.ref)) return; GI().push({id: uid('gi'), name: r.label || 'Gold', g: +r.g, k: +r.k || 21, d: '', paid: ''}); });
   Z.gold = []; _save0();
 }
 tabWrap();
-setTimeout(() => { try { zRoll(); pushWidget(); const a = recordWealth(), b = checkBadges(), c = ignoreApply(); if (a || b || c) { _save0(); if (c) render(); } } catch (e) {} }, 1500);
+if (!PC) setTimeout(() => { try { zRoll(); pushWidget(); const a = recordWealth(), b = checkBadges(), c = ignoreApply(); if (a || b || c) { _save0(); if (c) render(); } } catch (e) {} }, 1500);
 setTimeout(() => { applyLang(); applyLook(); if (DB.lock && DB.lock.on) { lockShow(); try { B && B.setSecure(true); } catch (e) {} } }, 0);
 setTimeout(() => window.__photoReady && window.__photoReady(), 1200);
-load(); if (!DB.c4v) { DB.tx.forEach(t => { if (!t.card4) { const k = c4(t); if (k) t.card4 = k; } }); DB.c4v = 1; } budDayRefresh(); DB.zakat = DB.zakat || {}; ['cash', 'gold', 'silver', 'debts', 'pays', 'hawls'].forEach(k => { if (!Array.isArray(DB.zakat[k])) DB.zakat[k] = []; }); try { goldMerge(); } catch (e) {} if (!DB.since) DB.since = today(); theme();
+load(); afterLoad();
+function afterLoad() { if (!DB.c4v) { DB.tx.forEach(t => { if (!t.card4) { const k = c4(t); if (k) t.card4 = k; } }); DB.c4v = 1; } budDayRefresh(); DB.zakat = DB.zakat || {}; ['cash', 'gold', 'silver', 'debts', 'pays', 'hawls'].forEach(k => { if (!Array.isArray(DB.zakat[k])) DB.zakat[k] = []; }); try { goldMerge(); } catch (e) {} if (!DB.since) DB.since = today(); theme(); }
 S.m = months().includes(cyc(today())) ? cyc(today()) : months()[months().length - 1];
 render(true);
-setTimeout(() => {
+if (PC) pcStart(); else setTimeout(() => {
   if (!DB.tx.length && !DB.setupDone) { openWelcome(); return; }
   pull();
   pushReminders();
@@ -5227,6 +5589,7 @@ setTimeout(() => {
   const p = permState();
   if (B && !(p.read && p.receive) && !DB.askedPerms && !DB.smsOff) { DB.askedPerms = true; save(); openSettings(); }
 }, 450);
+if (!PC) setTimeout(() => { try { if (!B || !B.smsRange || DB.smsOld33 || !permState().read || !DB.tx.length) return; DB.smsOld33 = 1; const r = smsFillOld(); save(); if (r.n) toast('Found the bank message of ' + r.n + ' older payments'); } catch (e) {} }, 4000); // once, for payments from before messages were kept
 document.addEventListener('visibilitychange', () => { if (!document.hidden && (DB.tx.length || DB.setupDone)) pull(); });
 </script>
 </body>

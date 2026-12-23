@@ -2,6 +2,14 @@
 
 Newest first. Download any version from [Releases](https://github.com/moh-sd2/MoneyLog/releases).
 
+## 3.3 · December 2026
+
+- View on a computer: share one file that opens in any browser with all your pages and charts, view only, with a password if you like. It can open a newer backup later (Settings, Back up, export & restore)
+- Shared bills: a small icon in the list shows if you were paid back or not, and the payment shows who paid, when, and the bank message
+- Older payments: MoneyLog now looks for their bank message by date, amount and shop
+- Upcoming payments: each plan is listed once, with its next date
+- Loyalty points: the date you last updated them by hand
+
 ## 3.2 · December 2026
 
 - Features: turn trackers on or off (Settings › Trackers › Features); new installs choose them at the start

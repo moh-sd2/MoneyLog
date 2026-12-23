@@ -160,6 +160,20 @@ public final class Store {
         return out;
     }
 
+    /** Messages from the chosen bank conversations between two times, to find the SMS of older payments. */
+    static JSONArray smsRange(Context c, long from, long to) {
+        JSONArray out = new JSONArray();
+        JSONObject rules = rules(c);
+        try (Cursor cur = c.getContentResolver().query(Uri.parse("content://sms/inbox"), new String[]{"address", "body", "date"},
+                "date >= ? AND date <= ?", new String[]{String.valueOf(from), String.valueOf(to)}, "date ASC")) {
+            while (cur != null && cur.moveToNext()) {
+                String body = cur.getString(1);
+                if (body == null || bankOf(cur.getString(0), rules) == null) continue; // only the conversations the person chose
+                out.put(new JSONObject().put("body", body.length() > 700 ? body.substring(0, 700) : body).put("ts", cur.getLong(2)));
+            }
+        } catch (Exception ignored) { }
+        return out;
+    }
     // ---------- sorting one SMS
     /** Returns the item for the app, or null when the SMS is not a money movement. */
     static JSONObject categorize(Context c, String body, long ts, JSONObject rules, String bank) {

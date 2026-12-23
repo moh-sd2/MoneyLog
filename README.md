@@ -42,6 +42,7 @@ Most budgeting apps want you to type every payment, or to link your bank account
 | **Power & water** | Electricity, water and cooling bills and use, combined or split, with your summer peaks. |
 | **More trackers** | Upcoming and repeating payments (every few days, weeks, months or years, with an end date), trips, people & loans, loyalty points (beta), cash wallet, achievements. |
 | **Phone and tablet** | Sync between your devices through one file in Google Drive (or another cloud app), or send it across by hand. MoneyLog itself still never goes online. |
+| **On a computer** | Share one file that opens in any browser with your pages and charts, view only, with a password if you like. |
 | **Only what you need** | Turn trackers on or off, and keep a clean look with explanations folded away until you want them. |
 | **Private** | App lock (PIN or fingerprint), an app icon that can look like a calculator or notes app, and weekly automatic backups to a folder you choose. |
 

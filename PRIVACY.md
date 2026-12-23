@@ -1,6 +1,6 @@
 # MoneyLog privacy policy
 
-*Last updated: 21 December 2026*
+*Last updated: 23 December 2026*
 
 MoneyLog is built so that your financial information never leaves your phone.
 
@@ -20,7 +20,7 @@ Your payments, categories, settings and everything else you enter are stored **o
 
 **Nothing.** MoneyLog does not request the Android internet permission, so it cannot connect to any server. It has no analytics, no ads, no tracking and no account.
 
-Files leave your phone only when **you** send them: a backup, export or CSV that you share or save, the weekly backup written to a folder you choose, or the sync file you link in a cloud folder (your cloud app, not MoneyLog, uploads it). Where they go after that is up to you.
+Files leave your phone only when **you** send them: a backup, export or CSV that you share or save, the "View on a computer" file (it holds your data; you can lock it with a password), the weekly backup written to a folder you choose, or the sync file you link in a cloud folder (your cloud app, not MoneyLog, uploads it). Where they go after that is up to you.
 
 Reminders to people who owe you are opened in WhatsApp or your SMS app with the text ready; you decide whether to send them.
 

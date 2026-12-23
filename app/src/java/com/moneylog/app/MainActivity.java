@@ -436,6 +436,23 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Bank messages between two times ("null" without permission). */
+        @JavascriptInterface public String smsRange(String from, String to) {
+            if (!has(Manifest.permission.READ_SMS)) return "null";
+            try { return Store.smsRange(MainActivity.this, Long.parseLong(from), Long.parseLong(to)).toString(); } catch (Exception e) { return "[]"; }
+        }
+
+        /** The app's own page parts, to build the "View on a computer" file. */
+        @JavascriptInterface public String asset(String name) {
+            if (!"index.html".equals(name) && !"seed.js".equals(name) && !"lang-ar.js".equals(name) && !"fonts.js".equals(name)) return "";
+            try (java.io.InputStream in = getAssets().open(name)) {
+                java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
+                byte[] b = new byte[65536]; int n;
+                while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                return new String(o.toByteArray(), StandardCharsets.UTF_8);
+            } catch (Exception e) { return ""; }
+        }
+
         /** Text for the home-screen widgets. */
         @JavascriptInterface public String smsAt(String ts) { try { return Store.smsAt(MainActivity.this, Long.parseLong(ts)).toString(); } catch (Exception e) { return "[]"; } }
 
