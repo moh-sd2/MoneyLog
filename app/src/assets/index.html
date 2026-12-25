@@ -660,6 +660,122 @@ html.mlpc button:focus-visible,html.mlpc input:focus-visible{outline:2px solid v
   html.mlpc .sheet:has(.bigchart){width:min(94vw,1160px)}
   html.mlpc #toast{bottom:34px}
 }
+/* v3.4: the computer view, laid out for wide screens */
+html.mlpc button:active,html.mlpc .press:active,html.mlpc .item:active{transform:none}
+@media (min-width:900px){
+  html.mlpc,html.mlpc body{font-size:14px;font-weight:500}
+  html.mlpc body{font-family:'ML Montserrat','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;letter-spacing:0}
+  html.mlpc b,html.mlpc h2,html.mlpc h3,html.mlpc h4{font-weight:700}
+  html.mlpc .item .mid b,html.mlpc .bud .top b,html.mlpc .fxl b,html.mlpc .cmpt b,html.mlpc .card .row b{font-weight:600}
+  html.mlpc .num{letter-spacing:0}
+  html.mlpc[data-theme=dark]{--surface:color-mix(in srgb,var(--bg) 93%,#fff);--surface2:color-mix(in srgb,var(--bg) 88%,#fff);--muted:#A7B1B6;--faint:#7F8A90}
+  html.mlpc[data-theme=light]{--muted:#56625D;--faint:#7C8782}
+  #pcside{width:232px;padding:16px 10px}
+  #pcside .btn{font-size:12.5px;white-space:nowrap;padding-inline:8px}#pcside .muted{font-size:11.5px}
+  html.mlpc .pci{padding:8px 12px;font-size:13.5px}html.mlpc .sgrp{margin:12px 6px 4px}
+  html.mlpc #app{margin-inline-start:232px}
+  html.mlpc #top,html.mlpc #view,html.mlpc[data-v=pay] #view,html.mlpc[data-v=x5] #view{max-width:2200px}
+  html.mlpc #top{padding:18px 28px 10px}html.mlpc #top .ttl{font-size:23px}html.mlpc #top .ttl.hi{font-size:20px}
+  html.mlpc #view{padding:4px 28px 40px}
+  html.mlpc[data-v=home] #view,html.mlpc[data-v=stats] #view{columns:auto}
+  html.mlpc .x5 .subt{color:var(--muted);font-size:13px;margin:0 2px 14px}
+  html.mlpc #view .dtabs,html.mlpc #view .seg,html.mlpc #view .stab{max-width:560px}html.mlpc #view .ttl-row{max-width:560px}
+  html.mlpc #view .btns{display:flex;gap:10px}html.mlpc #view .btns>.btn{flex:1}
+  html.mlpc .chips{flex-wrap:wrap;overflow:visible;padding:2px 2px 12px}
+  html.mlpc .bankbar{justify-content:flex-start;margin:0 0 12px}
+
+  /* columns: blocks go to the shortest one */
+  .pcg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:18px;align-items:start}
+  .pcg.side{grid-template-columns:minmax(0,1fr) minmax(0,2.3fr)}
+  .pcg.sidel{grid-template-columns:minmax(0,var(--f)) minmax(0,1fr)}
+  html.mlpc[data-v=pay] #view .pcg.sidel{margin-top:14px}
+  .pcc{display:grid;gap:18px;align-content:start;min-width:0}
+  .pcbk{min-width:0}.pcbk>*:last-child{margin-bottom:0!important}.pcbk>.section-t:first-child,.pcbk>.sgrp:first-child,.pcbk>.day:first-child{margin-top:0}
+  .pcbk>.card,.pcbk .gsum>div,.pcbk .wtiles>div,.pcbk .zsum>div{background:var(--surface);border:1px solid var(--line)}
+  .pcbk>.card[style*="gradient"]{border:0}
+  .pcbk.tall{max-height:var(--h);overflow-y:auto;padding-inline-end:6px}
+  .pcbk.tall>.section-t:first-child,.pcbk.tall>.sgrp:first-child{position:sticky;top:0;z-index:2;background:var(--bg);padding-bottom:8px;margin-bottom:2px}
+  .pcbk.multi>.list{display:grid;grid-template-columns:repeat(var(--k),minmax(0,1fr));column-gap:26px}
+  .pcbk.multi>.list>.item{border-top:0;border-bottom:1px solid var(--line);border-radius:0}
+
+  /* charts and pies keep a sensible size */
+  html.mlpc #view div:has(>svg.donut){width:auto!important;flex:0 1 190px!important;max-width:190px}
+  html.mlpc .donut{animation:none}
+  html.mlpc .hero{border-radius:22px}html.mlpc .hero .big{font-size:36px;font-weight:700}html.mlpc .hero .ring text{font-size:14px}
+  html.mlpc .card{border-radius:18px}
+  html.mlpc .calg{gap:8px}html.mlpc .calh{gap:8px;font-size:13px;margin:2px 0 8px}
+  html.mlpc .cd{aspect-ratio:auto;height:clamp(66px,calc((100vh - 290px) / 6),124px);align-items:flex-start;justify-content:space-between;padding:9px 12px}
+  html.mlpc .cd .n{font-size:13px;font-weight:600}html.mlpc .cd .a{font-size:17px;font-weight:700;align-self:flex-end}
+  html.mlpc .cd .n,html.mlpc .cd.off .n{color:var(--muted)}html.mlpc .cd.hot .n{color:rgba(255,255,255,.9)}
+  html.mlpc .ygrid{grid-template-columns:repeat(4,1fr);gap:12px}html.mlpc .ycell{min-height:clamp(96px,calc((100vh - 260px) / 3),170px);padding:14px 16px}
+  html.mlpc .ycell b{font-size:15px}html.mlpc .ycell .s{font-size:13px}html.mlpc .ycell .v{font-size:21px;font-weight:700}
+  html.mlpc .calsum{gap:12px}html.mlpc .calsum span{font-size:12.5px}html.mlpc .calsum b{font-size:20px}
+  html.mlpc .pcg.side .calsum{grid-template-columns:1fr 1fr}
+  html.mlpc .bud{padding:8px 6px;border-radius:10px;cursor:pointer}html.mlpc .bud:hover,html.mlpc .prow:hover,html.mlpc .ycell:not(.fut):hover,html.mlpc .cd.press:not(.fut):hover{box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 55%,transparent)}
+  html.mlpc .bud .top{margin-bottom:6px}html.mlpc .bud .top span{font-size:13.5px}
+  html.mlpc .cmpt,html.mlpc .dtable{font-size:13.5px}
+  html.mlpc .chart .tip{font-size:13px}html.mlpc svg.bars{cursor:pointer}
+  html.mlpc .item .end span{font-size:11.5px;color:var(--muted)}
+  .pcp .prow{cursor:pointer;padding:8px 6px}.pcp .prow .mid b{font-size:13.5px}
+  .pcp4{grid-template-columns:repeat(4,1fr)}
+  html.mlpc .sheet .dtable tr[onclick]{cursor:pointer}html.mlpc .sheet .dtable tr[onclick]:hover td{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+  html.mlpc .sheet:has(.pie-wrap){width:min(94vw,980px)}
+  html.mlpc .sheet:has(.pie-wrap) .sin{display:grid;grid-template-columns:320px minmax(0,1fr);gap:0 28px;align-items:start}
+  html.mlpc .sheet:has(.pie-wrap) .sin>h2,html.mlpc .sheet:has(.pie-wrap) .sin>.subt{grid-column:1/-1}
+  html.mlpc .sheet .pie-wrap{width:300px;position:sticky;top:0}
+}
+.item .mid b span{display:inline;font:inherit;color:inherit}
+html.mlpc .zsum>div>div{background:none!important;border:0;padding:0}
+@media (min-width:900px) and (max-height:820px){ /* laptops: less air, more on one screen */
+  html.mlpc #pcside{padding:10px}html.mlpc .pci{padding:5px 12px}html.mlpc .sgrp{margin:8px 6px 2px}
+  html.mlpc #top{padding:12px 24px 6px}html.mlpc #view{padding:4px 24px 24px}
+  html.mlpc .pcg,html.mlpc .pcc{gap:14px}html.mlpc .x5 .subt{margin-bottom:8px}
+  html.mlpc #view .zhead{padding:12px 16px;margin-bottom:14px}html.mlpc #view .dtabs button,html.mlpc #view .seg button,html.mlpc #view .stab button{padding-block:7px}
+  html.mlpc #view .donut,html.mlpc #view div:has(>svg.donut){max-width:140px}
+}
+.gsum span b{display:inline;font-size:inherit;margin:0}
+/* the points medal keeps its own colours; it fills its tile */
+.cic:has(use[href="#s-loy"]) svg{width:80%!important;height:80%!important;stroke:none}
+.fld>.dwrap{margin:0}
+html.mlpc .dwrap input,html.mlpc .dwrap input:disabled{color:transparent;-webkit-text-fill-color:transparent}
+html.mlpc .dwrap input::-webkit-datetime-edit{opacity:0}
+html.mlpc input:disabled::-webkit-inner-spin-button,html.mlpc input:disabled::-webkit-calendar-picker-indicator{display:none}
+html.mlpc input[type=number]:disabled{-moz-appearance:textfield;appearance:textfield}
+/* help and the coffee box in the computer view */
+.pcmode{margin-inline-start:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--muted);background:var(--surface2)}.pcmode:hover{color:var(--text)}.pcmode .ic{width:18px;height:18px}
+#pcside .btn.pcopen{white-space:normal;line-height:1.25}#pcside .pcb{gap:9px;padding-inline:4px}#pcside .pclogo{width:38px;height:38px}#pcside .pcup{display:block;line-height:1.35}
+.pcab .card .btn.ghost{background:color-mix(in srgb,var(--text) 9%,transparent)}
+.pccof{display:flex;align-items:center;gap:11px;width:100%;text-align:start;color:#fff;background:linear-gradient(135deg,#8F2F0E,#C2540A);border-radius:16px;padding:14px 12px;cursor:pointer;transition:filter .2s}
+.pccof:hover{filter:brightness(1.1)}.pccof svg{width:32px;height:32px;flex:none;fill:none;stroke:#fff;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.pccof b{display:block;letter-spacing:-.01em;font-size:15px;font-weight:700;line-height:1.25}.pccof span span{display:block;font-size:12px;line-height:1.4;margin-top:3px}
+.pccof.big{padding:20px 22px;gap:18px;border-radius:20px}.pccof.big svg{width:52px;height:52px}.pccof.big b{font-size:20px}.pccof.big span span{font-size:14px}
+.pcst{position:sticky;bottom:0;background:var(--surface);padding:8px 0 2px;margin-top:4px}
+@media (max-width:899px){#pcside .pchelp{display:flex;gap:6px}.pcmode{margin:0}#pcside .pcst{position:static;padding:0;margin:0}.pcst .pccof{padding:8px 12px;border-radius:12px;gap:8px}.pcst .pccof svg{width:20px;height:20px}.pcst .pccof b{font-size:13px;white-space:nowrap}.pcst .pccof span span{display:none}}
+@media (min-width:900px){
+  .pcend>.sgrp{margin-top:0}
+  html.mlpc .sheet:has(.pctut){width:min(94vw,1080px)}html.mlpc .sheet:has(.pcab){width:min(92vw,880px)}html.mlpc .sheet:has(.clog){width:min(94vw,1080px)}
+  html.mlpc .clog{display:grid;grid-template-columns:1fr 1fr;gap:26px 36px;margin-top:14px}html.mlpc .clog ul{font-size:13.5px}html.mlpc .clog h3{margin-top:0}
+  html.mlpc .sheet:has(.clog) .sin>.btn{display:none}
+}
+.pctut{display:grid;grid-template-columns:270px minmax(0,1fr);gap:26px;margin-top:14px}
+.pctl{display:grid;gap:2px;align-content:start}.pctl .pci{padding:7px 10px;font-size:13.5px;width:100%}.pctl .cic{width:26px;height:26px;border-radius:8px}.pctl .cic svg{width:14px;height:14px}
+.pcts{display:flex;align-items:center;justify-content:center;gap:34px;min-height:min(62vh,500px);background:var(--surface2);border-radius:20px;padding:20px 30px}
+.pcts .tshot{width:auto;height:min(56vh,460px);aspect-ratio:9/12.4;margin:0;flex:none}
+.pcts .cic.tbig{width:96px;height:96px;border-radius:28px}.pcts .cic.tbig svg{width:48px;height:48px}
+.pctx{max-width:380px;flex:1;min-width:0}.pctx h2{font-size:22px;margin:0 0 10px}.pctx p,.pctx li{font-size:15px;line-height:1.65;margin:0}.pctx ul{margin:0;padding-inline-start:20px}.pctx li{margin-bottom:8px}
+.pctx .btns{display:flex;gap:10px;margin-top:22px}.pctx .muted{font-size:13px;margin-bottom:6px}
+.pcab{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:center}.pcab .about{padding:0}.pcab .card{box-shadow:none;background:var(--surface2);margin:0}.pcab .pcabr{display:grid;gap:14px}.pcab .btns{display:flex;gap:10px;margin:12px 0 0}.pcab .btns .btn{flex:1}
+@media (max-width:899px){.pctut,.pcab{grid-template-columns:1fr}.pctl{display:none}.pcts{flex-direction:column;gap:18px;padding:18px}.pcts .tshot{height:44vh}}
+@media (min-width:900px) and (max-height:1000px){ /* keep the whole menu on one screen */
+  html.mlpc .pci{padding:6px 12px}html.mlpc .sgrp{margin:8px 6px 2px}#pcside{padding-block:12px}#pcside .pcend{padding-top:0}#pcside .pcend>.muted{display:none}#pcside .pcend>.sgrp{margin-top:8px}
+}
+@media (min-width:900px) and (max-height:820px){ /* laptops: the help rows become one row of tiles */
+  html.mlpc .pci{padding:4px 12px}html.mlpc .sgrp{margin:6px 6px 1px}.pctl .pci{padding:4px 8px}.pcts{padding:14px 26px;min-height:0}html.mlpc .sheet:has(.pctut){padding-block:16px}.pctut{margin-top:8px}
+  .pchelp{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#pcside .pchelp .pci{flex-direction:column;gap:3px;padding:6px 2px;font-size:10.5px;line-height:1.2;text-align:center;justify-content:flex-start}
+  #pcside .pcend>.muted,#pcside .pcend>.sgrp{display:none}#pcside .pcend{padding-top:6px}.pcst .pccof{padding:10px 12px}.pcst .pccof svg{width:28px;height:28px}
+}
+@media (min-width:900px) and (max-height:700px){html.mlpc #pcside{padding-block:6px}html.mlpc #pcside .pci{padding-block:1px}#pcside .pcb{padding-bottom:6px}.pcst .pccof span span{display:none}#pcside .pcopen{margin-bottom:4px!important;padding-block:6px}}
+
 </style>
 <script src="seed.js"></script>
 <script src="lang-ar.js"></script>
@@ -676,7 +792,7 @@ html.mlpc button:focus-visible,html.mlpc input:focus-visible{outline:2px solid v
 <div id="toast"></div>
 
 <svg width="0" height="0" style="position:absolute">
-  <symbol id="g-bread" viewBox="0 0 24 24"><path d="M5 11a3.5 3.5 0 0 1-1-6.6C5.5 3.5 8 3 12 3s6.5.5 8 1.4A3.5 3.5 0 0 1 19 11v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 11v5M15 11v5"/></symbol><symbol id="g-milk" viewBox="0 0 24 24"><path d="M8 2h8M8.5 2v3L6 9v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9l-2.5-4V2M6 13h12"/></symbol><symbol id="g-cheese" viewBox="0 0 24 24"><path d="M3 11 15 5l6 4v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11h18"/><circle cx="8" cy="15.5" r="1.5"/><circle cx="15" cy="16" r="1"/></symbol><symbol id="g-egg" viewBox="0 0 24 24"><path d="M12 3c3.5 0 6.5 6 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9 8.5 3 12 3z"/></symbol><symbol id="g-jar" viewBox="0 0 24 24"><path d="M7 3h10v3H7zM6 6h12a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1zM5 11h14"/></symbol><symbol id="g-cup" viewBox="0 0 24 24"><path d="M4 7h16l-2 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM3 7h18M5.5 4h13"/></symbol><symbol id="g-apple" viewBox="0 0 24 24"><path d="M12 8c-1.5-1.3-7-2-7 4.5C5 17 8 21 10 21c1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8.5C19 6 13.5 6.7 12 8zM12 8c0-2.5 1-4 3-5"/></symbol><symbol id="g-banana" viewBox="0 0 24 24"><path d="M5 6c-1 6 3 13 10 13 3 0 5-1 6-3-6 1-11-3-12-10zM5 6l-1-2"/></symbol><symbol id="g-citrus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2"/></symbol><symbol id="g-melon" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 0 18 0zM6.5 9a5.5 5.5 0 0 0 11 0"/><path d="M10 12v.01M14 12v.01M12 14v.01"/></symbol><symbol id="g-avo" viewBox="0 0 24 24"><path d="M12 3c-3 0-4 4-5.5 8S5 21 12 21s7-6 5.5-10S15 3 12 3z"/><circle cx="12" cy="15" r="2.6"/></symbol><symbol id="g-carrot" viewBox="0 0 24 24"><path d="M14.5 9.5c-1.6-1.6-4-1.6-5.6 0L3.5 20.5l11-5.4c1.6-1.6 1.6-4 0-5.6zM15 9l2-5M15 9l5-2M15 9l4-4M8 14l2 2"/></symbol><symbol id="g-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 5-15 15-16 0 10-6 16-15 16zM5 20l8-8"/></symbol><symbol id="g-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M9 5.5l3 2.2 3-2.2M12 7.7V3.5"/></symbol><symbol id="g-onion" viewBox="0 0 24 24"><path d="M12 3c1 3 7 5 7 11a7 7 0 0 1-14 0c0-6 6-8 7-11zM12 10v11M9 12c-1 3 0 7 3 9M15 12c1 3 0 7-3 9"/></symbol><symbol id="g-potato" viewBox="0 0 24 24"><path d="M5.5 8.5c2-4.5 9.5-5.5 12.5-2.5s3 9.5-1 12.5-11 3-12.5-1 0-6 1-9z"/><path d="M9 10v.01M14 9v.01M12 14v.01M16 14v.01"/></symbol><symbol id="g-pepper" viewBox="0 0 24 24"><path d="M12 7c-4 0-6 3-6 7 0 5 3 7.5 6 7.5s6-2.5 6-7.5c0-4-2-7-6-7zM12 7V4.5c0-1 .8-1.5 2-1.5"/></symbol><symbol id="g-cucumber" viewBox="0 0 24 24"><path d="M5 19C3 17 4 13 8 9s8-5 10-3-1 6-5 10-6 5-8 3z"/><path d="M9 13v.01M12 11v.01M11 15v.01M14 13v.01"/></symbol><symbol id="g-mush" viewBox="0 0 24 24"><path d="M3 12a9 7.5 0 0 1 18 0zM9 12v6a3 3 0 0 0 6 0v-6"/></symbol><symbol id="g-corn" viewBox="0 0 24 24"><path d="M12 2c3 0 4 4 4 9s-1 8-4 10c-3-2-4-5-4-10s1-9 4-9zM8.5 13C5.5 13 3 15 3 18.5c3 0 6 0 8.5 2.5M15.5 13c3 0 5.5 2 5.5 5.5-3 0-6 0-8.5 2.5M12 6v9"/></symbol><symbol id="g-meat" viewBox="0 0 24 24"><path d="M14 4c4 0 7 3 7 6.5 0 5-6 9.5-11.5 9.5C6 20 3 18 3 15c0-3.5 4-4 6-7s2-4 5-4z"/><circle cx="15" cy="10" r="2"/></symbol><symbol id="g-chicken" viewBox="0 0 24 24"><path d="M15.5 3.5a5 5 0 0 1 3.5 8.5c-1.6 1.6-3.8 2-5.5 1.2L9.3 17.4a2 2 0 1 1-2.8 2.8 2 2 0 1 1-2.6-2.6 2 2 0 1 1 2.8-2.8l4.1-4.1C10 9 10.4 6.6 12 5a5 5 0 0 1 3.5-1.5z"/></symbol><symbol id="g-fish" viewBox="0 0 24 24"><path d="M3 12c3-4 6.5-6 10-6 3.5 0 6.5 2.5 8.5 6-2 3.5-5 6-8.5 6-3.5 0-7-2-10-6zM3 12 1 9v6z"/><circle cx="16.5" cy="11" r=".6"/></symbol><symbol id="g-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol><symbol id="g-can" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="6" ry="2"/><path d="M6 5v14c0 1.1 2.7 2 6 2s6-.9 6-2V5M6 10.5c0 1.1 2.7 2 6 2s6-.9 6-2"/></symbol><symbol id="g-rice" viewBox="0 0 24 24"><path d="M8.5 3h7l-1.5 3.5C17.5 8.5 20 12 20 15.5A5.5 5.5 0 0 1 14.5 21h-5A5.5 5.5 0 0 1 4 15.5C4 12 6.5 8.5 10 6.5zM10 6.5h4"/></symbol><symbol id="g-pasta" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0zM8 11c0-3 1-6 4-8M12 11c0-3 1-5 4-7M16 11c0-2 1-4 3-5"/></symbol><symbol id="g-box" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></symbol><symbol id="g-bottle" viewBox="0 0 24 24"><path d="M10 2h4M10.5 2v3.5L8 9v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2.5-3.5V2M8 13h8"/></symbol><symbol id="g-juice" viewBox="0 0 24 24"><path d="M7 8h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 8l1-3h8l1 3M13 5l1-3h3"/></symbol><symbol id="g-water" viewBox="0 0 24 24"><path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5z"/></symbol><symbol id="g-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H15M8 2.5c0 2 2 2 2 4M12 2.5c0 2 2 2 2 4"/></symbol><symbol id="g-nut" viewBox="0 0 24 24"><path d="M4 10a8 5 0 0 1 16 0zM6 10h12c0 6-3 10-6 11-3-1-6-5-6-11zM12 5V2"/></symbol><symbol id="g-olive" viewBox="0 0 24 24"><ellipse cx="8.5" cy="14" rx="4.5" ry="6" transform="rotate(-25 8.5 14)"/><ellipse cx="16" cy="12" rx="3.6" ry="5" transform="rotate(20 16 12)"/><path d="M14.5 6.5c.5-2 2-3.5 4-4"/></symbol><symbol id="g-spray" viewBox="0 0 24 24"><path d="M8 9h6l1 3v9H7v-9zM9 9V5.5h4V9M13 5.5h3.5M19 4v.01M20 7v.01M19 10v.01"/></symbol><symbol id="g-detergent" viewBox="0 0 24 24"><path d="M7 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM10 6V3h4v3M9 14a3 3 0 0 0 6 0"/></symbol><symbol id="g-pump" viewBox="0 0 24 24"><path d="M8 10h8v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM11 10V6h2v4M9.5 3H16M13 3v3"/></symbol><symbol id="g-roll" viewBox="0 0 24 24"><circle cx="8" cy="9" r="5"/><circle cx="8" cy="9" r="1.4"/><path d="M8 4h10a1 1 0 0 1 1 1v15H8M13 20V9"/></symbol><symbol id="g-tissue" viewBox="0 0 24 24"><path d="M3 11h18v9H3zM8 11c0-3 2-6 4-7 2 1 4 4 4 7M7 15.5h10"/></symbol><symbol id="g-tooth" viewBox="0 0 24 24"><path d="M7 3c2 0 3 1 5 1s3-1 5-1c2.5 0 4 2 4 5s-1.5 5-2 8-1 5-2.5 5S15 18 14.5 16s-1-3-2.5-3-2 1-2.5 3-1 5-2.5 5S5 19 4.5 16 3 11 3 8c0-3 1.5-5 4-5z"/></symbol><symbol id="g-cotton" viewBox="0 0 24 24"><circle cx="8.5" cy="13" r="5"/><circle cx="15.5" cy="11" r="5.5"/></symbol><symbol id="g-baby" viewBox="0 0 24 24"><path d="M3 7h18v3a9 9 0 0 1-18 0zM3 10c3 0 5 2 6 5.5M21 10c-3 0-5 2-6 5.5"/></symbol><symbol id="g-wipes" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 10h6v3H9z"/></symbol><symbol id="g-snack" viewBox="0 0 24 24"><path d="M6 3h12l-1 4 1 5-1 5 1 4H6l1-4-1-5 1-5zM9.5 11a2.5 2.5 0 0 0 5 0"/></symbol><symbol id="g-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol><symbol id="g-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM7 10l5-6 5 6M9 14v3M15 14v3"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="s-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol><symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="s-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3"/></symbol><symbol id="s-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/></symbol><symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol><symbol id="s-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></symbol><symbol id="s-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol><symbol id="s-wallet2" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.3"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v7M12 10l-6 6v5M12 10l6 6v5"/></symbol><symbol id="s-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 12v5c0 1.7 2.7 3 6 3 1.2 0 2.3-.2 3.2-.5"/><ellipse cx="17" cy="15" rx="4.5" ry="2.2"/><path d="M12.5 15v3.5c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2V15"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 4l.7 1.6 1.7.2-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.2z"/></symbol><symbol id="s-hand" viewBox="0 0 24 24"><path d="M3 14h3l4 3h5a1.5 1.5 0 0 0 0-3h-3M6 14V20M9 9.5a3 3 0 1 0 0-.01M15 4.5a2.5 2.5 0 1 1 0 5"/><path d="M21 14l-5 4"/></symbol><symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></symbol><symbol id="b-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.8 7.8 0 0 1 9.5 5a7.8 7.8 0 1 0 9.5 9.5z"/><path d="M17 3.5l.8 1.7 1.8.2-1.4 1.2.4 1.8-1.6-.9-1.6.9.4-1.8-1.4-1.2 1.8-.2z"/></symbol><symbol id="b-star8" viewBox="0 0 24 24"><path d="M12 2.5l2.7 3.9 4.6-.9-.9 4.6 3.9 2.7-3.9 2.7.9 4.6-4.6-.9-2.7 3.9-2.7-3.9-4.6.9.9-4.6L1.5 12.8l3.9-2.7-.9-4.6 4.6.9z"/><circle cx="12" cy="12.5" r="3.5"/></symbol><symbol id="b-lantern" viewBox="0 0 24 24"><path d="M12 2v2M9 4h6l1 3H8zM8 7h8l1.5 9.5L12 21l-5.5-4.5zM12 7v14M9.5 10l5 5M14.5 10l-5 5"/></symbol><symbol id="b-dome" viewBox="0 0 24 24"><path d="M12 2v2.5M12 4.5c-4.5 2-7 5-7 8.5h14c0-3.5-2.5-6.5-7-8.5zM4 13h16v8H4zM10 21v-4a2 2 0 0 1 4 0v4"/></symbol><symbol id="b-palm" viewBox="0 0 24 24"><path d="M12 22c.5-5 .5-9-.5-12M11.5 10C9 7 5.5 6.5 3 8c3-.5 5.5 1 7 3M11.5 10C14 7 17.5 6.5 20 8c-3-.5-5.5 1-7 3M11.5 10c-1-3-3.5-5-6.5-5.5 2.5 1.5 4 3.5 4.5 6M11.5 10c1-3 3.5-5 6.5-5.5-2.5 1.5-4 3.5-4.5 6M8 22h8"/></symbol><symbol id="b-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><ellipse cx="15.5" cy="15" rx="5.5" ry="2.6"/><path d="M10 15v3.5c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V15"/></symbol><symbol id="b-leaf" viewBox="0 0 24 24"><path d="M5 20C5 10 10.5 4 20 3.5 20 13 14 19 5 20zM5 20l9-9M9.5 15.5h4M12 12.5v-3"/></symbol><symbol id="b-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18M6 3l3 6M18 3l-3 6"/></symbol><symbol id="b-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol><symbol id="b-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1.5 5.5-1.5 6-1 .5.5.5 3-1 6l-6 6-4-4zM9 10l-4 .5-2.5 2.5 4 1M14 15l-.5 4-2.5 2.5-1-4M7 17c-1.5.5-2.5 2-3 4 2-.5 3.5-1.5 4-3"/><circle cx="16" cy="8" r="1.5"/></symbol><symbol id="b-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol><symbol id="b-wave" viewBox="0 0 24 24"><path d="M2 9c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></symbol><symbol id="s-dollar" viewBox="0 0 24 24"><path d="M12 2.5v19M16.5 6.5c-.8-1.5-2.4-2.3-4.5-2.3-2.7 0-4.5 1.4-4.5 3.5 0 4.9 9.3 2.7 9.3 7.9 0 2.2-2 3.7-4.8 3.7-2.3 0-4.1-1-4.9-2.7"/></symbol><symbol id="s-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></symbol><symbol id="s-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol><symbol id="s-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c1-1 3-1.5 3.5-1s0 2.5-1 3.5L15 13l1 8-1.5 1.5-2.5-7.5-3.5 3.5V21l-1.5 1L6 18.5 2.5 16.5 3.5 15H6z"/></symbol><symbol id="s-upcoming" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v3l2 1.5"/></symbol><symbol id="s-font" viewBox="0 0 24 24"><path d="M3 19l5.5-14h1L15 19M5 14h8M16 19l2.5-7h1L22 19M17 17h4"/></symbol><symbol id="s-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol><symbol id="s-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="s-finger" viewBox="0 0 24 24"><path d="M6.5 6.5A8 8 0 0 1 20 12v1M4 11a8 8 0 0 1 .8-3.5M8 20.5c-1-2-1.5-4.5-1.5-7.5a5.5 5.5 0 0 1 11 0v1.5M12 13v1.5c0 3 .8 5.5 2 7.5M9.5 13a2.5 2.5 0 0 1 5 0v1c0 2 .5 4 1.5 5.5M17.5 17.5c.4 1.2.9 2.3 1.5 3.2"/></symbol><symbol id="s-back2" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol><symbol id="t-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM14 6v12"/></symbol><symbol id="t-visa" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.8 10h6.4M12 6.8c1 .9 1.5 2 1.5 3.2s-.5 2.3-1.5 3.2c-1-.9-1.5-2-1.5-3.2s.5-2.3 1.5-3.2M9 17h6"/></symbol><symbol id="t-hotel" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></symbol><symbol id="t-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8.5V21M12 8.5c-1.5-4-6-4.5-6-2s3.5 2 6 2c2.5 0 6 .5 6-2s-4.5-2-6 2"/></symbol><symbol id="t-food" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 4 0V3M16 21V3c2.5 1 4 4 4 8h-4"/></symbol><symbol id="t-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 11h18M5 16h14v3h-3v-3M8 16v3H5v-3"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></symbol><symbol id="t-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol><symbol id="t-fun" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></symbol><symbol id="s-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 13a8 8 0 0 0 14.9 4M5 3v4h4M19 21v-4h-4"/></symbol><symbol id="s-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="s-drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></symbol><symbol id="s-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol><symbol id="s-flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-5-5-6-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8a7 7 0 0 0 7 7z"/></symbol><symbol id="s-plus2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></symbol><symbol id="s-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/></symbol><symbol id="s-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol><symbol id="s-plane2" viewBox="0 0 24 24"><path d="M3 12h4l3-7h2l-1.5 7H16l2-3h2l-1 4 1 4h-2l-2-3h-5.5L12 19h-2l-3-7H3z"/></symbol><symbol id="s-bank2" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol><symbol id="s-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol><symbol id="s-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="s-clock2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol><symbol id="s-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01"/></symbol><symbol id="s-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h6"/></symbol><symbol id="s-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="s-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></symbol><symbol id="s-gold" viewBox="0 0 24 24"><path d="M3 19l2.5-6h6L14 19zM10 19l2.5-6h6L21 19M6.5 13 9 7h6l2.5 6"/></symbol><symbol id="s-pillar" viewBox="0 0 24 24"><path d="M4 21h16M5 18h14M6 18V9M10 18V9M14 18V9M18 18V9M4 9h16L12 3z"/></symbol><symbol id="s-heart2" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/><path d="M9 11h6M12 8v6"/></symbol><symbol id="s-scale2" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="s-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="g-bread" viewBox="0 0 24 24"><path d="M5 11a3.5 3.5 0 0 1-1-6.6C5.5 3.5 8 3 12 3s6.5.5 8 1.4A3.5 3.5 0 0 1 19 11v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M9 11v5M15 11v5"/></symbol><symbol id="g-milk" viewBox="0 0 24 24"><path d="M8 2h8M8.5 2v3L6 9v12a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9l-2.5-4V2M6 13h12"/></symbol><symbol id="g-cheese" viewBox="0 0 24 24"><path d="M3 11 15 5l6 4v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 11h18"/><circle cx="8" cy="15.5" r="1.5"/><circle cx="15" cy="16" r="1"/></symbol><symbol id="g-egg" viewBox="0 0 24 24"><path d="M12 3c3.5 0 6.5 6 6.5 11a6.5 6.5 0 0 1-13 0C5.5 9 8.5 3 12 3z"/></symbol><symbol id="g-jar" viewBox="0 0 24 24"><path d="M7 3h10v3H7zM6 6h12a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a1 1 0 0 1 1-1zM5 11h14"/></symbol><symbol id="g-cup" viewBox="0 0 24 24"><path d="M4 7h16l-2 13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1zM3 7h18M5.5 4h13"/></symbol><symbol id="g-apple" viewBox="0 0 24 24"><path d="M12 8c-1.5-1.3-7-2-7 4.5C5 17 8 21 10 21c1 0 1.2-.5 2-.5s1 .5 2 .5c2 0 5-4 5-8.5C19 6 13.5 6.7 12 8zM12 8c0-2.5 1-4 3-5"/></symbol><symbol id="g-banana" viewBox="0 0 24 24"><path d="M5 6c-1 6 3 13 10 13 3 0 5-1 6-3-6 1-11-3-12-10zM5 6l-1-2"/></symbol><symbol id="g-citrus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 5.5v13M5.5 12h13M7.4 7.4l9.2 9.2M16.6 7.4l-9.2 9.2"/></symbol><symbol id="g-melon" viewBox="0 0 24 24"><path d="M3 9a9 9 0 0 0 18 0zM6.5 9a5.5 5.5 0 0 0 11 0"/><path d="M10 12v.01M14 12v.01M12 14v.01"/></symbol><symbol id="g-avo" viewBox="0 0 24 24"><path d="M12 3c-3 0-4 4-5.5 8S5 21 12 21s7-6 5.5-10S15 3 12 3z"/><circle cx="12" cy="15" r="2.6"/></symbol><symbol id="g-carrot" viewBox="0 0 24 24"><path d="M14.5 9.5c-1.6-1.6-4-1.6-5.6 0L3.5 20.5l11-5.4c1.6-1.6 1.6-4 0-5.6zM15 9l2-5M15 9l5-2M15 9l4-4M8 14l2 2"/></symbol><symbol id="g-leaf" viewBox="0 0 24 24"><path d="M5 20c0-9 5-15 15-16 0 10-6 16-15 16zM5 20l8-8"/></symbol><symbol id="g-tomato" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7.5"/><path d="M9 5.5l3 2.2 3-2.2M12 7.7V3.5"/></symbol><symbol id="g-onion" viewBox="0 0 24 24"><path d="M12 3c1 3 7 5 7 11a7 7 0 0 1-14 0c0-6 6-8 7-11zM12 10v11M9 12c-1 3 0 7 3 9M15 12c1 3 0 7-3 9"/></symbol><symbol id="g-potato" viewBox="0 0 24 24"><path d="M5.5 8.5c2-4.5 9.5-5.5 12.5-2.5s3 9.5-1 12.5-11 3-12.5-1 0-6 1-9z"/><path d="M9 10v.01M14 9v.01M12 14v.01M16 14v.01"/></symbol><symbol id="g-pepper" viewBox="0 0 24 24"><path d="M12 7c-4 0-6 3-6 7 0 5 3 7.5 6 7.5s6-2.5 6-7.5c0-4-2-7-6-7zM12 7V4.5c0-1 .8-1.5 2-1.5"/></symbol><symbol id="g-cucumber" viewBox="0 0 24 24"><path d="M5 19C3 17 4 13 8 9s8-5 10-3-1 6-5 10-6 5-8 3z"/><path d="M9 13v.01M12 11v.01M11 15v.01M14 13v.01"/></symbol><symbol id="g-mush" viewBox="0 0 24 24"><path d="M3 12a9 7.5 0 0 1 18 0zM9 12v6a3 3 0 0 0 6 0v-6"/></symbol><symbol id="g-corn" viewBox="0 0 24 24"><path d="M12 2c3 0 4 4 4 9s-1 8-4 10c-3-2-4-5-4-10s1-9 4-9zM8.5 13C5.5 13 3 15 3 18.5c3 0 6 0 8.5 2.5M15.5 13c3 0 5.5 2 5.5 5.5-3 0-6 0-8.5 2.5M12 6v9"/></symbol><symbol id="g-meat" viewBox="0 0 24 24"><path d="M14 4c4 0 7 3 7 6.5 0 5-6 9.5-11.5 9.5C6 20 3 18 3 15c0-3.5 4-4 6-7s2-4 5-4z"/><circle cx="15" cy="10" r="2"/></symbol><symbol id="g-chicken" viewBox="0 0 24 24"><path d="M15.5 3.5a5 5 0 0 1 3.5 8.5c-1.6 1.6-3.8 2-5.5 1.2L9.3 17.4a2 2 0 1 1-2.8 2.8 2 2 0 1 1-2.6-2.6 2 2 0 1 1 2.8-2.8l4.1-4.1C10 9 10.4 6.6 12 5a5 5 0 0 1 3.5-1.5z"/></symbol><symbol id="g-fish" viewBox="0 0 24 24"><path d="M3 12c3-4 6.5-6 10-6 3.5 0 6.5 2.5 8.5 6-2 3.5-5 6-8.5 6-3.5 0-7-2-10-6zM3 12 1 9v6z"/><circle cx="16.5" cy="11" r=".6"/></symbol><symbol id="g-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></symbol><symbol id="g-can" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="6" ry="2"/><path d="M6 5v14c0 1.1 2.7 2 6 2s6-.9 6-2V5M6 10.5c0 1.1 2.7 2 6 2s6-.9 6-2"/></symbol><symbol id="g-rice" viewBox="0 0 24 24"><path d="M8.5 3h7l-1.5 3.5C17.5 8.5 20 12 20 15.5A5.5 5.5 0 0 1 14.5 21h-5A5.5 5.5 0 0 1 4 15.5C4 12 6.5 8.5 10 6.5zM10 6.5h4"/></symbol><symbol id="g-pasta" viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0zM8 11c0-3 1-6 4-8M12 11c0-3 1-5 4-7M16 11c0-2 1-4 3-5"/></symbol><symbol id="g-box" viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h3"/></symbol><symbol id="g-bottle" viewBox="0 0 24 24"><path d="M10 2h4M10.5 2v3.5L8 9v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2.5-3.5V2M8 13h8"/></symbol><symbol id="g-juice" viewBox="0 0 24 24"><path d="M7 8h10v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2zM7 8l1-3h8l1 3M13 5l1-3h3"/></symbol><symbol id="g-water" viewBox="0 0 24 24"><path d="M12 2.5s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 9.5 12 2.5 12 2.5z"/></symbol><symbol id="g-coffee" viewBox="0 0 24 24"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM16 11h1.5a2.5 2.5 0 0 1 0 5H15M8 2.5c0 2 2 2 2 4M12 2.5c0 2 2 2 2 4"/></symbol><symbol id="g-nut" viewBox="0 0 24 24"><path d="M4 10a8 5 0 0 1 16 0zM6 10h12c0 6-3 10-6 11-3-1-6-5-6-11zM12 5V2"/></symbol><symbol id="g-olive" viewBox="0 0 24 24"><ellipse cx="8.5" cy="14" rx="4.5" ry="6" transform="rotate(-25 8.5 14)"/><ellipse cx="16" cy="12" rx="3.6" ry="5" transform="rotate(20 16 12)"/><path d="M14.5 6.5c.5-2 2-3.5 4-4"/></symbol><symbol id="g-spray" viewBox="0 0 24 24"><path d="M8 9h6l1 3v9H7v-9zM9 9V5.5h4V9M13 5.5h3.5M19 4v.01M20 7v.01M19 10v.01"/></symbol><symbol id="g-detergent" viewBox="0 0 24 24"><path d="M7 6h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zM10 6V3h4v3M9 14a3 3 0 0 0 6 0"/></symbol><symbol id="g-pump" viewBox="0 0 24 24"><path d="M8 10h8v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM11 10V6h2v4M9.5 3H16M13 3v3"/></symbol><symbol id="g-roll" viewBox="0 0 24 24"><circle cx="8" cy="9" r="5"/><circle cx="8" cy="9" r="1.4"/><path d="M8 4h10a1 1 0 0 1 1 1v15H8M13 20V9"/></symbol><symbol id="g-tissue" viewBox="0 0 24 24"><path d="M3 11h18v9H3zM8 11c0-3 2-6 4-7 2 1 4 4 4 7M7 15.5h10"/></symbol><symbol id="g-tooth" viewBox="0 0 24 24"><path d="M7 3c2 0 3 1 5 1s3-1 5-1c2.5 0 4 2 4 5s-1.5 5-2 8-1 5-2.5 5S15 18 14.5 16s-1-3-2.5-3-2 1-2.5 3-1 5-2.5 5S5 19 4.5 16 3 11 3 8c0-3 1.5-5 4-5z"/></symbol><symbol id="g-cotton" viewBox="0 0 24 24"><circle cx="8.5" cy="13" r="5"/><circle cx="15.5" cy="11" r="5.5"/></symbol><symbol id="g-baby" viewBox="0 0 24 24"><path d="M3 7h18v3a9 9 0 0 1-18 0zM3 10c3 0 5 2 6 5.5M21 10c-3 0-5 2-6 5.5"/></symbol><symbol id="g-wipes" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9 10h6v3H9z"/></symbol><symbol id="g-snack" viewBox="0 0 24 24"><path d="M6 3h12l-1 4 1 5-1 5 1 4H6l1-4-1-5 1-5zM9.5 11a2.5 2.5 0 0 0 5 0"/></symbol><symbol id="g-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol><symbol id="g-basket" viewBox="0 0 24 24"><path d="M3 10h18l-2 10H5zM7 10l5-6 5 6M9 14v3M15 14v3"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="s-bank" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></symbol><symbol id="s-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="s-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h13v-3"/></symbol><symbol id="s-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8 6.6 19.7l1.1-6.1-4.5-4.2 6.1-.8z"/></symbol><symbol id="s-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></symbol><symbol id="s-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h1V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-1V4z"/></symbol><symbol id="s-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol><symbol id="s-wallet2" viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h11v4M4 7v10a2 2 0 0 0 2 2h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H6a2 2 0 0 1-2-2z"/><circle cx="16" cy="14" r="1.3"/></symbol><symbol id="i-split" viewBox="0 0 24 24"><path d="M12 3v7M12 10l-6 6v5M12 10l6 6v5"/></symbol><symbol id="s-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7M3 12v5c0 1.7 2.7 3 6 3 1.2 0 2.3-.2 3.2-.5"/><ellipse cx="17" cy="15" rx="4.5" ry="2.2"/><path d="M12.5 15v3.5c0 1.2 2 2.2 4.5 2.2s4.5-1 4.5-2.2V15"/></symbol><symbol id="s-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/><path d="M17 4l.7 1.6 1.7.2-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.2z"/></symbol><symbol id="s-hand" viewBox="0 0 24 24"><path d="M3 14h3l4 3h5a1.5 1.5 0 0 0 0-3h-3M6 14V20M9 9.5a3 3 0 1 0 0-.01M15 4.5a2.5 2.5 0 1 1 0 5"/><path d="M21 14l-5 4"/></symbol><symbol id="s-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14"/></symbol><symbol id="b-moon" viewBox="0 0 24 24"><path d="M19 14.5A7.8 7.8 0 0 1 9.5 5a7.8 7.8 0 1 0 9.5 9.5z"/><path d="M17 3.5l.8 1.7 1.8.2-1.4 1.2.4 1.8-1.6-.9-1.6.9.4-1.8-1.4-1.2 1.8-.2z"/></symbol><symbol id="b-star8" viewBox="0 0 24 24"><path d="M12 2.5l2.7 3.9 4.6-.9-.9 4.6 3.9 2.7-3.9 2.7.9 4.6-4.6-.9-2.7 3.9-2.7-3.9-4.6.9.9-4.6L1.5 12.8l3.9-2.7-.9-4.6 4.6.9z"/><circle cx="12" cy="12.5" r="3.5"/></symbol><symbol id="b-lantern" viewBox="0 0 24 24"><path d="M12 2v2M9 4h6l1 3H8zM8 7h8l1.5 9.5L12 21l-5.5-4.5zM12 7v14M9.5 10l5 5M14.5 10l-5 5"/></symbol><symbol id="b-dome" viewBox="0 0 24 24"><path d="M12 2v2.5M12 4.5c-4.5 2-7 5-7 8.5h14c0-3.5-2.5-6.5-7-8.5zM4 13h16v8H4zM10 21v-4a2 2 0 0 1 4 0v4"/></symbol><symbol id="b-palm" viewBox="0 0 24 24"><path d="M12 22c.5-5 .5-9-.5-12M11.5 10C9 7 5.5 6.5 3 8c3-.5 5.5 1 7 3M11.5 10C14 7 17.5 6.5 20 8c-3-.5-5.5 1-7 3M11.5 10c-1-3-3.5-5-6.5-5.5 2.5 1.5 4 3.5 4.5 6M11.5 10c1-3 3.5-5 6.5-5.5-2.5 1.5-4 3.5-4.5 6M8 22h8"/></symbol><symbol id="b-coins" viewBox="0 0 24 24"><ellipse cx="9" cy="7" rx="6" ry="3"/><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7"/><ellipse cx="15.5" cy="15" rx="5.5" ry="2.6"/><path d="M10 15v3.5c0 1.4 2.5 2.6 5.5 2.6s5.5-1.2 5.5-2.6V15"/></symbol><symbol id="b-leaf" viewBox="0 0 24 24"><path d="M5 20C5 10 10.5 4 20 3.5 20 13 14 19 5 20zM5 20l9-9M9.5 15.5h4M12 12.5v-3"/></symbol><symbol id="b-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9zM2 9h20M9 3l3 18M15 3l-3 18M6 3l3 6M18 3l-3 6"/></symbol><symbol id="b-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol><symbol id="b-rocket" viewBox="0 0 24 24"><path d="M14 4c3-1.5 5.5-1.5 6-1 .5.5.5 3-1 6l-6 6-4-4zM9 10l-4 .5-2.5 2.5 4 1M14 15l-.5 4-2.5 2.5-1-4M7 17c-1.5.5-2.5 2-3 4 2-.5 3.5-1.5 4-3"/><circle cx="16" cy="8" r="1.5"/></symbol><symbol id="b-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/></symbol><symbol id="b-wave" viewBox="0 0 24 24"><path d="M2 9c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 14c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0M2 19c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0"/></symbol><symbol id="s-dollar" viewBox="0 0 24 24"><path d="M12 2.5v19M16.5 6.5c-.8-1.5-2.4-2.3-4.5-2.3-2.7 0-4.5 1.4-4.5 3.5 0 4.9 9.3 2.7 9.3 7.9 0 2.2-2 3.7-4.8 3.7-2.3 0-4.1-1-4.9-2.7"/></symbol><symbol id="s-card" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19M6 15h4"/></symbol><symbol id="s-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></symbol><symbol id="s-plane" viewBox="0 0 24 24"><path d="M10.5 13.5 3 11l1.5-1.5 8 1L17 6c1-1 3-1.5 3.5-1s0 2.5-1 3.5L15 13l1 8-1.5 1.5-2.5-7.5-3.5 3.5V21l-1.5 1L6 18.5 2.5 16.5 3.5 15H6z"/></symbol><symbol id="s-upcoming" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v3l2 1.5"/></symbol><symbol id="s-font" viewBox="0 0 24 24"><path d="M3 19l5.5-14h1L15 19M5 14h8M16 19l2.5-7h1L22 19M17 17h4"/></symbol><symbol id="s-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol><symbol id="s-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol><symbol id="s-finger" viewBox="0 0 24 24"><path d="M6.5 6.5A8 8 0 0 1 20 12v1M4 11a8 8 0 0 1 .8-3.5M8 20.5c-1-2-1.5-4.5-1.5-7.5a5.5 5.5 0 0 1 11 0v1.5M12 13v1.5c0 3 .8 5.5 2 7.5M9.5 13a2.5 2.5 0 0 1 5 0v1c0 2 .5 4 1.5 5.5M17.5 17.5c.4 1.2.9 2.3 1.5 3.2"/></symbol><symbol id="s-back2" viewBox="0 0 24 24"><path d="M20 12H5M11 5l-7 7 7 7"/></symbol><symbol id="t-ticket" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4zM14 6v12"/></symbol><symbol id="t-visa" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><circle cx="12" cy="10" r="3.2"/><path d="M8.8 10h6.4M12 6.8c1 .9 1.5 2 1.5 3.2s-.5 2.3-1.5 3.2c-1-.9-1.5-2-1.5-3.2s.5-2.3 1.5-3.2M9 17h6"/></symbol><symbol id="t-hotel" viewBox="0 0 24 24"><path d="M3 19V6M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11" r="2"/></symbol><symbol id="t-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7.5M12 8.5V21M12 8.5c-1.5-4-6-4.5-6-2s3.5 2 6 2c2.5 0 6 .5 6-2s-4.5-2-6 2"/></symbol><symbol id="t-food" viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v5a2 2 0 0 0 4 0V3M16 21V3c2.5 1 4 4 4 8h-4"/></symbol><symbol id="t-car" viewBox="0 0 24 24"><path d="M5 16V11l2-5h10l2 5v5M3 11h18M5 16h14v3h-3v-3M8 16v3H5v-3"/><circle cx="8" cy="13.5" r=".8"/><circle cx="16" cy="13.5" r=".8"/></symbol><symbol id="t-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></symbol><symbol id="t-fun" viewBox="0 0 24 24"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></symbol><symbol id="s-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-4M4 13a8 8 0 0 0 14.9 4M5 3v4h4M19 21v-4h-4"/></symbol><symbol id="s-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="s-drop" viewBox="0 0 24 24"><path d="M12 3s-6 7-6 11a6 6 0 0 0 12 0c0-4-6-11-6-11z"/></symbol><symbol id="s-snow" viewBox="0 0 24 24"><path d="M12 2v20M4 7l16 10M20 7L4 17M9 4l3 3 3-3M9 20l3-3 3 3"/></symbol><symbol id="s-flame" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-5-5-6-5-12-3 2-5 5-5 8-1-1-2-2-2-4-2 2-2 5-2 8a7 7 0 0 0 7 7z"/></symbol><symbol id="s-plus2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></symbol><symbol id="s-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6v4H9z"/></symbol><symbol id="s-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 6.1A9.7 9.7 0 0 1 12 6c6.5 0 10 6 10 6a17 17 0 0 1-3 3.6M6.6 6.6C3.9 8.3 2 12 2 12s3.5 7 10 7a9.6 9.6 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2H19a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.8"/></symbol><symbol id="s-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol><symbol id="s-night" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"/></symbol><symbol id="s-medal" viewBox="0 0 24 24"><circle cx="12" cy="8.8" r="6.3"/><path d="M8 14.2 5 21l3.4-.7L10.3 23l1.7-3.9L13.7 23l1.9-2.7L19 21l-3-6.8"/><path d="m12 5.9.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z"/></symbol><symbol id="s-loy" viewBox="0 0 24 24"><g stroke="none"><path fill="#D43D51" d="M6.4 13.2 2.9 20.4l4-.1 2.3 3.2 2.8-5.6 2.8 5.6 2.3-3.2 4 .1-3.5-7.2z"/><path fill="#932839" d="M6.2 13.7a8.6 8.6 0 0 0 11.6 0l.5 1.1a9.4 9.4 0 0 1-12.6 0z"/><circle cx="12" cy="8.6" r="8" fill="#FFC364"/><circle cx="12" cy="8.6" r="6.9" fill="#EC9350"/><circle cx="12" cy="8.6" r="6.4" fill="#FBB452"/><path fill="#FFFDF7" d="m12 4.4 1.3 2.7 2.9.4-2.1 2 .5 2.9-2.6-1.4-2.6 1.4.5-2.9-2.1-2 2.9-.4z"/></g></symbol><symbol id="s-plane2" viewBox="0 0 24 24"><path d="M3 12h4l3-7h2l-1.5 7H16l2-3h2l-1 4 1 4h-2l-2-3h-5.5L12 19h-2l-3-7H3z"/></symbol><symbol id="s-bank2" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></symbol><symbol id="s-coffee" viewBox="0 0 24 24"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol><symbol id="s-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="s-clock2" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></symbol><symbol id="s-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01M8.5 19h.01M12 19h.01"/></symbol><symbol id="s-note" viewBox="0 0 24 24"><path d="M6 3h9l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM14 3v5h5M8 12h8M8 16h6"/></symbol><symbol id="s-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol><symbol id="s-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></symbol><symbol id="s-gold" viewBox="0 0 24 24"><path d="M3 19l2.5-6h6L14 19zM10 19l2.5-6h6L21 19M6.5 13 9 7h6l2.5 6"/></symbol><symbol id="s-pillar" viewBox="0 0 24 24"><path d="M4 21h16M5 18h14M6 18V9M10 18V9M14 18V9M18 18V9M4 9h16L12 3z"/></symbol><symbol id="s-heart2" viewBox="0 0 24 24"><path d="M12 20s-8-4.7-8-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8 2.5C20 15.3 12 20 12 20z"/><path d="M9 11h6M12 8v6"/></symbol><symbol id="s-scale2" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M6 7h12M6 7l-3 7a3 3 0 0 0 6 0zM18 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="s-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
   <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
   <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.4 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.5-1.2L21 7.5H6"/></symbol>
@@ -720,7 +836,7 @@ const THEMES = {
   gold:   {name:'Gold',   l:['#B08900','#E0B526','#F2D06B','#B08900','#5C4600','#F6F4EC'], d:['#E0B526','#F5DE8C','#F2D06B','#B08900','#5C4600','#0F0D08']},
   mono:   {name:'Graphite', l:['#343A40','#6C757D','#ADB5BD','#495057','#16191C','#F1F2F3'], d:['#CED4DA','#F1F3F5','#868E96','#495057','#16191C','#0A0B0C']},
 };
-const APP_VER = '3.3';
+const APP_VER = '3.4';
 const GH_URL = 'https://github.com/moh-sd2/MoneyLog', GH_REL = GH_URL + '/releases/latest';
 /* Your support link (Ko-fi, Buy Me a Coffee or PayPal.me). Paste it between the quotes, e.g. 'https://ko-fi.com/yourname'.
    While it is empty, the "Buy me a coffee" button stays hidden. */
@@ -845,7 +961,7 @@ function monthSum(m, bank) {
 /* ---------- SMS: pick up and merge ---------- */
 function isDup(it) {
   return DB.seen.some(s => s.k === it.smsKey) || DB.seen.some(s => Math.abs(s.ts - it.ts) < 15 * 60e3 && s.amt === it.amt && s.p === it.party)
-    || (it.type !== 'unknown' && DB.tx.some(t => t.src === 'sms' && t.d === it.d && Math.abs(t.amt - it.amt) < .005 && (t.party === it.party || t.item === it.item)))
+    || (it.type !== 'unknown' && DB.tx.some(t => t.src === 'sms' && t.d === it.d && Math.abs(t.amt - it.amt) < .005 && (t.party === it.party || t.item === it.item) && !(t.ts && it.ts && Math.abs(t.ts - it.ts) > 15 * 60e3))) // the same amount at the same shop hours later is another payment
     || DB.pending.some(p => p.smsKey === it.smsKey);
 }
 function remember(it) { DB.seen.push({k: it.smsKey, ts: it.ts, amt: it.amt, p: it.party}); if (DB.seen.length > 400) DB.seen.splice(0, DB.seen.length - 400); }
@@ -903,7 +1019,7 @@ window.__importText = txt => restore(txt);
 function sortPending(p, cat, note, amt, learn, silent) {
   DB.pending = DB.pending.filter(x => x !== p);
   if (cat !== '__ignore') {
-    DB.tx.push({id: p.qid, d: p.d, m: cyc(p.d), item: p.item, amt: +amt, cat, note: note || '', src: 'sms', party: p.party, bank: p.bank, ts: p.ts, card4: p.card4, sms: p.body, paid: +amt !== p.amt ? p.amt : undefined});
+    DB.tx.push({id: p.qid, d: p.d, m: cyc(p.d), item: p.item, amt: +amt, cat, note: note || '', src: 'sms', party: p.party, bank: p.bank, ts: p.ts, card4: p.card4, sms: p.body, paid: +amt !== p.amt ? p.amt : undefined}); { const t = DB.tx[DB.tx.length - 1]; setTimeout(() => upMatch(t), 0); }
     DB.stats = DB.stats || {}; DB.stats.sorted = (DB.stats.sorted || 0) + 1;
     linkGroceries();
     if (learn && p.key && p.amt > 0 && !p.share) { DB.rules[p.key] = {item: p.item, cat, n: (DB.rules[p.key]?.n || 0) + 1}; syncRules(); }
@@ -916,7 +1032,7 @@ function sortPending(p, cat, note, amt, learn, silent) {
 /* ---------- UI shell ---------- */
 const S = {per: {k: 'month'}, payLim: 300, view: 'home', m: cyc(today()), q: '', fcat: '', fbank: '', statTab: 'charts', calY: null, calM: null, statRange: '12', cmpA: null, cmpB: null, trendCat: 'groceries'};
 const NAV = [['home','Home','i-home'],['pay','Payments','i-list'],['stats','Stats','i-chart'],['groc','Groceries','i-cart']];
-const TAB5 = {settings: ['Settings', 'i-gear', 'openSettings'], util: ['Bills', 's-bolt', 'openUtil'], zakat: ['Zakat', 's-moon', 'openZakat'], wealth: ['Wealth', 's-bank2', 'openWealth'], loyalty: ['Points', 's-plane2', 'openLoyalty'], upcoming: ['Upcoming', 's-upcoming', 'openUpcoming'], trips: ['Trips', 's-plane', 'openTrips'], people: ['People', 's-hand', 'openDebts'], gold: ['Gold', 's-gold', 'openGold'], wallet: ['Cash', 's-wallet2', 'openWallet']};
+const TAB5 = {settings: ['Settings', 'i-gear', 'openSettings'], util: ['Bills', 's-bolt', 'openUtil'], zakat: ['Zakat', 's-moon', 'openZakat'], wealth: ['Wealth', 's-bank2', 'openWealth'], loyalty: ['Points', 's-medal', 'openLoyalty'], upcoming: ['Upcoming', 's-upcoming', 'openUpcoming'], trips: ['Trips', 's-plane', 'openTrips'], people: ['People', 's-hand', 'openDebts'], gold: ['Gold', 's-gold', 'openGold'], wallet: ['Cash', 's-wallet2', 'openWallet']};
 function theme() {
   const T = DB.theme || {mode: 'auto', color: 'mint'};
   let dark = matchMedia('(prefers-color-scheme: dark)').matches;
@@ -1253,7 +1369,7 @@ VIEWS.home = {
       const r = b ? v / b : 1, col = !b ? 'var(--faint)' : r > 1 ? 'var(--bad)' : r > .85 ? 'var(--warn)' : 'var(--good)';
       return `<div class="bud press" onclick="S.fcat='${c.id}';go('pay')"><div class="top">${catIcon(c.id, 'sm')}<b>${esc(c.name)}</b><span class="num"><b style="color:var(--text)">${fmt0(v)}</b>${b ? ' / ' + fmt0(b) : ''}</span></div><div class="progress"><i style="background:${col}" data-w="${Math.min(100, r * 100)}"></i></div>${dayBudLine(c.id)}</div>`;
     }).join('') + '</div>';
-    const recent = txSort(txOf(S.m).filter(t => !S.hbank || bankOfTx(t) === S.hbank)).slice(0, 6);
+    const recent = txSort(txOf(S.m).filter(t => !S.hbank || bankOfTx(t) === S.hbank)).slice(0, pcWide() ? 12 : 6);
     if (recent.length) h += `<div class="section-t">Latest<a onclick="go('pay')">All</a></div><div class="card list rise" style="--d:3;padding:4px 12px">${recent.map(txRow).join('')}</div>`;
     else h += `<div class="empty"><div class="e"><span class="cic" style="width:64px;height:64px;border-radius:20px;background:var(--accent)"><svg style="width:32px;height:32px"><use href="#c-other"/></svg></span></div>No payments in ${mLabel(S.m)} yet.<br>Bank SMS appear here by themselves. Tap + for cash.</div>`;
     return h;
@@ -1285,13 +1401,13 @@ VIEWS.home = {
 /* Average spending of the 6 months before, counted up to the same day of the month when this month is still running. */
 function avgSameTime(m, n) {
   n = n || 6;
-  const cur = m === cyc(today()), day = +today().slice(8);
+  const cur = m === cyc(today()), day = +today().slice(8), gone = Math.round((Date.parse(today()) - Date.parse(cycRange(m)[0])) / 864e5); // days into your month
   const prev = Array.from({length: n}, (_, i) => addM(m, -i - 1)).filter(x => txOf(x).length);
   if (!prev.length) return {avg: null, label: 'vs average', note: 'Not enough months yet'};
-  const tot = x => txOf(x).filter(t => !cur || +t.d.slice(8) <= day).reduce((a, t) => a + t.amt, 0);
+  const tot = x => { const to = addD(cycRange(x)[0], gone); return txOf(x).filter(t => !cur || t.d <= to).reduce((a, t) => a + parts(t).reduce((b, p) => p.cat === 'in' ? b : b + p.amt, 0), 0); }; // spending only, like the "Spent" it is compared with
   const avg = prev.reduce((a, x) => a + tot(x), 0) / prev.length;
   const what = n === 1 ? 'vs ' + MON[+addM(m, -1).slice(5) - 1] : 'vs ' + n + '-mo avg';
-  return cur ? {avg, label: what + ' by ' + day + ([, 'st', 'nd', 'rd'][day % 10 > 3 || [11, 12, 13].includes(day) ? 0 : day % 10] || 'th'), note: (n === 1 ? 'Last month' : 'Average of the last ' + prev.length + ' months') + ', days 1–' + day + ': ' + fmt0(avg)}
+  return cur ? {avg, label: what + ' by ' + day + ([, 'st', 'nd', 'rd'][day % 10 > 3 || [11, 12, 13].includes(day) ? 0 : day % 10] || 'th'), note: (n === 1 ? 'Last month' : 'Average of the last ' + prev.length + ' months') + ', days 1–' + (gone + 1) + ': ' + fmt0(avg)}
              : {avg, label: what, note: (n === 1 ? 'The month before' : 'Average of the ' + prev.length + ' months before') + ': ' + fmt0(avg)};
 }
 function openHeroCmp() {
@@ -1400,7 +1516,7 @@ VIEWS.pay = {
     h += payFilters(base);
     const q = S.q.toLowerCase();
     let L = (q ? DB.tx.filter(t => (t.item + ' ' + t.note + ' ' + (t.party || '') + ' ' + (t.place || '') + ' ' + c4(t) + ' ' + parts(t).map(p => CAT(p.cat).name).join(' ')).toLowerCase().includes(q)) : base).filter(t => (!S.fcat || hasCat(t, S.fcat)) && (!S.fbank || bankOfTx(t) === S.fbank) && (!S.fcard || c4(t) === S.fcard));
-    L = txSort(L);
+    L = txSort(L); S._payL = L;
     if (!L.length) return h + `<div class="empty"><div class="e">🔍</div>Nothing here.</div>`;
     const tot = L.reduce((a, t) => a + (S.fcat ? parts(t).filter(p => p.cat === S.fcat).reduce((x, p) => x + p.amt, 0) : t.amt), 0);
     const long = q || S.per.k !== 'month', nm = new Set(L.map(t => t.m)).size;
@@ -1428,7 +1544,7 @@ VIEWS.stats = {
     let L = S.statRange === 'all' ? all : S.statRange === '12' ? all.slice(-12) : all.filter(s => s.m.startsWith(S.statRange));
     let h = tabs + `<div class="chips">${ranges.map(([k, l]) => `<button class="chip ${S.statRange === k ? 'on' : ''}" onclick="S.statRange='${k}';render(true)">${l}</button>`).join('')}</div>`;
     const withSal = L.filter(s => s.sal != null);
-    const sal = withSal.reduce((a, s) => a + s.sal, 0), sp = withSal.reduce((a, s) => a + s.spent, 0), sv = sal - sp, pct = DB.targetPct || .3;
+    const sal = withSal.reduce((a, s) => a + s.sal, 0), sv = withSal.reduce((a, s) => a + s.saved, 0), pct = DB.targetPct || .3;
     h += `<div class="grid2"><div class="card rise"><div class="muted" style="font-size:12.5px">Average saving</div><div class="num ${sv < 0 ? 'bad' : 'good'}" style="font-size:22px;font-weight:750;margin-top:6px">${withSal.length ? money(sv / withSal.length) : '—'}</div><div class="muted" style="font-size:12px;margin-top:4px">${withSal.length ? Math.round(sv / sal * 100) + '% of salary · target ' + tgtLabel() : ''}</div></div>
       <div class="card rise" style="--d:1"><div class="muted" style="font-size:12.5px">Total saved</div><div class="num" style="font-size:22px;font-weight:750;margin-top:6px">${money(sv)}</div><div class="muted" style="font-size:12px;margin-top:4px">${withSal.filter(s => s.saved >= tgt(s.sal)).length} of ${withSal.length} months on target</div></div></div>`;
     h += `<div class="card rise" style="--d:2"><h3>Salary, spending and saving<span class="sub">tap a month</span><button class="xbtn" onclick="openBig('flow')"><svg><use href="#i-expand"/></svg></button></h3><div class="scrollx"><div class="chart" id="ch-flow" style="min-width:${Math.max(100, L.length * 9)}%"></div></div><div class="legend"><span><i style="background:var(--accent)"></i>Spent</span><span><i style="background:var(--bad)"></i>Over salary</span><span><i style="background:var(--warn);height:3px"></i>Salary</span></div></div>`;
@@ -1522,7 +1638,7 @@ function openBig(kind) {
   let rows = '';
   if (kind === 'flow') rows = `<tr><th>Month</th><th>Salary</th><th>Spent</th><th>Saved</th></tr>` + L.slice().reverse().map(s => `<tr><td>${mLabel(s.m)}</td><td>${s.sal == null ? '—' : fmt0(s.sal)}</td><td>${fmt0(s.spent)}</td><td class="${s.saved == null ? '' : s.saved < 0 ? 'bad' : 'good'}"><b>${s.saved == null ? '—' : money(s.saved)}</b></td></tr>`).join('');
   if (kind === 'save') rows = `<tr><th>Month</th><th>Saved</th><th>Target</th><th>%</th></tr>` + L.filter(s => s.sal != null).reverse().map(s => `<tr><td>${mLabel(s.m)}</td><td class="${s.saved < 0 ? 'bad' : s.saved >= tgt(s.sal) ? 'good' : ''}"><b>${money(s.saved)}</b></td><td>${fmt0(tgt(s.sal))}</td><td>${Math.round(s.saved / s.sal * 100)}%</td></tr>`).join('');
-  if (kind === 'cat') { const b = DB.budget[tc]; rows = `<tr><th>Month</th><th>Spent</th><th>${b ? 'Budget' : 'Payments'}</th></tr>` + L.slice().reverse().map(s => `<tr><td>${mLabel(s.m)}</td><td><b>${fmt0(s.by[tc] || 0)}</b></td><td class="${b && (s.by[tc] || 0) > b ? 'bad' : ''}">${b ? fmt0(b) : txOf(s.m).filter(t => t.cat === tc).length}</td></tr>`).join(''); }
+  if (kind === 'cat') { const b = DB.budget[tc]; rows = `<tr><th>Month</th><th>Spent</th><th>${b ? 'Budget' : 'Payments'}</th></tr>` + L.slice().reverse().map(s => `<tr><td>${mLabel(s.m)}</td><td><b>${fmt0(s.by[tc] || 0)}</b></td><td class="${b && (s.by[tc] || 0) > b ? 'bad' : ''}">${b ? fmt0(b) : txOf(s.m).filter(t => hasCat(t, tc)).length}</td></tr>`).join(''); }
   const land = innerWidth > innerHeight;
   openSheet(`<h2>${esc(T)}</h2><div class="subt">${L.length} months · tap a bar for details</div><div class="card bigchart" style="box-shadow:none;background:var(--surface2);padding:12px 8px"><div class="scrollx"><div class="chart" id="big-ch" style="min-width:${land ? 100 : Math.max(100, L.length * 13)}%"></div></div></div><table class="dtable">${rows}</table>`, s => {
     const el = s.querySelector('#big-ch');
@@ -1567,13 +1683,13 @@ function calMonthHtml(m) {
   const spent = v.reduce((a, x) => a + x, 0), zero = past.filter(d => daySpend(d) <= 0).length, big = v.indexOf(Math.max(...v));
   const s = monthSum(m);
   let h = `<div class="row" style="margin:0 2px 12px;align-items:center"><button class="bk" style="margin:0" onclick="S.calM=null;render(true)"><svg class="ic sm"><use href="#s-back"/></svg>${m.slice(0, 4)}</button><div style="margin-left:auto" class="mnav"><button onclick="calShift(-1)"><svg class="ic sm"><use href="#i-left"/></svg></button><b class="num">${mLabel(m)}</b><button onclick="calShift(1)"><svg class="ic sm"><use href="#i-right"/></svg></button></div></div>
-    <div class="calsum"><div><b>${fmt0(spent)}</b><span>Spent${s.saved != null ? ' · saved ' + money(s.saved) : ''}</span></div><div><b>${fmt0(past.length ? spent / past.length : 0)}</b><span>Average a day</span></div>
+    <div class="calsum"><div><b>${fmt0(spent)}</b><span>Spent${s.saved != null && MS() <= 1 ? ' · saved ' + money(s.saved) : ''}</span></div><div><b>${fmt0(past.length ? spent / past.length : 0)}</b><span>Average a day</span></div>
     <div><b class="good">${zero}</b><span>Days with no payments</span></div><div><b>${v[big] > 0 ? fmt0(v[big]) : '—'}</b><span>${v[big] > 0 ? 'Biggest day · ' + (big + 1) + ' ' + MON[+m.slice(5) - 1] : 'Biggest day'}</span></div></div>
     <div class="card" style="padding:12px 10px"><div class="calh">${wkOrder().map(i => `<span class="${isOffWd(i) ? 'off' : ''}">${WDN[i]}</span>`).join('')}</div><div class="calg">` + '<div class="cd blank"></div>'.repeat((first - (DB.weekStart ?? 0) + 7) % 7);
   h += days.map((d, i) => {
     const x = v[i], fut = d > now, k = x > 0 ? Math.min(1, x / mx) : 0, hot = k > .55;
     const bg = x > 0 ? `background:color-mix(in srgb, var(--accent) ${Math.round(12 + k * 78)}%, var(--surface))` : '';
-    return `<div class="cd press ${isOffWd(new Date(d + 'T12:00').getDay()) ? 'off' : ''} ${fut ? 'fut' : ''} ${!fut && x <= 0 ? 'zero' : ''} ${d === now ? 'today' : ''} ${hot ? 'hot' : ''}" style="${bg}" ${fut ? '' : `onclick="openDay('${d}')"`}><span class="n">${i + 1}</span><span class="a">${fut ? '' : x > 0 ? (x >= 1000 ? (x / 1000).toFixed(1) + 'k' : fmt0(x)) : x < 0 ? '+' : '✓'}</span></div>`;
+    return `<div class="cd press ${isOffWd(new Date(d + 'T12:00').getDay()) ? 'off' : ''} ${fut ? 'fut' : ''} ${!fut && x <= 0 ? 'zero' : ''} ${d === now ? 'today' : ''} ${hot ? 'hot' : ''}" style="${bg}" ${fut ? '' : `onclick="openDay('${d}')"`}><span class="n">${i + 1}</span><span class="a">${fut ? '' : x > 0 ? (x >= 1000 && !pcWide() ? (x / 1000).toFixed(1) + 'k' : fmt0(x)) : x < 0 ? '+' : '✓'}</span></div>`;
   }).join('') + '</div></div><div class="muted" style="font-size:12px;text-align:center;margin-top:4px">✓ = no payments that day · darker = spent more · tap a day</div>';
   return h;
 }
@@ -1586,6 +1702,7 @@ function openDay(d) {
 function tapTip(el, L, html, bw, pl, onOpen) {
   const svg = el.querySelector('svg'), tip = el.querySelector('.tip');
   let last = -1;
+  if (pcWide()) svg.addEventListener('mousemove', e => { const r = svg.getBoundingClientRect(), i = Math.floor(((e.clientX - r.left) / r.width * svg.viewBox.baseVal.width - pl) / bw); if (i >= 0 && i < L.length && i !== last) svg.dispatchEvent(new MouseEvent('click', {clientX: e.clientX, clientY: e.clientY})); });
   svg.addEventListener('click', e => {
     const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, x = (e.clientX - r.left) / r.width * vb.width;
     const i = Math.floor((x - pl) / bw); if (i < 0 || i >= L.length) return;
@@ -2313,7 +2430,7 @@ function openRem(id) {
     const done = o => { DB.remDone = Object.assign(DB.remDone || {}, {[id]: today()}); if (o != null) DB.hijriOff = o; save(); pushReminders(); closeSheet(); render(); toast('Hijri calendar: today is ' + hijriToday()); };
     s.querySelector('#hm-y').onclick = () => done(fix(h => h && h.d === 1 && h.m === nm));
     s.querySelector('#hm-n').onclick = () => done(fix(h => h && h.d === 30 && h.m === prev));
-    s.querySelector('#hm-l').onclick = () => { closeSheet(); toast('It will ask again tomorrow evening'); };
+    s.querySelector('#hm-l').onclick = () => { closeSheet(); toast('Not changed. When it is announced, correct it in Hijri calendar (Settings)'); };
   });
 }
 
@@ -2571,7 +2688,7 @@ function openSettings() {
       (featOn('trips') ? setRow('s-plane', 'Trips' + ((DB.trips || []).length ? ' · ' + DB.trips.length : ''), 'openTrips(1)', '#1C7ED6') : '') +
       (featOn('people') ? setRow('s-hand', 'People & loans' + (openDebtsCount() + openLoansCount() ? ' · ' + (openDebtsCount() + openLoansCount()) : ''), 'openDebts(1)', '#E8590C') : '') +
       (featOn('util') ? setRow('s-bolt', 'Power & water' + (UT().provs.length ? ' · ' + UT().bills.length + ' bills' : ''), 'openUtil(1)', '#F59F00') : '') +
-      (featOn('loyalty') ? setRow('s-plane2', 'Loyalty points <i class="beta">beta</i>' + (LOY().length ? ' · ' + LOY().length : ''), 'openLoyalty(1)', '#5C1A3B') : '') +
+      (featOn('loyalty') ? setRow('s-loy', 'Loyalty points <i class="beta">beta</i>' + (LOY().length ? ' · ' + LOY().length : ''), 'openLoyalty(1)', '#FFF0D2') : '') +
       setRow('s-plus2', 'More trackers', 'openMoreTrackers(1)', '#5C7CFA')) +
     grp('Your data',
       setRow('s-upload', 'Back up, export & restore · weekly ' + (bkState().on && bkState().uri ? 'on' : 'off'), 'openDataHub(1)', '#3B5BDB') +
@@ -2708,7 +2825,7 @@ function upDates(u, from, to) { // due dates of a planned payment between two da
 }
 function addMonthsD(d, n) { const [y, m, dd] = d.split('-').map(Number), t = new Date(Date.UTC(y, m - 1 + n, 1)), last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate(); return t.getUTCFullYear() + '-' + String(t.getUTCMonth() + 1).padStart(2, '0') + '-' + String(Math.min(dd, last)).padStart(2, '0'); }
 function upOcc(from, to) { const L = []; UPS().forEach(u => upDates(u, from, to).forEach(d => L.push({u, d, paid: (u.paid || {})[d]}))); return L.sort((a, b) => a.d.localeCompare(b.d)); }
-function upLeft(m) { return upOcc(m + '-01', m + '-31').filter(o => !o.paid).reduce((a, o) => a + num(o.u.amt), 0); }
+function upLeft(m) { const [a, b] = cycRange(m); return upOcc(a, b).filter(o => !o.paid).reduce((a, o) => a + num(o.u.amt), 0); }
 const upCount = () => upOcc(addD(today(), -31), addD(today(), 60)).filter(o => !o.paid).length;
 function upMatch(t) { // a new payment that looks like a planned one ticks it off
   if (!t || !(t.amt > 0)) return;
@@ -2906,7 +3023,7 @@ function openExport(f) {
     };
   }, P_SET(f));
 }
-const RPARTS = [['wealth', 'Current wealth', 'gold, deposits, cash wallet, people & loans'], ['tx', 'Payments', 'and money in'], ['plan', 'Salary, saving target & budgets', ''], ['cats', 'Categories & remembered shops', 'and learned messages'], ['groc', 'Groceries & compare', ''], ['zakat', 'Zakat', 'wealth, Hawls and payments'], ['debts', 'Debts', ''], ['trips', 'Trips & upcoming payments', ''], ['look', 'Settings', 'profile, look, language, banks, lock']];
+const RPARTS = [['wealth', 'Current wealth', 'gold, deposits, cash wallet, people & loans'], ['tx', 'Payments', 'and money in'], ['plan', 'Salary, saving target & budgets', ''], ['cats', 'Categories & remembered shops', 'and learned messages'], ['groc', 'Groceries & compare', ''], ['zakat', 'Zakat', 'wealth, Hawls and payments'], ['debts', 'Debts', ''], ['trips', 'Trips & upcoming payments', 'power & water bills, loyalty points'], ['look', 'Settings', 'profile, look, language, banks, lock']];
 function restore(txt) {
   let d; try { d = JSON.parse(txt); } catch (e) { toast('That file is not a MoneyLog backup'); return; }
   if (d && d.moneylog === 'zakat') return zImport(d);
@@ -2923,13 +3040,13 @@ function restore(txt) {
       const take = keys => keys.forEach(k => { if (d[k] !== undefined) DB[k] = JSON.parse(JSON.stringify(d[k])); });
       if (sel.has('tx')) { if (mode === 'add') { const have = new Set(DB.tx.map(t => t.id)), sig = new Set(DB.tx.map(t => t.d + '|' + t.amt + '|' + t.item)); d.tx.forEach(t => { if (!have.has(t.id) && !sig.has(t.d + '|' + t.amt + '|' + t.item)) DB.tx.push(t); }); } else DB.tx = d.tx; take(['pending', 'skipped', 'seen']); }
       if (sel.has('plan')) take(['salary', 'targetPct', 'target', 'budget']);
-      if (sel.has('cats')) { take(['categories', 'rules', 'special', 'templates']); }
+      if (sel.has('cats')) { take(['categories', 'rules', 'special', 'templates', 'ignoreText']); }
       if (sel.has('groc')) take(['groceries', 'compare', 'gSort', 'gridCols']);
       if (sel.has('zakat')) take(['zakat', 'fx']);
       if (sel.has('debts')) take(['debts']);
       if (sel.has('wealth')) take(['goldItems', 'deposits', 'wealthLog', 'wallet', 'loans', 'debts']);
-      if (sel.has('trips')) take(['trips', 'upcoming']);
-      if (sel.has('look')) take(['profile', 'theme', 'badge', 'lang', 'arFont', 'fontScale', 'senders', 'ownName', 'notifyAuto', 'hijriOff', 'remAsk', 'lock', 'mStart', 'cards', 'apps', 'budgetMode', 'budgetD']);
+      if (sel.has('trips')) take(['trips', 'upcoming', 'util', 'loyalty']);
+      if (sel.has('look')) take(['profile', 'theme', 'badge', 'lang', 'arFont', 'fontScale', 'senders', 'ownName', 'notifyAuto', 'hijriOff', 'remAsk', 'lock', 'mStart', 'cards', 'apps', 'budgetMode', 'budgetD', 'feat', 'clean', 'dateFmt', 'weekStart', 'offDays', 'goldRemDays', 'nudgeDef', 'heroCmp']); DB.tx.forEach(t => t.m = cyc(t.d));
       if (sel.has('debts')) take(['people', 'payers']);
       if (d.photos) photoRestore(d.photos);
       if (S.wRestore) { S.wRestore = 0; DB.setupDone = true; DB.seenVer = APP_VER; DB.needBanks = !DB.smsOff; DB.askedPerms = false; }
@@ -3070,16 +3187,17 @@ const GI = () => DB.goldItems || (DB.goldItems = []);
 const pure = g => num(g.g) * (+g.k || 21) / 24;
 function goldLogSorted() { const L = (DB.fx.log || []).filter(x => x.gold).slice(); if (DB.fx.gold && !L.some(x => x.d === (DB.fx.upd || today()))) L.push({d: DB.fx.upd || today(), gold: DB.fx.gold, silver: DB.fx.silver}); return L.sort((a, b) => a.d.localeCompare(b.d)); }
 function priceOn(d) { const L = goldLogSorted(); let p = null; L.forEach(x => { if (x.d <= d) p = x.gold; }); return p ?? (L[0] && L[0].gold); }
+function CW() { return typeof PC !== 'undefined' && pcWide() ? Math.max(320, Math.round((pcW().col - 34) / 1.2)) : 320; } // drawing width of a chart: a phone, or a column on a computer
 function lineSvg(series, H) { // series: [{pts:[[d,v]], c}], dates on x
   const all = series.flatMap(s => s.pts); if (all.length < 2) return '';
   const xs = all.map(p => Date.parse(p[0])), x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, vs = all.map(p => p[1]), lo = Math.min(...vs), hi = Math.max(...vs);
-  const W = 320, X = d => 30 + (Date.parse(d) - x0) / Math.max(1, x1 - x0) * (W - 40), Y = v => 10 + (1 - (v - lo) / Math.max(1e-9, hi - lo)) * (H - 30);
-  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">` + series.map(s => `<polyline points="${s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>` + s.pts.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="${s.c}"/>`).join('')).join('') +
-    `<text x="2" y="14" style="fill:var(--muted)" font-size="9.5">${fmt0(hi)}</text><text x="2" y="${H - 18}" style="fill:var(--muted)" font-size="9.5">${fmt0(lo)}</text><text x="30" y="${H - 3}" style="fill:var(--muted)" font-size="9.5">${new Date(x0).toLocaleDateString('en-GB', {month: 'short', year: '2-digit'})}</text><text x="${W - 4}" y="${H - 3}" text-anchor="end" style="fill:var(--muted)" font-size="9.5">${new Date(x1).toLocaleDateString('en-GB', {month: 'short', year: '2-digit'})}</text></svg>`;
+  const W = CW(), PL = Math.max(30, 8 + 5.7 * fmt0(hi).length), X = d => PL + (Date.parse(d) - x0) / Math.max(1, x1 - x0) * (W - PL - 10), Y = v => 10 + (1 - (v - lo) / Math.max(1e-9, hi - lo)) * (H - 30);
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">` + series.map(s => `<polyline points="${s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${s.c}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>` + s.pts.map(p => `<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6" fill="${s.c}"><title>${fmtLong(p[0])}: ${fmt0(p[1])}</title></circle>`).join('')).join('') +
+    `<text x="2" y="14" style="fill:var(--muted)" font-size="9.5">${fmt0(hi)}</text><text x="2" y="${H - 18}" style="fill:var(--muted)" font-size="9.5">${fmt0(lo)}</text><text x="${PL}" y="${H - 3}" style="fill:var(--muted)" font-size="9.5">${new Date(x0).toLocaleDateString('en-GB', {month: 'short', year: '2-digit'})}</text><text x="${W - 4}" y="${H - 3}" text-anchor="end" style="fill:var(--muted)" font-size="9.5">${new Date(x1).toLocaleDateString('en-GB', {month: 'short', year: '2-digit'})}</text></svg>`;
 }
 function goldStats() {
   const p = DB.fx.gold, G = GI(), pg = G.reduce((a, g) => a + pure(g), 0), paid = G.reduce((a, g) => a + num(g.paid), 0), val = p ? pg * p : null;
-  return {p, pg, paid, val, gain: val != null && paid ? val - G.filter(g => num(g.paid)).reduce((a, g) => a, 0) - paid + G.filter(g => !num(g.paid)).reduce((a, g) => a + pure(g) * p, 0) * 0 : null};
+  return {p, pg, paid, val, gain: val != null && paid ? G.filter(g => num(g.paid)).reduce((a, g) => a + pure(g) * p, 0) - paid : null};
 }
 function openGold(f) {
   const st = goldStats(), G = GI(), L = goldLogSorted(), p = DB.fx.gold;
@@ -3202,7 +3320,7 @@ function openLoan(id) {
 function tripTimeline(L) { // one row per trip, placed on the year by its dates
   const byY = {}; L.forEach(tr => (byY[(tr.d1 || '').slice(0, 4)] = byY[(tr.d1 || '').slice(0, 4)] || []).push(tr));
   return Object.keys(byY).sort().reverse().map(y => {
-    const T = byY[y].slice().sort((a, b) => a.d1.localeCompare(b.d1)), W = 320, rowH = 30, H = 22 + T.length * rowH, y0 = Date.UTC(+y, 0, 1), y1 = Date.UTC(+y + 1, 0, 1), X = d => 8 + (Date.parse(d + 'T00:00:00Z') - y0) / (y1 - y0) * (W - 16);
+    const T = byY[y].slice().sort((a, b) => a.d1.localeCompare(b.d1)), W = CW(), rowH = 30, H = 22 + T.length * rowH, y0 = Date.UTC(+y, 0, 1), y1 = Date.UTC(+y + 1, 0, 1), X = d => 8 + (Date.parse(d + 'T00:00:00Z') - y0) / (y1 - y0) * (W - 16);
     const tot = T.reduce((a, tr) => a + tripTotal(tr), 0);
     const grid = MON.map((m, i) => { const x = 8 + i / 12 * (W - 16); return `<line x1="${x}" x2="${x}" y1="16" y2="${H}" stroke="var(--line)"/><text x="${x + 2}" y="11" font-size="8.5" style="fill:var(--muted)">${m.slice(0, 1)}</text>`; }).join('');
     const bars = T.map((tr, i) => { const a = X(tr.d1), b = Math.max(a + 5, X(addD(tr.d2 || tr.d1, 1))), yy = 20 + i * rowH, c = PAL[i % PAL.length], left = a < W / 2;
@@ -3215,13 +3333,13 @@ function openTrips(f, tab, q) {
   const ql = q.toLowerCase(), all = TRIPS().slice().sort((a, b) => (b.d1 || '').localeCompare(a.d1 || ''));
   const L = all.filter(tr => !ql || [tr.name, tr.to, tr.from, tr.note].concat(tripTx(tr).map(t => t.item + ' ' + (t.note || ''))).join(' ').toLowerCase().includes(ql));
   const byY = {}; L.forEach(tr => (byY[(tr.d1 || '').slice(0, 4)] = byY[(tr.d1 || '').slice(0, 4)] || []).push(tr));
-  const yearsBar = (() => { const ys = Object.keys(byY).sort(); if (ys.length < 2) return ''; const v = ys.map(y => byY[y].reduce((a, tr) => a + tripTotal(tr), 0)), mx = Math.max(1, ...v), bw = 300 / ys.length;
-    return `<div class="card" style="box-shadow:none;background:var(--surface2)"><h3>Spent on trips each year</h3><svg viewBox="0 0 320 120" style="width:100%;height:auto">${ys.map((y, i) => `<rect x="${12 + i * bw + bw * .2}" y="${96 - v[i] / mx * 80}" width="${bw * .6}" height="${v[i] / mx * 80}" rx="4" style="fill:var(--accent)"/><text x="${12 + i * bw + bw / 2}" y="110" text-anchor="middle" font-size="10" style="fill:var(--muted)">${y}</text><text x="${12 + i * bw + bw / 2}" y="${92 - v[i] / mx * 80}" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--text)">${fmt0(v[i])}</text>`).join('')}</svg></div>`; })();
+  const yearsBar = (() => { const ys = Object.keys(byY).sort(); if (ys.length < 2) return ''; const v = ys.map(y => byY[y].reduce((a, tr) => a + tripTotal(tr), 0)), mx = Math.max(1, ...v), W = CW(), bw = (W - 20) / ys.length;
+    return `<div class="card" style="box-shadow:none;background:var(--surface2)"><h3>Spent on trips each year</h3><svg viewBox="0 0 ${W} 120" style="width:100%;height:auto">${ys.map((y, i) => `<rect x="${12 + i * bw + bw * .2}" y="${96 - v[i] / mx * 80}" width="${bw * .6}" height="${v[i] / mx * 80}" rx="4" style="fill:var(--accent)"/><text x="${12 + i * bw + bw / 2}" y="110" text-anchor="middle" font-size="10" style="fill:var(--muted)">${y}</text><text x="${12 + i * bw + bw / 2}" y="${92 - v[i] / mx * 80}" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--text)">${fmt0(v[i])}</text>`).join('')}</svg></div>`; })();
   const list = L.length ? Object.keys(byY).sort().reverse().map(y => `<div class="day"><b>${y}</b><span class="num">${byY[y].length} trip${byY[y].length > 1 ? 's' : ''} · ${CUR} ${fmt0(byY[y].reduce((a, tr) => a + tripTotal(tr), 0))}</span></div><div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2);margin-bottom:6px">${byY[y].map(tr => `<div class="item press" onclick="openTrip('${tr.id}')"><span class="cic" style="background:${PAL[Math.abs(tr.id.length * 7 + tr.name.length) % PAL.length]}"><svg><use href="#s-plane"/></svg></span><div class="mid"><b><span>Trip to</span> <span dir="auto" data-notr>${esc(tr.to || tr.name)}</span></b><span dir="auto">${esc(tr.from || '')}${tr.from ? ' → ' : ''}${esc(tr.to || '')} · ${fmtD(tr.d1)}${tr.d2 && tr.d2 !== tr.d1 ? ' – ' + fmtD(tr.d2) : ''}</span></div><div class="end"><b class="num">${fmt0(tripTotal(tr))}</b><span>${tripTx(tr).length} paid</span></div></div>`).join('')}</div>`).join('') : `<div class="empty" style="padding:22px 0">${q ? 'No trip matches “' + esc(q) + '”.' : 'No trips yet. Add one, then add its payments: tickets, visa, hotel, gifts…'}</div>`;
   openSheet(`<h2>Trips</h2><div class="subt">Everything a trip cost, even when it spans two months. Payments keep their own categories.</div>
-    <div class="dtabs"><button class="${tab === 'trips' ? 'on' : ''}" onclick="openTrips(${f ? 1 : 0},'trips')">Trips</button><button class="${tab === 'timeline' ? 'on' : ''}" onclick="openTrips(${f ? 1 : 0},'timeline')">Timeline</button></div>
+    <div class="dtabs${pcWide() ? ' pchide' : ''}"><button class="${tab === 'trips' ? 'on' : ''}" onclick="openTrips(${f ? 1 : 0},'trips')">Trips</button><button class="${tab === 'timeline' ? 'on' : ''}" onclick="openTrips(${f ? 1 : 0},'timeline')">Timeline</button></div>
     <div class="ttl-row"><input id="tq" value="${esc(q)}" placeholder="Search trips, places, payments" dir="auto"></div>
-    <div id="tbody">${tab === 'trips' ? list : (L.length ? yearsBar + tripTimeline(L) : list)}</div>
+    <div id="tbody">${pcWide() && L.length ? yearsBar + tripTimeline(L) + list : tab === 'trips' ? list : (L.length ? yearsBar + tripTimeline(L) : list)}</div>
     <button class="btn" style="margin-top:12px" onclick="openTripEdit()"><svg class="ic sm"><use href="#i-plus"/></svg>New trip</button>`, s => {
     const i = s.querySelector('#tq'); let tmo; i.oninput = () => { clearTimeout(tmo); tmo = setTimeout(() => { openTrips(f, tab, i.value); const j = $('#tq'); j.focus(); j.setSelectionRange(j.value.length, j.value.length); }, 250); };
     s.querySelectorAll('svg g[data-t]').forEach(g => g.onclick = () => openTrip(g.dataset.t));
@@ -3273,7 +3391,7 @@ function zMonthChart(key, big) {
   for (let m = ym(H.from); m <= ym(addD(H.to, -1)) && ms.length < 14; m = addM(m, 1)) ms.push(m);
   z.pays.forEach(p => { if (!ms.includes(p.d.slice(0, 7))) ms.push(p.d.slice(0, 7)); }); ms.sort();
   const cols = ms.map(m => { const L = z.pays.filter(p => p.d.slice(0, 7) === m), by = {}; L.forEach(p => by[zWho(p)] = (by[zWho(p)] || 0) + p.amt); return {m, L, by, tot: L.reduce((a, p) => a + p.amt, 0)}; });
-  const mx = Math.max(1, ...cols.map(c => c.tot)), H2 = big ? 220 : 110, W = big ? Math.max(320, cols.length * 44) : 320, bw = (W - 16) / Math.max(1, cols.length);
+  const mx = Math.max(1, ...cols.map(c => c.tot)), H2 = big ? 220 : 110, W = big ? Math.max(320, cols.length * 44) : CW(), bw = (W - 16) / Math.max(1, cols.length);
   const bars = cols.map((c, i) => { let y = H2 + 14; const x = 10 + i * bw + bw * .16, w = bw * .68;
     const seg = big ? Object.entries(c.by).sort((a, b) => C.top.indexOf(a[0]) - C.top.indexOf(b[0])).map(([k, v]) => { const h = v / mx * H2; y -= h; return `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(1.5, h - 1)}" rx="3" fill="${C.col(k)}"/>`; }).join('') : c.tot ? `<rect x="${x}" y="${H2 + 14 - c.tot / mx * H2}" width="${w}" height="${c.tot / mx * H2}" rx="4" style="fill:var(--accent)"/>` : '';
     return `<g data-i="${i}" style="cursor:pointer"><rect x="${10 + i * bw}" y="0" width="${bw}" height="${H2 + 30}" fill="transparent"/>${seg}<text x="${10 + i * bw + bw / 2}" y="${H2 + 27}" text-anchor="middle" font-size="10" style="fill:var(--muted)">${MON[+c.m.slice(5) - 1].slice(0, 3)}</text>${c.tot ? `<text x="${10 + i * bw + bw / 2}" y="${H2 + 10 - c.tot / mx * H2}" text-anchor="middle" font-size="9.5" font-weight="700" style="fill:var(--text)">${c.tot >= 1000 ? (c.tot / 1000).toFixed(1) + 'k' : fmt0(c.tot)}</text>` : ''}</g>`; }).join('');
@@ -3509,13 +3627,13 @@ function monthReport(m) {
   const chg = P.length ? Object.keys(Object.assign({}, s.by, avgBy)).map(k => ({k, d: (s.by[k] || 0) - (avgBy[k] || 0)})).filter(x => Math.abs(x.d) >= 100).sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).slice(0, 3) : [];
   const over = Object.entries(DB.budget || {}).filter(([k, v]) => +v > 0 && (s.by[k] || 0) > +v).map(([k, v]) => ({k, v: +v, now: s.by[k]}));
   const L = txOf(m).filter(t => t.amt > 0), big = L.slice().sort((a, b) => b.amt - a.amt)[0];
-  const lastDay = isNow ? +today().slice(8) : new Date(+m.slice(0, 4), +m.slice(5), 0).getDate();
+  const [mA, mB] = cycRange(m), inM = d => d >= mA && d <= mB, lastDay = isNow ? Math.round((Date.parse(today()) - Date.parse(mA)) / 864e5) + 1 : cycDays(m);
   const spentDays = new Set(L.filter(t => parts(t).some(p => p.cat !== 'in')).map(t => t.d)).size, noSpend = Math.max(0, lastDay - spentDays);
-  const zk = DB.zakat && DB.zakat.on ? DB.zakat.pays.filter(p => p.d.slice(0, 7) === m).reduce((a, p) => a + p.amt, 0) : 0;
-  const atm = W_().moves.filter(x => x.src === 'atm' && x.d.slice(0, 7) === m).reduce((a, x) => a + x.amt, 0);
-  const loansPaid = LOANS().reduce((a, l) => a + (l.pays || []).filter(p => p.d.slice(0, 7) === m).reduce((x, p) => x + num(p.amt), 0), 0);
+  const zk = DB.zakat && DB.zakat.on ? DB.zakat.pays.filter(p => inM(p.d)).reduce((a, p) => a + p.amt, 0) : 0;
+  const atm = W_().moves.filter(x => x.src === 'atm' && inM(x.d)).reduce((a, x) => a + x.amt, 0);
+  const loansPaid = LOANS().reduce((a, l) => a + (l.pays || []).filter(p => inM(p.d)).reduce((x, p) => x + num(p.amt), 0), 0);
   const ytd = all.filter(x => x.slice(0, 4) === m.slice(0, 4) && x <= m).map(x => monthSum(x)).filter(x => x.saved != null).reduce((a, x) => a + x.saved, 0);
-  const nm = addM(m, 1), nFrom = nm + '-01', nTo = addD(addM(nm, 1) + '-01', -1);
+  const nm = addM(m, 1), nFrom = cycRange(nm)[0], nTo = addD(cycRange(addM(nm, 1))[0], -1);
   const ups = upOcc(nFrom, nTo).filter(o => !o.paid), upTot = ups.reduce((a, o) => a + num(o.u.amt), 0);
   const deps = DEPS().filter(x => depOpen(x) && x.end && x.end >= nFrom && x.end <= nTo);
   const dues = (DB.debts || []).filter(d => !d.done && debtLeft(d) > 0 && d.due && d.due <= nTo);
@@ -3527,7 +3645,7 @@ function monthReport(m) {
   return {m, s, tg, avg, pct, top, chg, over, big, noSpend, lastDay, zk, atm, loansPaid, ytd, nm, ups, upTot, deps, dues, hawlEnd, goldOld, isNow, line};
 }
 function sumHomeCard() {
-  const d = +today().slice(8), m = addM(cyc(today()), -1);
+  const d = Math.round((Date.parse(today()) - Date.parse(cycRange(cyc(today()))[0])) / 864e5) + 1, m = addM(cyc(today()), -1);
   if (d > 10 || S.m !== cyc(today()) || !txOf(m).length) return '';
   return `<div class="card rise press" style="--d:1;padding:12px 16px" onclick="openMonthSum('${m}')"><div class="wal"><span class="cic" style="background:var(--accent)"><svg><use href="#s-sparkle"/></svg></span><div style="flex:1"><b>Your ${mLabel(m)} summary</b><div class="muted" style="font-size:12.5px">Highlights, changes and what to watch this month</div></div><svg class="ic sm muted"><use href="#i-right"/></svg></div></div>`;
 }
@@ -3762,7 +3880,7 @@ function openLoyalty(f) {
   const L = LOY();
   openSheet(`<h2>Loyalty points <i class="beta">beta</i></h2><div class="subt">Your airline and shop points, worked out from your payments with your own rules. Faster than opening each app.</div>
     ${L.map(pg => { const c = loyCalc(pg); return `<div class="card press" style="box-shadow:none;background:var(--surface2)" onclick="openLoyProg('${pg.id}')"><div class="row" style="gap:12px;align-items:center">${loyLogo(pg)}<div style="flex:1;min-width:0"><b dir="auto">${esc(pg.name)}</b><div class="muted" style="font-size:12.5px">${pg.member ? '#' + esc(pg.member) + ' · ' : ''}${(pg.rules || []).length} rule${(pg.rules || []).length === 1 ? '' : 's'}</div><div class="muted" style="font-size:12px">${loyUpdLine(pg)}</div></div><div style="text-align:end"><b class="num" style="font-size:20px">${fmt0(c.bal)}</b><div class="muted" style="font-size:12px" dir="auto">${esc(pg.unit || 'points')}</div></div></div>
-      ${pg.member ? `<button class="linkbtn" style="margin-top:6px" onclick="event.stopPropagation();copyText('${esc(pg.member)}','Member number copied')">Copy member number</button>` : ''}</div>`; }).join('') || '<div class="empty" style="padding:22px 0">No programs yet. Add one, e.g. Qatar Airways Privilege Club (Avios).</div>'}
+      ${pg.member ? `<button class="linkbtn" style="margin-top:6px" onclick="event.stopPropagation();copyText('${esc(pg.member)}','Member number copied')">Copy member number</button>` : ''}</div>`; }).join('') || '<div class="empty" style="padding:22px 0"><svg style="width:72px;height:72px;display:block;margin:0 auto 10px"><use href="#s-loy"/></svg>No programs yet. Add one, e.g. Qatar Airways Privilege Club (Avios).</div>'}
     <button class="btn" style="margin-top:6px" onclick="openLoyEdit()"><svg class="ic sm"><use href="#i-plus"/></svg>Add a program</button>
     <div class="muted" style="font-size:12px;margin:12px 4px 0">Beta: points are an estimate from your rules. Check the program's own app now and then and correct the balance.</div>`, null, P_SET(f));
 }
@@ -3792,7 +3910,7 @@ function openLoyProg(id, tab) {
   const log = c.earned.map(e => ({d: e.t.d, kind: 'pay', title: e.t.item, sub: fmt2(e.t.amt) + ' ' + CUR + (e.t.card4 ? ' · card ' + e.t.card4 : '') + (e.t.bank ? ' · ' + e.t.bank.toUpperCase() : ''), p: e.p, tx: e.t.id}))
     .concat((pg.manual || []).map(m => ({d: m.d, kind: 'man', title: m.src || 'Added by hand', sub: m.note || '', p: +m.pts || 0, mid: m.id})))
     .sort((a, b) => b.d.localeCompare(a.d));
-  const body = tab === 'log' ? `<div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${log.map(x => `<div class="item press" onclick="${x.kind === 'pay' ? `openTx(DB.tx.find(t=>t.id==='${x.tx}'))` : `openLoyMan('${pg.id}','${x.mid}')`}">${sIcon(x.kind === 'pay' ? 'i-cart' : x.p < 0 ? 's-upload' : 's-plane2', x.kind === 'pay' ? 'var(--accent)' : x.p < 0 ? 'var(--bad)' : '#1C7ED6')}<div class="mid"><b dir="auto">${esc(x.title)}</b><span dir="auto">${dayLabel(x.d)}${x.sub ? ' · ' + esc(x.sub) : ''}</span></div><div class="end"><b class="num ${x.p < 0 ? 'bad' : 'good'}">${x.p < 0 ? '−' : '+'}${fmt2(Math.abs(x.p)).replace(/\.00$/, '')}</b></div></div>`).join('') || '<div class="muted" style="padding:12px 0">Nothing yet. Payments that match your rules show here.</div>'}</div>
+  const body = tab === 'log' ? `<div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${log.map(x => `<div class="item press" onclick="${x.kind === 'pay' ? `openTx(DB.tx.find(t=>t.id==='${x.tx}'))` : `openLoyMan('${pg.id}','${x.mid}')`}">${sIcon(x.kind === 'pay' ? 'i-cart' : x.p < 0 ? 's-upload' : 's-medal', x.kind === 'pay' ? 'var(--accent)' : x.p < 0 ? 'var(--bad)' : '#1C7ED6')}<div class="mid"><b dir="auto">${esc(x.title)}</b><span dir="auto">${dayLabel(x.d)}${x.sub ? ' · ' + esc(x.sub) : ''}</span></div><div class="end"><b class="num ${x.p < 0 ? 'bad' : 'good'}">${x.p < 0 ? '−' : '+'}${fmt2(Math.abs(x.p)).replace(/\.00$/, '')}</b></div></div>`).join('') || '<div class="muted" style="padding:12px 0">Nothing yet. Payments that match your rules show here.</div>'}</div>
       <div class="fxl" style="margin-top:8px"><span>Balance on ${fmtLong((pg.start || {}).d || today())}</span><b class="num">${fmt0(+((pg.start || {}).bal) || 0)}</b></div>
       <button class="btn ghost" style="margin-top:8px" onclick="openLoyMan('${pg.id}')"><svg class="ic sm"><use href="#i-plus"/></svg>Add or use points by hand</button>`
     : `<div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${(pg.rules || []).map(r => `<div class="item press" onclick="openLoyRule('${pg.id}','${r.id}')">${sIcon('s-target', '#5C1A3B')}<div class="mid"><b>${fmt2(+r.pts || 1).replace(/\.00$/, '')} ${u} per ${CUR} ${fmt2(+r.per || 1).replace(/\.00$/, '')}</b><span dir="auto">${loyRuleText(r)}</span></div><div class="end"><b class="num">${c.earned.filter(e => e.r === r).length}</b><span>payments</span></div></div>`).join('') || '<div class="muted" style="padding:12px 0">No rules yet.</div>'}</div>
@@ -4231,11 +4349,11 @@ function openUtil(f, tab) {
   const shown = months.filter((m, i) => i >= months.findIndex(x => M[x].tot > 0) && months.findIndex(x => M[x].tot > 0) >= 0);
   const peak = shown.reduce((a, m) => !a || M[m].tot > M[a].tot ? m : a, null), keys = ['elec', 'water', 'cool', 'gas', 'mix'];
   const svcs = [...new Set(U.provs.flatMap(p => p.svcs))], uk = tab.startsWith('use:') ? tab.slice(4) : null;
-  const W = 320, H2 = 140, bw = (W - 20) / Math.max(1, shown.length);
+  const W = CW(), H2 = 140, bw = (W - 20) / Math.max(1, shown.length);
   const vals = shown.map(m => uk ? (M[m].use[uk] || 0) : M[m].tot), mx = Math.max(1, ...vals), pk = vals.indexOf(Math.max(...vals));
   const bars = shown.map((m, i) => { let y = H2 + 10; const x = 12 + i * bw + bw * .14, w = bw * .72;
     const seg = uk ? (vals[i] ? `<rect x="${x}" y="${H2 + 10 - vals[i] / mx * H2}" width="${w}" height="${vals[i] / mx * H2}" rx="3" fill="${USVC[uk][2]}"/>` : '') : keys.filter(k => M[m].cost[k]).map(k => { const h = M[m].cost[k] / mx * H2; y -= h; return `<rect x="${x}" y="${y}" width="${w}" height="${Math.max(1, h - .8)}" rx="2" fill="${k === 'mix' ? '#868E96' : USVC[k][2]}"/>`; }).join('');
-    return `<g>${seg}${i === pk && vals[i] ? `<text x="${x + w / 2}" y="${H2 + 4 - vals[i] / mx * H2}" text-anchor="middle" font-size="9.5" font-weight="800" style="fill:var(--text)">${fmt0(vals[i])}</text>` : ''}${i % Math.ceil(shown.length / 8) === 0 ? `<text x="${x + w / 2}" y="${H2 + 24}" text-anchor="middle" font-size="9" style="fill:var(--muted)">${MON[+m.slice(5) - 1].slice(0, 3)}${m.slice(5) === '01' || i === 0 ? ' ' + m.slice(2, 4) : ''}</text>` : ''}</g>`; }).join('');
+    return `<g><title>${mLabel(m)}: ${fmt0(vals[i])}</title>${seg}${i === pk && vals[i] ? `<text x="${x + w / 2}" y="${H2 + 4 - vals[i] / mx * H2}" text-anchor="middle" font-size="9.5" font-weight="800" style="fill:var(--text)">${fmt0(vals[i])}</text>` : ''}${i % Math.ceil(shown.length / 8) === 0 ? `<text x="${x + w / 2}" y="${H2 + 24}" text-anchor="middle" font-size="9" style="fill:var(--muted)">${MON[+m.slice(5) - 1].slice(0, 3)}${m.slice(5) === '01' || i === 0 ? ' ' + m.slice(2, 4) : ''}</text>` : ''}</g>`; }).join('');
   const chart = shown.length ? `<svg viewBox="0 -14 ${W} ${H2 + 44}" style="width:100%;height:auto">${bars}<line x1="8" x2="${W - 4}" y1="${H2 + 10.5}" y2="${H2 + 10.5}" style="stroke:var(--line)"/></svg>` : '<div class="muted" style="padding:14px 0">No bills yet.</div>';
   const lastB = U.bills.slice().sort((a, b) => b.d.localeCompare(a.d))[0], L = uLinkable();
   const cpu = svcs.map(k => { const B2 = U.bills.filter(b => num((b.use || {})[k]) && (num((b.parts || {})[k]) || (U.provs.find(p => p.id === b.prov) || {svcs: []}).svcs.length === 1)); const c = B2.reduce((a, b) => a + (num((b.parts || {})[k]) || num(b.amt)), 0), u = B2.reduce((a, b) => a + num(b.use[k]), 0); return u ? [k, c / u, u] : null; }).filter(Boolean);
@@ -4348,7 +4466,7 @@ const SETIDX0 = () => [
   ['Trips', 's-plane', '#1C7ED6', 'openTrips(1)', 'travel flight'],
   ['People & loans', 's-hand', '#E8590C', 'openDebts(1)', 'debt lend borrow loan credit card'],
   ['Power & water', 's-bolt', '#F59F00', 'openUtil(1)', 'electricity water cooling kahramaa bills'],
-  ['Loyalty points', 's-plane2', '#5C1A3B', 'openLoyalty(1)', 'avios points miles'],
+  ['Loyalty points', 's-loy', '#FFF0D2', 'openLoyalty(1)', 'avios points miles'],
   ['More trackers', 's-plus2', '#5C7CFA', 'openMoreTrackers(1)', 'carlog car'],
   ['Back up & export', 's-upload', '#3B5BDB', 'openExport(()=>openDataHub(1))', 'backup excel csv share save'],
   ['Weekly backup', 's-clock2', '#1C7ED6', 'openAutoBackup(()=>openDataHub(1))', 'automatic folder'],
@@ -4499,7 +4617,7 @@ const TUTOR = [
   ['s-plane', '#1C7ED6', 'Trips, people and loans', '<b>Trips</b> gather a trip\'s costs even across months. Paid a <b>shared bill</b>? Add who you paid for: they go to <b>People & loans</b> until they pay you back, with a ready reminder.'],
   ['s-bank2', '#2FB36F', 'Current wealth', 'Settings › <b>Current wealth</b> holds your bank accounts, deposits (with interest and maturity), gold and cash in hand, with a chart of your wealth over time. Zakat uses the same figures, so you enter them once.'],
   ['s-moon', '#0CA678', 'Zakat Tracker', 'Switch it on in Settings. It works out 2.5% of your net wealth above the nisab over your Hijri Hawl, keeps its own log, starts the next Hawl by itself and shows anything still due from the last one.'],
-  ['s-plane2', '#5C1A3B', 'Loyalty points (beta)', 'Settings › Trackers › <b>Loyalty points</b> works out your Avios or other points from your payments, using rules you set: bank, card, shop or category, and how much spending gives a point. Add flight points by hand.'],
+  ['s-loy', '#FFF0D2', 'Loyalty points (beta)', 'Settings › Trackers › <b>Loyalty points</b> works out your Avios or other points from your payments, using rules you set: bank, card, shop or category, and how much spending gives a point. Add flight points by hand.'],
   ['s-lock', '#343A40', 'Private and yours', 'Nothing leaves the phone. Add an <b>app lock</b>, make the icon look like another app, turn on the <b>weekly backup</b>, and read your <b>monthly summary</b> on the 1st of each month.']
 ];
 function openTutorial(f) {
@@ -4537,6 +4655,7 @@ function openAbout(f) {
     <p class="muted" style="font-size:13px;line-height:1.5;margin-top:14px">Works offline. No account, no internet: your payments never leave this phone.</p></div>`, null, P_SET(f));
 }
 const CHANGELOG = [
+  ['3.4', 'December 2026', ['View on a computer: a new layout for wide screens, with columns, a clearer font and bigger calendar amounts. Tap a budget to see its months and payments. Make a new file to get it', 'View on a computer also has How MoneyLog works, What\'s new and About', 'Loyalty points have a new icon', 'Restoring a backup now also brings back loyalty points, power & water bills and all settings', 'Two payments of the same amount at the same shop on one day are both logged', 'A payment in a currency without a rate now asks you for the amount', 'Upcoming payments are also ticked off when you sort the payment yourself', 'Averages, forecasts and the month summary follow your own month start; money received no longer changes the average']],
   ['3.3', 'December 2026', ['View on a computer: share one file that opens in any browser with all your pages and charts, view only, with a password if you like. It can open a newer backup later (Settings, Back up, export & restore)', 'Shared bills: a small icon in the list shows if you were paid back or not, and the payment shows who paid, when, and the bank message', 'Older payments: MoneyLog now looks for their bank message by date, amount and shop', 'Upcoming payments: each plan is listed once, with its next date', 'Loyalty points: the date you last updated them by hand']],
   ['3.2', 'December 2026', ['Features: turn trackers on or off (Settings › Trackers › Features); new installs choose them at the start', 'Clean look: long explanations fold behind a small i (switch it off in Settings to go back)', 'How MoneyLog works is full screen, with the moving screens and a Skip button', 'Payments: all filters behind one button; cards appear under the bank you pick', 'People: pick from your contacts for their number and photo', 'A payment\'s place: pick another place from Maps, or remove it', 'Receipt photos from the camera are kept even if Android closes MoneyLog meanwhile', 'Sync: help with finding Drive in the picker, and Send / Bring in by hand when that isn\'t possible']],
   ['3.1', 'December 2026', ['Shared bill: add who you paid for; they owe you in People & loans, with a ready WhatsApp or SMS reminder and a nudge for you. When they pay you back by transfer, MoneyLog learns their name and closes it next time by itself', 'Bank app notifications: use your banking app\'s notifications instead of SMS, and teach it new messages like SMS', 'Your month can start on any day, e.g. your salary day (Settings › Money › Your month)', 'Budgets per day, with today\'s spending against them', 'Repeating payments: every few days, weeks, months or years, with an end date; asks on the day if no payment matched', 'A payment can have a place (and where you were) and a receipt photo; logged payments have an "Add more info?" button in the notification', 'Your cards: name them, sort and filter by card, and send everything on a card to one category', 'Sync between your phone and tablet through a file in Google Drive', 'First launch asks your language and currency, and can restore a backup; About & updates together; How MoneyLog works is a tap away (? in Settings)', 'Groceries start in your app language. Location, camera and photos are only asked for when you use them']],
@@ -4731,7 +4850,7 @@ function sharedSave(o, s, on) {
   DB.debts = DB.debts || [];
   const linked = DB.debts.filter(d => d.tx === o.id), rows = on && s._shared ? s._shared().filter(r => r.who.trim() && num(r.amt) > 0) : [];
   linked.forEach(d => { if (!rows.some(r => normP(r.who) === normP(d.who))) { if (!(d.pays || []).length) DB.debts = DB.debts.filter(x => x !== d); } });
-  rows.forEach(r => { const d = DB.debts.find(x => x.tx === o.id && normP(x.who) === normP(r.who)); if (d) Object.assign(d, {who: r.who.trim(), amt: num(r.amt), note: o.item}); else DB.debts.push({id: uid('d'), dir: 'owed', who: r.who.trim(), amt: num(r.amt), d: o.d, due: '', note: o.item, pays: [], tx: o.id, nudge: DB.nudgeDef ?? 7}); });
+  rows.forEach(r => { const d = DB.debts.find(x => x.tx === o.id && normP(x.who) === normP(r.who)); if (d) { const more = num(r.amt) > num(d.amt); Object.assign(d, {who: r.who.trim(), amt: num(r.amt), note: o.item}); if (more && d.done && debtLeft(d) > .005) d.done = false; } else DB.debts.push({id: uid('d'), dir: 'owed', who: r.who.trim(), amt: num(r.amt), d: o.d, due: '', note: o.item, pays: [], tx: o.id, nudge: DB.nudgeDef ?? 7}); });
   if (rows.length) toast(rows.length === 1 ? rows[0].who.trim() + ' now owes you ' + fmt2(num(rows[0].amt)) : rows.length + ' people now owe you their share');
 }
 function sharedDrop(id) { DB.debts = (DB.debts || []).filter(d => !(d.tx === id && !(d.pays || []).length)); }
@@ -5010,7 +5129,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && syn
 
 /* ================= v3.2 ================= */
 /* ---------- features: turn trackers on or off ---------- */
-const FEATS = [['zakat', 'Zakat Tracker', 's-moon', '#0CA678', 'Hawl, nisab and what you paid'], ['wealth', 'Current wealth & net worth', 's-bank2', '#2FB36F', 'Accounts, deposits, gold and cash'], ['upcoming', 'Upcoming payments', 's-upcoming', '#1098AD', 'Rent, subscriptions, instalments'], ['people', 'People & loans', 's-hand', '#E8590C', 'Who owes whom, shared bills'], ['trips', 'Trips', 's-plane', '#1C7ED6', 'A trip\'s costs together'], ['util', 'Power & water', 's-bolt', '#F59F00', 'Bills and use'], ['loyalty', 'Loyalty points', 's-plane2', '#5C1A3B', 'Avios and other programs'], ['badges', 'Achievements', 's-trophy', '#E8A13A', 'Badges for good habits']];
+const FEATS = [['zakat', 'Zakat Tracker', 's-moon', '#0CA678', 'Hawl, nisab and what you paid'], ['wealth', 'Current wealth & net worth', 's-bank2', '#2FB36F', 'Accounts, deposits, gold and cash'], ['upcoming', 'Upcoming payments', 's-upcoming', '#1098AD', 'Rent, subscriptions, instalments'], ['people', 'People & loans', 's-hand', '#E8590C', 'Who owes whom, shared bills'], ['trips', 'Trips', 's-plane', '#1C7ED6', 'A trip\'s costs together'], ['util', 'Power & water', 's-bolt', '#F59F00', 'Bills and use'], ['loyalty', 'Loyalty points', 's-loy', '#FFF0D2', 'Avios and other programs'], ['badges', 'Achievements', 's-trophy', '#E8A13A', 'Badges for good habits']];
 function featOn(k) { if (k === 'zakat') return !!(DB.zakat && DB.zakat.on); return !DB.feat || DB.feat[k] !== false; }
 function setFeat(k, on) { if (k === 'zakat') DB.zakat.on = on; else { DB.feat = DB.feat || {}; DB.feat[k] = on; } }
 const featCount = () => FEATS.filter(f => featOn(f[0])).length;
@@ -5424,16 +5543,25 @@ async function pcEnc(txt, pw) { const salt = crypto.getRandomValues(new Uint8Arr
 async function pcDec(j, pw) { return new TextDecoder().decode(await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(j.iv)}, await pcKey(pw, unb64(j.salt), j.it), unb64(j.data))); }
 const pcAsset = async n => { if (B) return B.asset(n); const r = await fetch(n); return r.text(); };
 const pcJson = o => JSON.stringify(o).replace(/</g, '\\u003c');
+const pcPic = async n => { if (B) return B.asset(n); const r = await fetch(n); return r.ok ? b64(new Uint8Array(await r.arrayBuffer())) : ''; };
+async function pcTut(l) { // the pictures of "How MoneyLog works"
+  try {
+    const t = await pcAsset('tut/tut.js'), L = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1))[l];
+    for (const x of L) { const p = await pcPic(x.img); if (!p) return {}; x.img = 'data:image/webp;base64,' + p; }
+    return {[l]: L};
+  } catch (e) { return {}; }
+}
 async function pcHtml(d, pw) {
   const sc = (t, a) => '<script' + (a || '') + '>' + t.replace(/<\/script/gi, '<\\/script') + '<\/script>\n';
-  let h = await pcAsset('index.html'); const seed = await pcAsset('seed.js'), lang = await pcAsset('lang-ar.js'), font = d.lang === 'ar' ? await pcAsset('fonts.js') : '';
+  let h = await pcAsset('index.html'); const seed = await pcAsset('seed.js'), lang = await pcAsset('lang-ar.js'), font = await pcAsset('pcfont.js') + (d.lang === 'ar' ? await pcAsset('fonts.js') : '');
+  const tut = pcJson(await pcTut(d.lang === 'ar' ? 'ar' : 'en'));
   const body = pcJson(pw ? await pcEnc(JSON.stringify(d), pw) : d);
   if (!h || !seed) throw new Error('parts');
   h = h.replace(/^@font-face\{[^\n]*url\(fonts\/[^\n]*\n/gm, '');
   // the page may not contact anything: no internet requests are possible from it
   h = h.replace('<meta charset="utf-8">', () => '<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">');
   h = h.replace('<script src="seed.js"><\/script>', () => sc('window.ML_PC={}') + sc(body, ' type="application/json" id="ml-data"') + sc(seed));
-  return h.replace('<script src="lang-ar.js"><\/script>', () => sc(lang) + (font ? sc(font) : ''));
+  return h.replace('<script src="lang-ar.js"><\/script>', () => sc(lang) + (font ? sc(font) : '') + sc('window.TUT_SHOTS=' + tut));
 }
 function openPcView(f) {
   const nph = DB.tx.filter(t => t.photo).length;
@@ -5477,7 +5605,7 @@ function pcShow(d, first) {
   if (d.photos) { d.photosWeb = d.photos; delete d.photos; }
   ['sync', 'lock'].forEach(k => delete d[k]);
   pcReady = false; pcInfo = d.backupInfo || {}; PC.raw = JSON.stringify(d);
-  load(); afterLoad(); DB.setupDone = true; DB.tab5 = ''; DB.clean = false;
+  load(); afterLoad(); DB.setupDone = true; DB.tab5 = ''; DB.clean = false; DB.fontScale = 1; // the phone's text size is for the phone
   const ms = months(), last = DB.tx.reduce((a, t) => t.m > a ? t.m : a, ''); S.m = txOf(cyc(today())).length || !last ? cyc(today()) : last; if (!ms.includes(S.m)) S.m = ms[ms.length - 1];
   S.view = 'home'; S.q = S.fcat = S.fbank = ''; closeSheet(); applyLang(); applyLook(); theme(); render(true);
   pcSnap = {}; Object.keys(DB).forEach(k => { if (DB[k] && typeof DB[k] === 'object') pcSnap[k] = JSON.stringify(DB[k]); });
@@ -5522,15 +5650,15 @@ function pcSide() {
   const el = $('#pcside'); if (!el) return; const y = el.scrollTop;
   const it = (k, l, ic, on, cls) => `<button class="pci ${on ? 'on' : ''} ${cls || ''}" onclick="${k}"><svg class="ic"><use href="#${ic}"/></svg><span>${l}</span></button>`;
   const tr = Object.entries(TAB5).filter(([k, x]) => k !== 'settings' && featRow([0, 0, 0, x[2]]));
-  el.innerHTML = `<div class="pcb"><div class="pclogo"><svg><use href="#s-wallet2"/></svg></div><div><b data-notr dir="auto">${esc(DB.profile.name || 'MoneyLog')}</b><span class="pcup">${pcInfo.made ? 'Updated on ' + pcWhen(pcInfo) : 'View only'}</span></div></div>
+  el.innerHTML = `<div class="pcb"><div class="pclogo"><svg><use href="#s-wallet2"/></svg></div><div><b data-notr dir="auto">${esc(DB.profile.name || 'MoneyLog')}</b><span class="pcup">${pcInfo.made ? 'Updated on ' + pcWhen(pcInfo) : 'View only'}</span></div><button class="pcmode" onclick="pcMode()" title="Day or night" aria-label="Day or night"><svg class="ic"><use href="#${document.documentElement.dataset.theme === 'dark' ? 's-sun' : 's-night'}"/></svg></button></div>
     <button class="btn ghost sm pcopen" onclick="pcPick()"><svg class="ic sm"><use href="#s-download"/></svg><span>Open a newer backup</span></button>${S.pcNew ? '<button class="btn sm pcopen" onclick="pcKeep()"><svg class="ic sm"><use href="#s-save"/></svg><span>Keep it: save as a new file</span></button>' : ''}
     ${NAV.map(([k, l, ic]) => it(`pcGo('${k}')`, l, ic, S.view === k, 'main')).join('')}
     <div class="sgrp">Trackers</div>${tr.map(([k, x]) => it(`pcGo('${k}')`, x[0], x[1], S.view === 'x5' && DB.tab5 === k)).join('')}
     ${it('openMonthSum(S.m)', 'Month summary', 's-sparkle')}${featOn('badges') ? it('openBadges()', 'Achievements', 's-trophy') : ''}
-    <div class="pcend">${it('pcMode()', 'Day or night', 's-palette')}<div class="muted">View only. To change something, use the app on your phone.</div></div>`;
+    <div class="pcend"><div class="sgrp">Help</div><div class="pchelp">${it('pcHelp()', 'How MoneyLog works', 's-book')}${it('openChangelog()', 'What\'s new', 'c-gifts')}${it('pcAbout()', 'About', 's-info')}</div><div class="muted">View only. To change something, use the app on your phone.</div></div><div class="pcst">${pcCof()}</div>`;
   el.scrollTop = y;
 }
-const PC_EDIT = /save\(|splice\(|delete |DB\.\w+ ?=|B&&B|\bopen\w*(?:Edit|Add|Man|Rule|Pick|Budgets|Salary|GItem|Export\w*|Set)\(|openTx\(\{|openDebt\(null|openLoan\(\)|pickRestore|moveTo|openSupport|openPlan|cycleCols/;
+const PC_EDIT = /save\(|splice\(|delete |DB\.\w+ ?=|B&&B|\bopen\w*(?:Edit|Add|Man|Rule|Pick|Budgets|Salary|GItem|Export\w*|Set)\(|openTx\(\{|openDebt\(null|openLoan\(\)|pickRestore|moveTo|openPlan|cycleCols/;
 const PC_OKID = new Set(['sms-t', 'f-map']);
 function pcView(root) { // view only: boxes can't be typed in, and buttons that change something are not shown
   if (!root) return;
@@ -5561,6 +5689,135 @@ if (PC) {
 function pcStart() {
   let j; try { j = JSON.parse($('#ml-data').textContent); } catch (e) { toast('Could not open the file'); return; }
   j.enc ? pcAsk(j, d => pcShow(d, true)) : pcShow(j, true);
+}
+
+/* ================= v3.4: the computer view on wide screens ================= */
+function pcW() { // how many columns fit, and how wide each is
+  const M = Math.min(innerWidth - 232, 2200) - 56, n = M >= 1900 ? 4 : M >= 1040 ? 3 : 2;
+  return {n, M, col: (M - (n - 1) * 18) / n};
+}
+const pcWide = () => !!PC && innerWidth >= 900;
+function pcBlocks(kids, home) { // the parts of a page: what stays on top, and the blocks that go into columns
+  const head = [], blocks = []; let cur = null, sect = false, any = false;
+  const start = e => { cur = [e]; blocks.push(cur); };
+  kids.forEach(e => {
+    if (e.classList.contains('pchide')) { head.push(e); return; }
+    if (e.matches('h2,.subt,.dtabs,.seg,.stab,.ttl-row,.search,.srow2,.fpanel,.banner,.zhead,.zwh,.bankbar') || (e.matches('.chips') && !sect)) { head.push(e); if (!sect) cur = null; return; }
+    if (e.matches('.section-t,.sgrp,.fold')) { start(e); sect = e.matches('.section-t,.sgrp'); any = true; return; }
+    if (sect) {
+      if (e.matches('.card') && e.querySelector(':scope>h3') && cur.some(x => !x.matches('.section-t,.sgrp,.chips'))) { start(e); sect = false; } else cur.push(e);
+      return;
+    }
+    if (e.matches('.day')) { start(e); return; }
+    if (cur && (cur.length === 1 && cur[0].matches('.day') || e.matches('.muted') || (home && !any))) { cur.push(e); return; }
+    start(e);
+  });
+  return {head, blocks};
+}
+function pcFill(g, blocks, n, x5) { // each block to the shortest column; on a tracker page charts and totals first, then lists
+  if (x5) { const L = b => b.some(e => e.matches('.list')); blocks = blocks.filter(b => !L(b)).concat(blocks.filter(L)); }
+  const cols = Array.from({length: n}, () => { const c = document.createElement('div'); c.className = 'pcc'; g.appendChild(c); return c; });
+  blocks.forEach(b => {
+    const w = document.createElement('div'); w.className = 'pcbk'; b.forEach(e => w.appendChild(e));
+    cols.reduce((a, c) => c.offsetHeight < a.offsetHeight - 24 ? c : a).appendChild(w);
+    if (x5 && w.querySelector('.list')) { // a long list scrolls in the room that is left, so the page itself need not
+      const H = Math.max(420, innerHeight - w.getBoundingClientRect().top - scrollY - 44); if (w.offsetHeight > H + 80) { w.classList.add('tall'); w.style.setProperty('--h', H + 'px'); } }
+  });
+}
+function pcGrid(box, cls, n) { const g = document.createElement('div'); g.className = 'pcg ' + (cls || ''); g.style.setProperty('--n', n); g.style.setProperty('--f', n - 1 + 'fr'); box.appendChild(g); return g; }
+function pcTidy(box) { // a tracker page shows figures only: fields and switches to fill in stay on the phone
+  box.querySelectorAll('.fld,.rngrow,.rng,.toggle,.banner[onclick*="openUtilBill(null"],[onclick="openHawl()"]').forEach(e => { if (!e.closest('.cmpw') && !e.querySelector('[data-pcok]')) e.classList.add('pchide'); });
+  box.querySelectorAll('.two,.btns,div:has(>.toggle)').forEach(e => { if (e.children.length && [...e.children].every(x => x.classList.contains('pchide'))) e.classList.add('pchide'); });
+}
+function pcLay(root) {
+  if (!pcWide()) return;
+  const x5 = root.id === 'x5', box = x5 ? root.querySelector('.sin') : root; if (!box || box.querySelector(':scope>.pcg')) return;
+  if (x5) pcTidy(box);
+  const kids = [...box.children].flatMap(e => e.id === 'tbody' ? [...e.children] : [e]), {n, col} = pcW(), wrap = b => { const w = document.createElement('div'); w.className = 'pcbk'; b.forEach(e => w.appendChild(e)); return w; };
+  if (S.view === 'x5' && !x5) return;
+  if (S.view === 'stats' && S.statTab === 'cal') { // the calendar gets the room, its totals go beside it
+    const main = kids.filter(e => e.matches('.ygrid') || (S.calM && e.matches('.card')) || e.matches('.muted')), side = kids.filter(e => e.matches('.calsum') || (!S.calM && e.matches('.card')));
+    const g = pcGrid(box, 'side', n), a = wrap(side); g.append(a, wrap(main));
+    if (S.calM) a.insertAdjacentHTML('beforeend', pcPanel(DB.tx.filter(t => t.d.startsWith(S.calM)), 6));
+    return;
+  }
+  if (S.view === 'pay') {
+    const days = kids.filter(e => e.matches('.day') || (e.matches('.card.list') && e.previousElementSibling && e.previousElementSibling.matches('.day'))), more = kids.find(e => e.matches('.btn'));
+    if (!days.length) return;
+    const B2 = []; days.forEach(e => e.matches('.day') ? B2.push([e]) : B2[B2.length - 1].push(e));
+    const g = pcGrid(box, 'sidel', n), l = document.createElement('div'), r = document.createElement('div'); g.append(l, r); r.className = 'pcc'; r.innerHTML = '<div class="pcbk">' + pcPanel(S._payL || [], 12) + '</div>';
+    pcFill(pcGrid(l, '', n - 1), B2, n - 1); if (more) { more.style.marginTop = '16px'; l.appendChild(more); }
+    return;
+  }
+  const {head, blocks} = pcBlocks(kids, S.view === 'home'), lists = blocks.filter(b => b.some(e => e.matches('.list')));
+  if (!blocks.length) return;
+  if (x5 && blocks.length < n + 1 && lists.length === 1 && blocks.length - 1 <= 2 && blocks.length < 4 && lists[0].find(e => e.matches('.list')).children.length > 3) { // one long list: use the width for it
+    const g = pcGrid(box, blocks.length > 1 ? 'side' : '', blocks.length > 1 ? n : 1), rest = blocks.filter(b => b !== lists[0]);
+    if (rest.length) { const c = document.createElement('div'); c.className = 'pcc'; rest.forEach(b => c.appendChild(wrap(b))); g.appendChild(c); }
+    const w = wrap(lists[0]); w.classList.add('multi'); w.style.setProperty('--k', Math.max(1, Math.floor((rest.length ? pcW().M * .69 : pcW().M) / 360))); g.appendChild(w); return;
+  }
+  pcFill(pcGrid(box, '', n), blocks, n, x5);
+}
+function pcPanel(L, max) { // totals of the payments on screen, by category and by shop
+  const by = {}, sh = {};
+  L.forEach(t => { parts(t).forEach(p => { if (p.cat !== 'in' && (!S.fcat || S.view !== 'pay' || p.cat === S.fcat)) by[p.cat] = (by[p.cat] || 0) + p.amt; }); if (t.amt > 0) { const o = sh[t.item] || (sh[t.item] = {v: 0, n: 0}); o.v += t.amt; o.n++; } });
+  const C = Object.entries(by).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]), tot = C.reduce((a, [, v]) => a + v, 0), T = Object.entries(sh).sort((a, b) => b[1].v - a[1].v).slice(0, 8);
+  if (!C.length) return '';
+  return `<div class="card pcp"><h3>By category<span class="sub num">${CUR} ${fmt0(tot)}</span></h3><div style="margin:0 auto 10px">${donut(C.map(([c, v]) => ({v, c: ccol(c)})), 120, .64)}</div>${C.slice(0, max).map(([c, v]) => `<div class="prow" onclick="pcCat('${c}'${S.calM && S.view === 'stats' ? `,'${S.calM}'` : ''})">${catIcon(c, 'sm')}<div class="mid"><b>${esc(CAT(c).name)}</b></div><div class="end"><b class="num">${fmt0(v)}</b><span>${Math.round(v / tot * 100)}%</span></div></div>`).join('')}</div>` +
+    (S.view === 'pay' && T.length > 1 ? `<div class="card pcp"><h3>Top shops</h3>${T.map(([k, o]) => `<div class="fxl"><span dir="auto" data-notr>${esc(k)}${o.n > 1 ? ' · ' + o.n + '×' : ''}</span><b class="num">${fmt0(o.v)}</b></div>`).join('')}</div>` : '');
+}
+function pcCat(id, m) { // a category in one month: budget, the last 12 months and its payments
+  m = m || S.m; const s = monthSum(m), v = s.by[id] || 0, b = DB.budget[id] || 0, first = months()[0];
+  const L = Array.from({length: 12}, (_, i) => addM(m, i - 11)).filter(x => x >= first).map(x => monthSum(x)), T = txSort(txOf(m).filter(t => hasCat(t, id)));
+  openSheet(`<h2 class="row" style="gap:10px">${catIcon(id, 'sm')}<span>${esc(CAT(id).name)}</span></h2><div class="subt">${cycLabel(m)}</div>
+    <div class="gsum pcp4"><div><b>${fmt0(v)}</b><span>Spent</span></div><div><b>${b ? fmt0(b) : '—'}</b><span>Budget</span></div><div><b class="${!b ? '' : v > b ? 'bad' : 'good'}">${b ? fmt0(Math.abs(b - v)) : '—'}</b><span>${b && v > b ? 'Over budget' : 'Left'}</span></div><div><b>${fmt0(L.reduce((a, x) => a + (x.by[id] || 0), 0) / (L.length || 1))}</b><span>average a month</span></div></div>
+    <div class="card" style="box-shadow:none;background:var(--surface2)"><h3>Category over time</h3><div class="chart" id="pc-ch"></div></div>
+    <div class="card list" style="padding:4px 12px;box-shadow:none;background:var(--surface2)">${T.map(t => txRow(t).replace('<span dir="auto">', `<span dir="auto">${dayLabel(t.d)} · `)).join('') || '<div class="muted" style="padding:12px 0">No payments this month.</div>'}</div>
+    <button class="btn ghost" onclick="S.fcat='${id}';S.m='${m}';S.per={k:'month'};closeSheet();go('pay')">See these payments</button>`, r => catChart(r.querySelector('#pc-ch'), L, id));
+}
+function pcBud() { // every budget of the month in one table
+  const s = monthSum(S.m), R = DB.categories.filter(c => c.id !== 'in' && ((DB.budget[c.id] || 0) > 0 || (s.by[c.id] || 0) > 0)).map(c => ({c, v: s.by[c.id] || 0, b: DB.budget[c.id] || 0})).sort((a, b) => b.v - a.v), B2 = R.filter(r => r.b), tb = B2.reduce((a, r) => a + r.b, 0), tv = B2.reduce((a, r) => a + r.v, 0);
+  const left = (b, v) => b ? `<b class="${v > b ? 'bad' : 'good'}">${v > b ? '−' : ''}${fmt0(Math.abs(b - v))}</b>` : '—';
+  openSheet(`<h2>All budgets</h2><div class="subt">${cycLabel(S.m)}</div><table class="dtable"><tr><th>Category</th><th>Spent</th><th>Budget</th><th>Left</th><th>%</th></tr>${R.map(({c, v, b}) => `<tr onclick="pcCat('${c.id}')"><td><i class="dotc" style="background:${ccol(c.id)};margin-inline-end:8px"></i>${esc(c.name)}</td><td>${fmt0(v)}</td><td>${b ? fmt0(b) : '—'}</td><td>${left(b, v)}</td><td>${b ? Math.round(v / b * 100) + '%' : ''}</td></tr>`).join('')}<tr><td><b>All budgets</b></td><td><b>${fmt0(tv)}</b></td><td><b>${fmt0(tb)}</b></td><td>${left(tb, tv)}</td><td>${tb ? Math.round(tv / tb * 100) + '%' : ''}</td></tr></table>`);
+}
+if (PC) {
+  NAV.splice(NAV.findIndex(x => x[0] === 'groc'), 1); // the shopping list belongs on the phone
+  pcView = (o => function (root) { const r = o.apply(this, arguments); if (!root) return r;
+    if (root.id === 'view' && S.view === 'home') root.querySelectorAll('.bud').forEach(b => { const m = (b.getAttribute('onclick') || '').match(/fcat='([^']+)'/); b.setAttribute('onclick', m ? `pcCat('${m[1]}')` : 'pcBud()'); });
+    if (root.id === 'view' || root.id === 'x5') pcLay(root); return r; })(pcView);
+  let w0 = innerWidth, h0 = innerHeight, rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (Math.abs(innerWidth - w0) < 30 && Math.abs(innerHeight - h0) < 60) return; w0 = innerWidth; h0 = innerHeight; pcReady && render(); }, 200); });
+  if (window.PC_FONT) { const st = document.createElement('style'); st.textContent = Object.entries(PC_FONT).map(([w, d]) => `@font-face{font-family:'ML Montserrat';src:url(data:font/ttf;base64,${d}) format('truetype');font-weight:${w === '500' ? '100 500' : w === '700' ? '700 900' : w}}`).join(''); document.head.appendChild(st); }
+}
+
+/* ---------- help, what's new, about and the coffee box in the computer view ---------- */
+const pcCof = big => SUPPORT_URL ? `<button class="pccof ${big ? 'big' : ''}" data-pcok="1" onclick="openSupport()"><svg><use href="#s-coffee"/></svg><span><b>Buy me a coffee</b><span>${big ? 'It\'s free, offline and made by one person. A coffee helps keep it going.' : 'MoneyLog is free and made by one person'}</span></span></button>` : '';
+function pcHelp() { // the guide: steps on one side, the moving phone screen on the other
+  const T = DB.lang === 'ar' && window.TUTOR_AR ? window.TUTOR_AR : TUTOR, pics = (window.TUT_SHOTS || {})[DB.lang === 'ar' ? 'ar' : 'en'] || [];
+  const L = [['s-share', '#0B7285', 'On this computer', '<ul><li>Click a budget, a category or a bar in a chart to see what is behind it.</li><li>This page only shows your data. To change something, use the app on your phone.</li><li>To bring in newer data, make a backup in the app and send it to this computer. Then click Open a newer backup.</li><li>Keep this file private: it holds all your payments.</li></ul>']].concat(T);
+  let i = 0;
+  openSheet(`<h2>How MoneyLog works</h2><div class="pctut"><div class="pctl">${L.map(([ic, col, t], k) => `<button class="pci" data-k="${k}"><span class="cic" style="background:${col}"><svg><use href="#${ic}"/></svg></span><span>${t}</span></button>`).join('')}</div><div class="pcts"></div></div>`, s => {
+    const box = s.querySelector('.pcts'), paint = () => {
+      const [ic, col, t, d] = L[i], sh = pics[i - 1];
+      box.innerHTML = (sh ? `<div class="tshot" style="--x:${sh.x}%;--y:${sh.y}%;--z:${sh.z || 1.35}"><div class="tphone"><img src="${sh.img}" alt="" draggable="false"></div><i class="tap"></i><i class="ring"></i></div>` : `<span class="cic tbig" style="background:${col}"><svg><use href="#${ic}"/></svg></span>`) +
+        `<div class="pctx"><div class="muted num">${i + 1} / ${L.length}</div><h2>${t}</h2>${i ? `<p>${d}</p>` : d}<div class="btns"><button class="btn ghost" data-pcok="1" data-go="-1" ${i ? '' : 'style="visibility:hidden"'}>Back</button><button class="btn" data-pcok="1" data-go="1">${i === L.length - 1 ? 'Done' : 'Next'}</button></div></div>`;
+      s.querySelectorAll('.pctl .pci').forEach((b, k) => b.classList.toggle('on', k === i));
+    };
+    S.pcStep = n => { if (i + n < 0) return; if (i + n >= L.length) { closeSheet(); return; } i += n; paint(); };
+    s.querySelector('.pctut').onclick = e => { const b = e.target.closest('[data-k],[data-go]'); if (!b) return; if (b.dataset.go) S.pcStep(+b.dataset.go); else { i = +b.dataset.k; paint(); } };
+    paint();
+  });
+}
+function pcAbout() {
+  openSheet(`<div class="pcab"><div class="about"><div class="logo"><svg><use href="#s-wallet2"/></svg></div><h2 style="margin-bottom:2px">MoneyLog</h2><div class="muted">Version ${APP_VER}</div><p style="margin:16px 0 4px">Made by <b>Mohamad Abu Al Naaj</b></p><button class="linkbtn" style="margin:0 auto" onclick="openLink(GH_URL)">MoneyLog on GitHub</button>${featOn('zakat') ? `<button class="linkbtn" style="margin:0 auto" onclick="openLink('https://learningislam.com/en')">Know more about Islam</button>` : ''}<p class="muted" style="font-size:12.5px;margin:12px 0 0">Works offline. No account, no internet.</p></div>
+    <div class="pcabr">${pcCof(1)}
+      <div class="card"><b>Have an idea or found a problem?</b><div class="btns"><button class="btn ghost" onclick="location.href='mailto:moh.sd2@gmail.com'"><svg class="ic sm"><use href="#s-mail"/></svg>Email me</button><button class="btn ghost" onclick="openLink(GH_URL + '/issues/new/choose')">On GitHub</button></div></div>
+      <div class="card"><b>The app for Android phones</b><div class="btns"><button class="btn ghost" onclick="openLink(GH_REL)"><svg class="ic sm"><use href="#s-download"/></svg>Check for a newer version</button></div></div></div></div>`);
+}
+if (PC) {
+  openChangelog = (o => function () { const r = o.apply(this, arguments), c = $('#sheet .clog'); [...c.querySelectorAll('h3')].forEach(h => { const d = document.createElement('div'), u = h.nextElementSibling; c.insertBefore(d, h); d.append(h, u); }); return r; })(openChangelog);
+  openTutorial = pcHelp; openAbout = openUpdates = pcAbout;
+  openLink = u => window.open(u, '_blank', 'noopener'); openSupport = () => openLink(SUPPORT_URL);
+  document.addEventListener('keydown', e => { if (!$('#sheet.on .pctut') || !/^Arrow/.test(e.key)) return; e.preventDefault(); const r = DB.lang === 'ar' ? -1 : 1; S.pcStep({ArrowDown: 1, ArrowUp: -1, ArrowRight: r, ArrowLeft: -r}[e.key]); });
 }
 
 /* ---------- start ---------- */

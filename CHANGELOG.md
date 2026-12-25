@@ -2,6 +2,18 @@
 
 Newest first. Download any version from [Releases](https://github.com/moh-sd2/MoneyLog/releases).
 
+## 3.4 · December 2026
+
+- View on a computer: a new layout for wide screens, with columns, a clearer font and bigger calendar amounts. Tap a budget to see its months and payments. Make a new file to get it
+- View on a computer also has How MoneyLog works, What's new and About
+- Loyalty points have a new icon
+- Restoring a backup now also brings back loyalty points, power & water bills and all settings
+- Two payments of the same amount at the same shop on one day are both logged
+- A payment in a currency without a rate now asks you for the amount
+- Upcoming payments are also ticked off when you sort the payment yourself
+- Averages, forecasts and the month summary follow your own month start; money received no longer changes the average
+- How MoneyLog works shows the moving phone screens again (they were missing in 3.2 and 3.3)
+
 ## 3.3 · December 2026
 
 - View on a computer: share one file that opens in any browser with all your pages and charts, view only, with a password if you like. It can open a newer backup later (Settings, Back up, export & restore)

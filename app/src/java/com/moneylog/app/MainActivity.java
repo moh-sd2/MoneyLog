@@ -444,11 +444,13 @@ public class MainActivity extends Activity {
 
         /** The app's own page parts, to build the "View on a computer" file. */
         @JavascriptInterface public String asset(String name) {
-            if (!"index.html".equals(name) && !"seed.js".equals(name) && !"lang-ar.js".equals(name) && !"fonts.js".equals(name)) return "";
+            boolean pic = name != null && name.matches("tut/(en|ar)-\\d\\d\\.webp"); // pictures come back as base64
+            if (!"index.html".equals(name) && !"seed.js".equals(name) && !"lang-ar.js".equals(name) && !"fonts.js".equals(name) && !"pcfont.js".equals(name) && !"tut/tut.js".equals(name) && !pic) return "";
             try (java.io.InputStream in = getAssets().open(name)) {
                 java.io.ByteArrayOutputStream o = new java.io.ByteArrayOutputStream();
                 byte[] b = new byte[65536]; int n;
                 while ((n = in.read(b)) > 0) o.write(b, 0, n);
+                if (pic) return android.util.Base64.encodeToString(o.toByteArray(), android.util.Base64.NO_WRAP);
                 return new String(o.toByteArray(), StandardCharsets.UTF_8);
             } catch (Exception e) { return ""; }
         }

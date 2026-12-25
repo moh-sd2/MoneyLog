@@ -232,6 +232,8 @@ public final class Store {
             if ("fee".equals(kind)) return o.put("type", "ignored").put("why", "Bank fee");
             if (p.optBoolean("cash") || ("card".equals(kind) && CASH_PLACE.matcher(P).find()))
                 return o.put("type", "ignored").put("why", "Cash withdrawal");
+            if (!SmsParser.hasRate(p.optString("cur", SmsParser.MAIN))) // no rate: 1,000 of it is not 1,000 of yours, so ask
+                return o.put("type", "pending").put("why", "No rate for this currency: check the amount");
 
             JSONArray special = rules.optJSONArray("special");
             if (special != null) for (int i = 0; i < special.length(); i++) {

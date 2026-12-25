@@ -2,6 +2,22 @@
    # = a number, %M = a month or day name (filled in by the app, in the same order as the English).
    Lines you delete simply show in English. Your own names (items, shops, notes) are never translated. */
 window.LANG_AR = {
+  /* v3.4 */
+  "On this computer": "على هذا الكمبيوتر",
+  "Click a budget, a category or a bar in a chart to see what is behind it.": "انقر ميزانية أو فئة أو عموداً في رسم لترى تفاصيله.",
+  "This page only shows your data. To change something, use the app on your phone.": "هذه الصفحة للعرض فقط. لتغيير شيء استخدم التطبيق على هاتفك.",
+  "To bring in newer data, make a backup in the app and send it to this computer. Then click Open a newer backup.": "لعرض بيانات أحدث، أنشئ نسخة احتياطية في التطبيق وأرسلها إلى هذا الكمبيوتر، ثم انقر «افتح نسخة أحدث».",
+  "Keep this file private: it holds all your payments.": "احتفظ بهذا الملف لنفسك: فيه كل مدفوعاتك.",
+  "MoneyLog is free and made by one person": "MoneyLog مجاني ومن صنع شخص واحد",
+  "The app for Android phones": "التطبيق لهواتف أندرويد",
+  "Left": "المتبقي",
+  "Over budget": "فوق الميزانية",
+  "By category": "حسب الفئة",
+  "Top shops": "أكثر المتاجر",
+  "No payments this month.": "لا مدفوعات هذا الشهر.",
+  "No rate for this currency: check the amount": "لا يوجد سعر صرف لهذه العملة: تحقّق من المبلغ",
+  "Not changed. When it is announced, correct it in Hijri calendar (Settings)": "لم يتغيّر شيء. عند الإعلان صحّحه من التقويم الهجري (الإعدادات)",
+  "power & water bills, loyalty points": "فواتير الكهرباء والماء ونقاط الولاء",
   /* v3.3 */
   "Shared bill: paid back": "فاتورة مشتركة: سُدّدت",
   "Shared bill: not paid back yet": "فاتورة مشتركة: لم تُسدّد بعد",
@@ -1949,6 +1965,6 @@ window.TUTOR_AR = [
   ['s-plane', '#1C7ED6', 'الرحلات والأشخاص والقروض', '<b>الرحلات</b> تجمع تكاليف الرحلة ولو امتدت لشهرين. دفعت <b>فاتورة مشتركة</b>؟ أضف من دفعت عنهم: يُضافون إلى <b>الأشخاص والقروض</b> حتى يسدّدوا، مع تذكير جاهز.'],
   ['s-bank2', '#2FB36F', 'الثروة الحالية', 'في الإعدادات › <b>الثروة الحالية</b> حساباتك البنكية والودائع (بفائدتها وتاريخ استحقاقها) والذهب والنقد في يدك، مع رسم لثروتك عبر الزمن. الزكاة تستخدم الأرقام نفسها فتُدخلها مرة واحدة.'],
   ['s-moon', '#0CA678', 'متتبع الزكاة', 'فعّله من الإعدادات. يحسب 2.5% من صافي ثروتك فوق النصاب خلال حولك الهجري، ويحفظ سجلاً خاصاً، ويبدأ الحول التالي تلقائياً ويُظهر ما تأخر من الحول السابق.'],
-  ['s-plane2', '#5C1A3B', 'نقاط الولاء (تجريبي)', 'في الإعدادات › المتتبعات › <b>نقاط الولاء</b> تُحسب نقاط Avios أو غيرها من دفعاتك حسب قواعد تضعها: البنك أو البطاقة أو المتجر أو الفئة، وكم من الصرف يعطي نقطة. أضف نقاط الرحلات يدوياً.'],
+  ['s-loy', '#FFF0D2', 'نقاط الولاء (تجريبي)', 'في الإعدادات › المتتبعات › <b>نقاط الولاء</b> تُحسب نقاط Avios أو غيرها من دفعاتك حسب قواعد تضعها: البنك أو البطاقة أو المتجر أو الفئة، وكم من الصرف يعطي نقطة. أضف نقاط الرحلات يدوياً.'],
   ['s-lock', '#343A40', 'خاص بك', 'لا شيء يغادر الهاتف. أضف <b>قفلاً للتطبيق</b>، واجعل أيقونته تشبه تطبيقاً آخر، وفعّل <b>النسخ الاحتياطي الأسبوعي</b>، واقرأ <b>ملخصك الشهري</b> في أول كل شهر.']
 ];

@@ -44,6 +44,9 @@ public final class SmsParser {
         while (it.hasNext()) { String k = it.next(); double v = r.optDouble(k, 0); if (v > 0) RATES.put(k, v); }
     }
 
+    /** False for a currency nobody gave a rate for: its amount must not be taken as it is. */
+    static boolean hasRate(String cur) { return cur.equals(MAIN) || RATES.containsKey(cur) || ("QAR".equals(MAIN) && "QAR USD JOD GBP EUR SAR AED KWD TRY".contains(cur)); }
+
     static double fx(String cur) {
         if (cur.equals(MAIN)) return 1;
         if (RATES.containsKey(cur)) return RATES.get(cur);

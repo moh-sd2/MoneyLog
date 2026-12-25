@@ -32,8 +32,14 @@ $pw = (Get-Content $pwF -Raw).Trim()
 # 2. resources + manifest + assets
 & "$bt\aapt2.exe" compile --dir "$src\res" -o "$out\res.zip"; if ($LASTEXITCODE) { throw 'aapt2 compile failed' }
 $assets = "$src\assets"
-& "$bt\aapt2.exe" link -o "$out\base.apk" -I $jar --manifest "$src\AndroidManifest.xml" -A $assets "$out\res.zip" --auto-add-overlay
+& "$bt\aapt2.exe" link -o "$out\base.apk" -I $jar --manifest "$src\AndroidManifest.xml" "$out\res.zip" --auto-add-overlay
 if ($LASTEXITCODE) { throw 'aapt2 link failed' }
+# aapt2 on Windows names files in sub-folders with a backslash (assets/tut\x.webp), and Android can not find them.
+# So the assets are added with jar, which writes the names correctly.
+New-Item -ItemType Directory -Force "$out\stage" | Out-Null
+Copy-Item -Recurse $assets "$out\stage\assets"
+Push-Location "$out\stage"; & "$jdk\jar.exe" -uf "$out\base.apk" assets; $code = $LASTEXITCODE; Pop-Location
+if ($code) { throw 'adding the assets failed' }
 
 # 3. java -> dex
 $java = Get-ChildItem -Recurse "$src\java" -Filter *.java | ForEach-Object FullName
